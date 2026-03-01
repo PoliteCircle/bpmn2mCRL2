@@ -1,0 +1,18 @@
+act CTN, RSO, Rdeparture, Sarrival, Sreceipt1, man1, man2, pre, SO, Sreceipt2, man2, receipt1, Rarrival, Sdeparture, load, manifest1, prepare, receipt2, i_Sreceipt1_receipt1, o_Sreceipt1_receipt1, i_man2_man2, o_man2_man2, i_CTN_prepare, o_CTN_prepare, i_Sreceipt2_receipt2, o_Sreceipt2_receipt2, i_man1_manifest1, o_man1_manifest1, i_Sarrival_Rarrival, o_Sarrival_Rarrival, i_Sdeparture_pre, o_Sdeparture_pre, i_SO_RSO, o_SO_RSO;
+proc
+	agency = (RSO.man1.man2.Sreceipt1.CTN.Sarrival.pre.Rdeparture);
+	forwarder = (SO.man2.receipt1.Sreceipt2);
+	port = ((prepare.receipt2+receipt2.prepare).load.(manifest1.Rarrival+Rarrival.manifest1).Sdeparture);
+	MF_Sreceipt1_receipt1 = i_Sreceipt1_receipt1 . o_Sreceipt1_receipt1;
+	MF_man2_man2 = i_man2_man2 . o_man2_man2;
+	MF_CTN_prepare = i_CTN_prepare . o_CTN_prepare;
+	MF_Sreceipt2_receipt2 = i_Sreceipt2_receipt2 . o_Sreceipt2_receipt2;
+	MF_man1_manifest1 = i_man1_manifest1 . o_man1_manifest1;
+	MF_Sarrival_Rarrival = i_Sarrival_Rarrival . o_Sarrival_Rarrival;
+	MF_Sdeparture_pre = i_Sdeparture_pre . o_Sdeparture_pre;
+	MF_SO_RSO = i_SO_RSO . o_SO_RSO;
+init
+	allow(
+		{Rdeparture, load, Sreceipt1 | i_Sreceipt1_receipt1, o_Sreceipt1_receipt1 | receipt1, man2 | i_man2_man2, o_man2_man2 | man2, CTN | i_CTN_prepare, o_CTN_prepare | prepare, Sreceipt2 | i_Sreceipt2_receipt2, o_Sreceipt2_receipt2 | receipt2, man1 | i_man1_manifest1, o_man1_manifest1 | manifest1, Sarrival | i_Sarrival_Rarrival, o_Sarrival_Rarrival | Rarrival, Sdeparture | i_Sdeparture_pre, o_Sdeparture_pre | pre, SO | i_SO_RSO, o_SO_RSO | RSO},
+		agency || forwarder || port || MF_Sreceipt1_receipt1 || MF_man2_man2 || MF_CTN_prepare || MF_Sreceipt2_receipt2 || MF_man1_manifest1 || MF_Sarrival_Rarrival || MF_Sdeparture_pre || MF_SO_RSO
+	);

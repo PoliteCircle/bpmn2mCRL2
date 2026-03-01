@@ -1,0 +1,8 @@
+act Execute, Provide, Rspeciment, Verify, suspend;
+proc
+	Laboratory = (Rspeciment.Verify.(suspend+(Execute.Provide)));
+init
+	allow(
+		{Execute, Provide, Rspeciment, Verify, suspend},
+		Laboratory
+	);

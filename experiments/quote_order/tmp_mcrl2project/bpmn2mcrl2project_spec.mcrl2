@@ -1,0 +1,12 @@
+act Check, Rquote, Snotification, Sorder, Submit, Handle, Prepare, RNotification, ROrder, Squote, i_Squote_Rquote, o_Squote_Rquote, i_Sorder_ROrder, o_Sorder_ROrder, i_Snotification_RNotification, o_Snotification_RNotification;
+proc
+	Client = (Submit.Rquote.Check.(Sorder+Snotification));
+	Seller = (Prepare.Squote.(RNotification+(ROrder.Handle)));
+	MF_Squote_Rquote = i_Squote_Rquote . o_Squote_Rquote;
+	MF_Sorder_ROrder = i_Sorder_ROrder . o_Sorder_ROrder;
+	MF_Snotification_RNotification = i_Snotification_RNotification . o_Snotification_RNotification;
+init
+	allow(
+		{Check, Submit, Handle, Prepare, Squote | i_Squote_Rquote, o_Squote_Rquote | Rquote, Sorder | i_Sorder_ROrder, o_Sorder_ROrder | ROrder, Snotification | i_Snotification_RNotification, o_Snotification_RNotification | RNotification},
+		Client || Seller || MF_Squote_Rquote || MF_Sorder_ROrder || MF_Snotification_RNotification
+	);

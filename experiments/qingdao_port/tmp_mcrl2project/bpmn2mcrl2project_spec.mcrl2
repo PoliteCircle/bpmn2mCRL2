@@ -1,0 +1,16 @@
+act CIQ, Clearance1, Clearance2, Rappointment, Ssuccess, rArrive, rDeclaration, rMan2, CTNA, rOCTN2, rSA, sECTN, sOCTN3, RCTN, REN, fill, handle, orderFF, payment, sOCTN, Personnel, Rcrew, pCTN, rECTN, rER2, rOCTN, sOCTN2, i_sOCTN2_rOCTN2, o_sOCTN2_rOCTN2, i_pCTN_RCTN, o_pCTN_RCTN, i_sOCTN_rOCTN, o_sOCTN_rOCTN, i_sECTN_rECTN, o_sECTN_rECTN;
+proc
+	Customs = ((rMan2.rArrive.rDeclaration.Ssuccess.Rappointment+rMan2.rDeclaration.rArrive.Ssuccess.Rappointment+rDeclaration.rMan2.Ssuccess.Rappointment.rArrive+rDeclaration.Ssuccess.rMan2.rArrive.Rappointment+rDeclaration.rMan2.rArrive.Ssuccess.Rappointment+rDeclaration.rArrive.Ssuccess.rMan2.Rappointment+rDeclaration.rArrive.Ssuccess.Rappointment.rMan2+rDeclaration.Ssuccess.rArrive.Rappointment.rMan2+rDeclaration.Ssuccess.rArrive.rMan2.Rappointment+rDeclaration.Ssuccess.Rappointment.rMan2.rArrive+rDeclaration.Ssuccess.Rappointment.rArrive.rMan2+rDeclaration.Ssuccess.rMan2.Rappointment.rArrive+rDeclaration.rMan2.Ssuccess.rArrive.Rappointment+rArrive.rMan2.rDeclaration.Ssuccess.Rappointment+rArrive.rDeclaration.Ssuccess.rMan2.Rappointment+rDeclaration.rArrive.rMan2.Ssuccess.Rappointment+rArrive.rDeclaration.Ssuccess.Rappointment.rMan2+rArrive.rDeclaration.rMan2.Ssuccess.Rappointment+rMan2.rDeclaration.Ssuccess.rArrive.Rappointment+rMan2.rDeclaration.Ssuccess.Rappointment.rArrive).CIQ.Clearance1.Clearance2);
+	Depot = (rSA.sECTN.CTNA.rOCTN2.sOCTN3);
+	Owner = (fill.handle.orderFF.RCTN.sOCTN.REN.payment);
+	SBGS = (Rcrew.Personnel);
+	Transport = ((rER2.rECTN+rECTN.rER2).pCTN.rOCTN.sOCTN2);
+	MF_sOCTN2_rOCTN2 = i_sOCTN2_rOCTN2 . o_sOCTN2_rOCTN2;
+	MF_pCTN_RCTN = i_pCTN_RCTN . o_pCTN_RCTN;
+	MF_sOCTN_rOCTN = i_sOCTN_rOCTN . o_sOCTN_rOCTN;
+	MF_sECTN_rECTN = i_sECTN_rECTN . o_sECTN_rECTN;
+init
+	allow(
+		{CIQ, Clearance1, Clearance2, Rappointment, Ssuccess, rArrive, rDeclaration, rMan2, CTNA, rSA, sOCTN3, REN, fill, handle, orderFF, payment, Personnel, Rcrew, rER2, sOCTN2 | i_sOCTN2_rOCTN2, o_sOCTN2_rOCTN2 | rOCTN2, pCTN | i_pCTN_RCTN, o_pCTN_RCTN | RCTN, sOCTN | i_sOCTN_rOCTN, o_sOCTN_rOCTN | rOCTN, sECTN | i_sECTN_rECTN, o_sECTN_rECTN | rECTN},
+		Customs || Depot || Owner || SBGS || Transport || MF_sOCTN2_rOCTN2 || MF_pCTN_RCTN || MF_sOCTN_rOCTN || MF_sECTN_rECTN
+	);

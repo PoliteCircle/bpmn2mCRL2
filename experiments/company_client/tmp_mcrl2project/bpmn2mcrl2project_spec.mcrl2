@@ -1,0 +1,15 @@
+act OK, Repayment, Rproduct, check2, make, receive3, refused, send, Check1, Request, Rnotification, Rpayment, available, inavailable, ship, i_available_receive3, o_available_receive3, i_inavailable_OK, o_inavailable_OK, i_refused_Rnotification, o_refused_Rnotification, i_make_Rpayment, o_make_Rpayment, i_ship_Rproduct, o_ship_Rproduct, i_Request_Repayment, o_Request_Repayment;
+proc
+	Client = (send.(OK+(receive3.Repayment.check2.((make.Rproduct)+refused))));
+	Company = (Check1.(inavailable+(available.Request.(Rnotification+(Rpayment.ship)))));
+	MF_available_receive3 = i_available_receive3 . o_available_receive3;
+	MF_inavailable_OK = i_inavailable_OK . o_inavailable_OK;
+	MF_refused_Rnotification = i_refused_Rnotification . o_refused_Rnotification;
+	MF_make_Rpayment = i_make_Rpayment . o_make_Rpayment;
+	MF_ship_Rproduct = i_ship_Rproduct . o_ship_Rproduct;
+	MF_Request_Repayment = i_Request_Repayment . o_Request_Repayment;
+init
+	allow(
+		{check2, send, Check1, available | i_available_receive3, o_available_receive3 | receive3, inavailable | i_inavailable_OK, o_inavailable_OK | OK, refused | i_refused_Rnotification, o_refused_Rnotification | Rnotification, make | i_make_Rpayment, o_make_Rpayment | Rpayment, ship | i_ship_Rproduct, o_ship_Rproduct | Rproduct, Request | i_Request_Repayment, o_Request_Repayment | Repayment},
+		Client || Company || MF_available_receive3 || MF_inavailable_OK || MF_refused_Rnotification || MF_make_Rpayment || MF_ship_Rproduct || MF_Request_Repayment
+	);

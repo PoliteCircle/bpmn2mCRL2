@@ -1,0 +1,15 @@
+act InformEm, Prepare, hatch, Collect, Hand, Handover, Inform, Meal, Setoff, Setup, appears, order, Choose, Eat, Enter, Get, Pay, Place, Take, ready, i_Pay_Collect, o_Pay_Collect, i_Hand_Take, o_Hand_Take, i_Setoff_ready, o_Setoff_ready, i_Get_appears, o_Get_appears, i_InformEm_Meal, o_InformEm_Meal;
+proc
+	chef = (Prepare.hatch.InformEm);
+	employee = (order.Collect.Setup.Hand.Inform.Meal.Setoff.appears.Handover);
+	guest = (Enter.Choose.Place.Pay.Take.ready.Get.Eat);
+	MF_Pay_Collect = i_Pay_Collect . o_Pay_Collect;
+	MF_Hand_Take = i_Hand_Take . o_Hand_Take;
+	MF_Setoff_ready = i_Setoff_ready . o_Setoff_ready;
+	MF_Get_appears = i_Get_appears . o_Get_appears;
+	MF_InformEm_Meal = i_InformEm_Meal . o_InformEm_Meal;
+init
+	allow(
+		{Prepare, hatch, Handover, Inform, Setup, order, Choose, Eat, Enter, Place, Pay | i_Pay_Collect, o_Pay_Collect | Collect, Hand | i_Hand_Take, o_Hand_Take | Take, Setoff | i_Setoff_ready, o_Setoff_ready | ready, Get | i_Get_appears, o_Get_appears | appears, InformEm | i_InformEm_Meal, o_InformEm_Meal | Meal},
+		chef || employee || guest || MF_Pay_Collect || MF_Hand_Take || MF_Setoff_ready || MF_Get_appears || MF_InformEm_Meal
+	);

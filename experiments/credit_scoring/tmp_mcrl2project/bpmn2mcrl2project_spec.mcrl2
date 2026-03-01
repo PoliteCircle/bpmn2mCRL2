@@ -1,0 +1,14 @@
+act Rscore, Rscore2, Sscore3, delay, request, RequestCS, View, Sscore, Sscore2, compute1, compute2, report, i_Sscore3_View, o_Sscore3_View, i_Sscore2_Rscore2, o_Sscore2_Rscore2, i_Sscore_Rscore, o_Sscore_Rscore, i_report_delay, o_report_delay;
+proc
+	CSB = (request.(Rscore2+(delay.Rscore)).Sscore3);
+	CSF = (RequestCS.View);
+	SS = (compute1.(Sscore2+(report.compute2.Sscore)));
+	MF_Sscore3_View = i_Sscore3_View . o_Sscore3_View;
+	MF_Sscore2_Rscore2 = i_Sscore2_Rscore2 . o_Sscore2_Rscore2;
+	MF_Sscore_Rscore = i_Sscore_Rscore . o_Sscore_Rscore;
+	MF_report_delay = i_report_delay . o_report_delay;
+init
+	allow(
+		{request, RequestCS, compute1, compute2, Sscore3 | i_Sscore3_View, o_Sscore3_View | View, Sscore2 | i_Sscore2_Rscore2, o_Sscore2_Rscore2 | Rscore2, Sscore | i_Sscore_Rscore, o_Sscore_Rscore | Rscore, report | i_report_delay, o_report_delay | delay},
+		CSB || CSF || SS || MF_Sscore3_View || MF_Sscore2_Rscore2 || MF_Sscore_Rscore || MF_report_delay
+	);

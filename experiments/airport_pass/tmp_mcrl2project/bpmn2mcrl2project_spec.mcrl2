@@ -1,0 +1,13 @@
+act Allow, Call, Determine, Disallow, Initiate, Noneed, Stamp, Denial, No, Permission, Retrieve, Under, i_Initiate_Under, o_Initiate_Under, i_Allow_Permission, o_Allow_Permission, i_Stamp_Retrieve, o_Stamp_Retrieve, i_Disallow_Denial, o_Disallow_Denial;
+proc
+	Airport = (Call.Initiate.Determine.(Disallow+(Allow.(Stamp+Noneed))));
+	Passenger = (Under.(Denial+(Permission.(Retrieve+No))));
+	MF_Initiate_Under = i_Initiate_Under . o_Initiate_Under;
+	MF_Allow_Permission = i_Allow_Permission . o_Allow_Permission;
+	MF_Stamp_Retrieve = i_Stamp_Retrieve . o_Stamp_Retrieve;
+	MF_Disallow_Denial = i_Disallow_Denial . o_Disallow_Denial;
+init
+	allow(
+		{Call, Determine, Noneed, No, Initiate | i_Initiate_Under, o_Initiate_Under | Under, Allow | i_Allow_Permission, o_Allow_Permission | Permission, Stamp | i_Stamp_Retrieve, o_Stamp_Retrieve | Retrieve, Disallow | i_Disallow_Denial, o_Disallow_Denial | Denial},
+		Airport || Passenger || MF_Initiate_Under || MF_Allow_Permission || MF_Stamp_Retrieve || MF_Disallow_Denial
+	);

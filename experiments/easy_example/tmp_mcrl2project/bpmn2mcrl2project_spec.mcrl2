@@ -1,0 +1,18 @@
+act A1, A2, A3, B1, B2, B3, B4, C1, C2, C3, C4, C5, C6, D1, D2, D3, E1, E2, E3, i_A2_B2, o_A2_B2, i_B3_C1, o_B3_C1, i_C2_B4, o_C2_B4, i_C6_D2, o_C6_D2, i_D3_E3, o_D3_E3, i_E1_D1, o_E1_D1;
+proc
+	A = (A1.A2.A3);
+	B = (B1.(B3.B2+B2.B3).B4);
+	C = (C1.(C2+(C3.(C4.C5+C5.C4))).C6);
+	D = (D1.D2.D3);
+	E = (E1.E2.E3);
+	MF_A2_B2 = i_A2_B2 . o_A2_B2;
+	MF_B3_C1 = i_B3_C1 . o_B3_C1;
+	MF_C2_B4 = i_C2_B4 . o_C2_B4;
+	MF_C6_D2 = i_C6_D2 . o_C6_D2;
+	MF_D3_E3 = i_D3_E3 . o_D3_E3;
+	MF_E1_D1 = i_E1_D1 . o_E1_D1;
+init
+	allow(
+		{A1, A3, B1, C3, C4, C5, E2, A2 | i_A2_B2, o_A2_B2 | B2, B3 | i_B3_C1, o_B3_C1 | C1, C2 | i_C2_B4, o_C2_B4 | B4, C6 | i_C6_D2, o_C6_D2 | D2, D3 | i_D3_E3, o_D3_E3 | E3, E1 | i_E1_D1, o_E1_D1 | D1},
+		A || B || C || D || E || MF_A2_B2 || MF_B3_C1 || MF_C2_B4 || MF_C6_D2 || MF_D3_E3 || MF_E1_D1
+	);

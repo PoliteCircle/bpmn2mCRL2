@@ -1,0 +1,5 @@
+<root>
+ <spec>bpmn2mcrl2project_spec.mcrl2</spec>
+ <jittyc>false</jittyc>
+ <linearisation_method>regular</linearisation_method>
+</root>
