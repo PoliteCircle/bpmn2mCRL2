@@ -1,0 +1,15 @@
+act local_forwarder_SO, local_forwarder_man2, local_forwarder_receipt1, local_agency_RSO, local_agency_Sreceipt1, local_agency_man2, i_agency_Sreceipt1_forwarder_receipt1, o_agency_Sreceipt1_forwarder_receipt1, Sreceipt1, receipt1, i_agency_man2_forwarder_man2, o_agency_man2_forwarder_man2, man2, i_forwarder_SO_agency_RSO, o_forwarder_SO_agency_RSO, SO, RSO;
+proc
+	forwarder(s0,s1,s2,s3: Bool) = (s0 && !s2) -> local_forwarder_SO . forwarder(false,s1,true,s3) + (s2 && !s3) -> local_forwarder_man2 . forwarder(s0,s1,false,true) + (s3 && !s1) -> local_forwarder_receipt1 . forwarder(s0,true,s2,false) + delta;
+	agency(s0,s1,s2,s3: Bool) = (s0 && !s2) -> local_agency_RSO . agency(false,s1,true,s3) + (s2 && !s3) -> local_agency_man2 . agency(s0,s1,false,true) + (s3 && !s1) -> local_agency_Sreceipt1 . agency(s0,true,s2,false) + delta;
+	MF_agency_Sreceipt1_forwarder_receipt1 = i_agency_Sreceipt1_forwarder_receipt1 . o_agency_Sreceipt1_forwarder_receipt1;
+	MF_agency_man2_forwarder_man2 = i_agency_man2_forwarder_man2 . o_agency_man2_forwarder_man2;
+	MF_forwarder_SO_agency_RSO = i_forwarder_SO_agency_RSO . o_forwarder_SO_agency_RSO;
+init
+	allow(
+		{Sreceipt1, receipt1, man2, SO, RSO},
+		comm(
+			{local_agency_Sreceipt1 | i_agency_Sreceipt1_forwarder_receipt1 -> Sreceipt1, o_agency_Sreceipt1_forwarder_receipt1 | local_forwarder_receipt1 -> receipt1, local_agency_man2 | i_agency_man2_forwarder_man2 -> man2, o_agency_man2_forwarder_man2 | local_forwarder_man2 -> man2, local_forwarder_SO | i_forwarder_SO_agency_RSO -> SO, o_forwarder_SO_agency_RSO | local_agency_RSO -> RSO},
+			forwarder(true,false,false,false) || agency(true,false,false,false) || MF_agency_Sreceipt1_forwarder_receipt1 || MF_agency_man2_forwarder_man2 || MF_forwarder_SO_agency_RSO
+		)
+	);

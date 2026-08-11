@@ -1,0 +1,68 @@
+{
+  "constraint_id": "C06_response_negative",
+  "constraint_type": "response",
+  "source": "Accept_005",
+  "target": "Issue_005",
+  "property_alphabet": [
+    "Accept_005",
+    "Issue_005"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 4,
+    "message_flows": 2,
+    "sequence_structures": 2,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 4
+  },
+  "retained_actions": [
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_005",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_005",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_05",
+      "activity": "Complete_005",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_05",
+      "activity": "Receive_005",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "Issue_005",
+      "source_participant": "Coordinator",
+      "target": "Receive_005",
+      "target_participant": "Participant_05"
+    },
+    {
+      "source": "Complete_005",
+      "source_participant": "Participant_05",
+      "target": "Accept_005",
+      "target_participant": "Coordinator"
+    }
+  ]
+}

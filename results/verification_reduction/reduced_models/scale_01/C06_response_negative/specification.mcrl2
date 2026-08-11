@@ -1,0 +1,14 @@
+act local_Coordinator_Accept_003, local_Coordinator_Issue_003, local_Participant_03_Complete_003, local_Participant_03_Receive_003, i_Coordinator_Issue_003_Participant_03_Receive_003, o_Coordinator_Issue_003_Participant_03_Receive_003, Issue_003, Receive_003, i_Participant_03_Complete_003_Coordinator_Accept_003, o_Participant_03_Complete_003_Coordinator_Accept_003, Complete_003, Accept_003;
+proc
+	Coordinator(s0,s1,s2,s3: Bool) = (s0 && !s2) -> tau . Coordinator(false,s1,true,s3) + (s2 && !s3) -> local_Coordinator_Issue_003 . Coordinator(s0,s1,false,true) + (s3 && !s1) -> local_Coordinator_Accept_003 . Coordinator(s0,true,s2,false) + delta;
+	Participant_03(s0,s1,s2: Bool) = (s0 && !s2) -> local_Participant_03_Receive_003 . Participant_03(false,s1,true) + (s2 && !s1) -> local_Participant_03_Complete_003 . Participant_03(s0,true,false) + delta;
+	MF_Coordinator_Issue_003_Participant_03_Receive_003 = i_Coordinator_Issue_003_Participant_03_Receive_003 . o_Coordinator_Issue_003_Participant_03_Receive_003;
+	MF_Participant_03_Complete_003_Coordinator_Accept_003 = i_Participant_03_Complete_003_Coordinator_Accept_003 . o_Participant_03_Complete_003_Coordinator_Accept_003;
+init
+	allow(
+		{Issue_003, Receive_003, Complete_003, Accept_003},
+		comm(
+			{local_Coordinator_Issue_003 | i_Coordinator_Issue_003_Participant_03_Receive_003 -> Issue_003, o_Coordinator_Issue_003_Participant_03_Receive_003 | local_Participant_03_Receive_003 -> Receive_003, local_Participant_03_Complete_003 | i_Participant_03_Complete_003_Coordinator_Accept_003 -> Complete_003, o_Participant_03_Complete_003_Coordinator_Accept_003 | local_Coordinator_Accept_003 -> Accept_003},
+			Coordinator(true,false,false,false) || Participant_03(true,false,false) || MF_Coordinator_Issue_003_Participant_03_Receive_003 || MF_Participant_03_Complete_003_Coordinator_Accept_003
+		)
+	);

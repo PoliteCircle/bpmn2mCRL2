@@ -1,0 +1,7 @@
+Message Flow from Call@Airport to receivecall@Passenger
+Message Flow from Initiate@Airport to Under@Passenger
+Message Flow from Allow@Airport to Permission@Passenger
+Message Flow from Stamp@Airport to Retrieve@Passenger
+Message Flow from Disallow@Airport to Denial@Passenger
+RPST for Passenger: .(receivecall,Under,+(Denial,.(Permission,+(Retrieve,No))))
+RPST for Airport: .(Call,Initiate,+(Disallow,.(Allow,+(Stamp,tau))))

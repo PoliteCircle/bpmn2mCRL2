@@ -1,0 +1,115 @@
+{
+  "constraint_id": "R02",
+  "constraint_type": "response",
+  "source": "Submit",
+  "target": "Handle",
+  "property_alphabet": [
+    "Submit",
+    "Handle"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 9,
+    "message_flows": 4,
+    "sequence_structures": 3,
+    "choice_structures": 2,
+    "parallel_structures": 0,
+    "initial_processes": 6
+  },
+  "retained_actions": [
+    {
+      "participant": "Client",
+      "activity": "Rquote",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Client",
+      "activity": "Snotification",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Client",
+      "activity": "Sorder",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Client",
+      "activity": "Submit",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Seller",
+      "activity": "Handle",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Seller",
+      "activity": "RNotification",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Seller",
+      "activity": "ROrder",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Seller",
+      "activity": "Rrequest",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Seller",
+      "activity": "Squote",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "Submit",
+      "source_participant": "Client",
+      "target": "Rrequest",
+      "target_participant": "Seller"
+    },
+    {
+      "source": "Squote",
+      "source_participant": "Seller",
+      "target": "Rquote",
+      "target_participant": "Client"
+    },
+    {
+      "source": "Sorder",
+      "source_participant": "Client",
+      "target": "ROrder",
+      "target_participant": "Seller"
+    },
+    {
+      "source": "Snotification",
+      "source_participant": "Client",
+      "target": "RNotification",
+      "target_participant": "Seller"
+    }
+  ]
+}

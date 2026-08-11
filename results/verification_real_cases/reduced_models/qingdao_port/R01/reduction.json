@@ -1,0 +1,58 @@
+{
+  "constraint_id": "R01",
+  "constraint_type": "response",
+  "source": "orderFF",
+  "target": "sOrder",
+  "property_alphabet": [
+    "orderFF",
+    "sOrder"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 3,
+    "message_flows": 1,
+    "sequence_structures": 1,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 3
+  },
+  "retained_actions": [
+    {
+      "participant": "Freight_Forwarder",
+      "activity": "rOrder",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Freight_Forwarder",
+      "activity": "sOrder",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Owner",
+      "activity": "orderFF",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [
+    {
+      "participant": "Freight_Forwarder",
+      "activity": "sOrder"
+    }
+  ],
+  "retained_message_flows": [
+    {
+      "source": "orderFF",
+      "source_participant": "Owner",
+      "target": "rOrder",
+      "target_participant": "Freight_Forwarder"
+    }
+  ]
+}

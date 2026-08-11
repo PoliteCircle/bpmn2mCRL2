@@ -1,0 +1,14 @@
+act B1, local_B_B3, local_B_B4, C6, local_C_C1, local_C_C2, i_B_B3_C_C1, o_B_B3_C_C1, B3, C1, i_C_C2_B_B4, o_C_C2_B_B4, C2, B4;
+proc
+	B(s0,s1,s2,s3: Bool) = (s0 && !s2) -> B1 . B(false,s1,true,s3) + (s2 && !s3) -> local_B_B3 . B(s0,s1,false,true) + (s3 && !s1) -> local_B_B4 . B(s0,true,s2,false) + delta;
+	C(s0,s1,s2,s3: Bool) = (s0 && !s2) -> local_C_C1 . C(false,s1,true,s3) + (s2 && !s3) -> local_C_C2 . C(s0,s1,false,true) + (s2 && !s3) -> tau . C(s0,s1,false,true) + (s3 && !s1) -> C6 . C(s0,true,s2,false) + delta;
+	MF_B_B3_C_C1 = i_B_B3_C_C1 . o_B_B3_C_C1;
+	MF_C_C2_B_B4 = i_C_C2_B_B4 . o_C_C2_B_B4;
+init
+	allow(
+		{B1, C6, B3, C1, C2, B4},
+		comm(
+			{local_B_B3 | i_B_B3_C_C1 -> B3, o_B_B3_C_C1 | local_C_C1 -> C1, local_C_C2 | i_C_C2_B_B4 -> C2, o_C_C2_B_B4 | local_B_B4 -> B4},
+			B(true,false,false,false) || C(true,false,false,false) || MF_B_B3_C_C1 || MF_C_C2_B_B4
+		)
+	);

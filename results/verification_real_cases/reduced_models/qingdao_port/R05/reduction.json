@@ -1,0 +1,53 @@
+{
+  "constraint_id": "R05",
+  "constraint_type": "response",
+  "source": "makeCrew",
+  "target": "Personnel",
+  "property_alphabet": [
+    "makeCrew",
+    "Personnel"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 3,
+    "message_flows": 1,
+    "sequence_structures": 1,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 3
+  },
+  "retained_actions": [
+    {
+      "participant": "SBGS",
+      "activity": "Personnel",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "SBGS",
+      "activity": "Rcrew",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Shipping_Agency",
+      "activity": "makeCrew",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "makeCrew",
+      "source_participant": "Shipping_Agency",
+      "target": "Rcrew",
+      "target_participant": "SBGS"
+    }
+  ]
+}

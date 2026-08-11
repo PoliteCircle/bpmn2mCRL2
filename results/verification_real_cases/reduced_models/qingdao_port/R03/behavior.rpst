@@ -1,0 +1,3 @@
+Message Flow from declare@Customs_Broker to rDeclaration@Customs
+RPST for Customs_Broker: declare
+RPST for Customs: .(rDeclaration,Ssuccess)

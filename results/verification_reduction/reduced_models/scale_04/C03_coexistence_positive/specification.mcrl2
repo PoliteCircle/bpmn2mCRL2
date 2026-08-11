@@ -1,0 +1,14 @@
+act local_Coordinator_Accept_001, local_Coordinator_Issue_001, local_Participant_01_Complete_001, local_Participant_01_Receive_001, i_Coordinator_Issue_001_Participant_01_Receive_001, o_Coordinator_Issue_001_Participant_01_Receive_001, Issue_001, Receive_001, i_Participant_01_Complete_001_Coordinator_Accept_001, o_Participant_01_Complete_001_Coordinator_Accept_001, Complete_001, Accept_001;
+proc
+	Coordinator(s0,s1,s2,s3,s4,s5,s6: Bool) = (s0 && !s3) -> local_Coordinator_Issue_001 . Coordinator(false,s1,s2,true,s4,s5,s6) + (s3 && !s2) -> local_Coordinator_Accept_001 . Coordinator(s0,s1,true,false,s4,s5,s6) + (s2 && !s4) -> tau . Coordinator(s0,s1,false,s3,true,s5,s6) + (s4 && !s5) -> tau . Coordinator(s0,s1,s2,s3,false,true,s6) + (s5 && !s6) -> tau . Coordinator(s0,s1,s2,s3,s4,false,true) + (s6 && !s1) -> tau . Coordinator(s0,true,s2,s3,s4,s5,false) + delta;
+	Participant_01(s0,s1,s2: Bool) = (s0 && !s2) -> local_Participant_01_Receive_001 . Participant_01(false,s1,true) + (s2 && !s1) -> local_Participant_01_Complete_001 . Participant_01(s0,true,false) + delta;
+	MF_Coordinator_Issue_001_Participant_01_Receive_001 = i_Coordinator_Issue_001_Participant_01_Receive_001 . o_Coordinator_Issue_001_Participant_01_Receive_001;
+	MF_Participant_01_Complete_001_Coordinator_Accept_001 = i_Participant_01_Complete_001_Coordinator_Accept_001 . o_Participant_01_Complete_001_Coordinator_Accept_001;
+init
+	allow(
+		{Issue_001, Receive_001, Complete_001, Accept_001},
+		comm(
+			{local_Coordinator_Issue_001 | i_Coordinator_Issue_001_Participant_01_Receive_001 -> Issue_001, o_Coordinator_Issue_001_Participant_01_Receive_001 | local_Participant_01_Receive_001 -> Receive_001, local_Participant_01_Complete_001 | i_Participant_01_Complete_001_Coordinator_Accept_001 -> Complete_001, o_Participant_01_Complete_001_Coordinator_Accept_001 | local_Coordinator_Accept_001 -> Accept_001},
+			Coordinator(true,false,false,false,false,false,false) || Participant_01(true,false,false) || MF_Coordinator_Issue_001_Participant_01_Receive_001 || MF_Participant_01_Complete_001_Coordinator_Accept_001
+		)
+	);

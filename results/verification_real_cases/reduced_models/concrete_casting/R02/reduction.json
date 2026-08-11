@@ -1,0 +1,225 @@
+{
+  "constraint_id": "R02",
+  "constraint_type": "response",
+  "source": "Draw",
+  "target": "ship",
+  "property_alphabet": [
+    "Draw",
+    "ship"
+  ],
+  "metrics": {
+    "participants": 4,
+    "activities": 20,
+    "message_flows": 9,
+    "sequence_structures": 8,
+    "choice_structures": 4,
+    "parallel_structures": 0,
+    "initial_processes": 13
+  },
+  "retained_actions": [
+    {
+      "participant": "Batching_plant",
+      "activity": "Rorder",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Batching_plant",
+      "activity": "Rrefuse",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Batching_plant",
+      "activity": "Scertificate1",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Batching_plant",
+      "activity": "accepted",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Batching_plant",
+      "activity": "ship",
+      "reasons": [
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "Draw",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "Fill",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "Place",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "Rarrival",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "laboratory",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Laboratory",
+      "activity": "Execute",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Laboratory",
+      "activity": "Provide",
+      "reasons": [
+        "nontransparent fragment",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Laboratory",
+      "activity": "Rspeciment",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Laboratory",
+      "activity": "Verify",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Laboratory",
+      "activity": "suspend",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Works_manager",
+      "activity": "Acquire",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Works_manager",
+      "activity": "Arrange",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Works_manager",
+      "activity": "Rprogramme",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Works_manager",
+      "activity": "refuse",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Works_manager",
+      "activity": "test",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "refuse",
+      "source_participant": "Works_manager",
+      "target": "Rrefuse",
+      "target_participant": "Batching_plant"
+    },
+    {
+      "source": "Provide",
+      "source_participant": "Laboratory",
+      "target": "test",
+      "target_participant": "Works_manager"
+    },
+    {
+      "source": "Draw",
+      "source_participant": "Building_contractor",
+      "target": "Rprogramme",
+      "target_participant": "Works_manager"
+    },
+    {
+      "source": "Place",
+      "source_participant": "Building_contractor",
+      "target": "Rorder",
+      "target_participant": "Batching_plant"
+    },
+    {
+      "source": "Scertificate1",
+      "source_participant": "Batching_plant",
+      "target": "Acquire",
+      "target_participant": "Works_manager"
+    },
+    {
+      "source": "ship",
+      "source_participant": "Batching_plant",
+      "target": "Rarrival",
+      "target_participant": "Building_contractor"
+    },
+    {
+      "source": "Fill",
+      "source_participant": "Building_contractor",
+      "target": "Verify",
+      "target_participant": "Laboratory"
+    },
+    {
+      "source": "laboratory",
+      "source_participant": "Building_contractor",
+      "target": "Rspeciment",
+      "target_participant": "Laboratory"
+    },
+    {
+      "source": "Arrange",
+      "source_participant": "Works_manager",
+      "target": "accepted",
+      "target_participant": "Batching_plant"
+    }
+  ]
+}

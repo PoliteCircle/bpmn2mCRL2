@@ -1,0 +1,16 @@
+act local_Shipping_Agency_shiparr, local_Customs_Clearance2, local_Customs_rArrive, depart, local_Container_Terminal_load, local_Container_Terminal_rArr, local_Container_Terminal_rClearance, i_Customs_Clearance2_Container_Terminal_rClearance, o_Customs_Clearance2_Container_Terminal_rClearance, Clearance2, rClearance, i_Shipping_Agency_shiparr_Container_Terminal_rArr, o_Shipping_Agency_shiparr_Container_Terminal_rArr, shiparr, rArr, i_Container_Terminal_load_Customs_rArrive, o_Container_Terminal_load_Customs_rArrive, load, rArrive;
+proc
+	Shipping_Agency(s0,s1: Bool) = (s0 && !s1) -> local_Shipping_Agency_shiparr . Shipping_Agency(false,true) + delta;
+	Customs(s0,s1,s2: Bool) = (s0 && !s2) -> local_Customs_rArrive . Customs(false,s1,true) + (s2 && !s1) -> local_Customs_Clearance2 . Customs(s0,true,false) + delta;
+	Container_Terminal(s0,s1,s2,s3,s4: Bool) = (s0 && !s2) -> local_Container_Terminal_rArr . Container_Terminal(false,s1,true,s3,s4) + (s2 && !s3) -> local_Container_Terminal_load . Container_Terminal(s0,s1,false,true,s4) + (s3 && !s4) -> local_Container_Terminal_rClearance . Container_Terminal(s0,s1,s2,false,true) + (s4 && !s1) -> depart . Container_Terminal(s0,true,s2,s3,false) + delta;
+	MF_Customs_Clearance2_Container_Terminal_rClearance = i_Customs_Clearance2_Container_Terminal_rClearance . o_Customs_Clearance2_Container_Terminal_rClearance;
+	MF_Shipping_Agency_shiparr_Container_Terminal_rArr = i_Shipping_Agency_shiparr_Container_Terminal_rArr . o_Shipping_Agency_shiparr_Container_Terminal_rArr;
+	MF_Container_Terminal_load_Customs_rArrive = i_Container_Terminal_load_Customs_rArrive . o_Container_Terminal_load_Customs_rArrive;
+init
+	allow(
+		{depart, Clearance2, rClearance, shiparr, rArr, load, rArrive},
+		comm(
+			{local_Customs_Clearance2 | i_Customs_Clearance2_Container_Terminal_rClearance -> Clearance2, o_Customs_Clearance2_Container_Terminal_rClearance | local_Container_Terminal_rClearance -> rClearance, local_Shipping_Agency_shiparr | i_Shipping_Agency_shiparr_Container_Terminal_rArr -> shiparr, o_Shipping_Agency_shiparr_Container_Terminal_rArr | local_Container_Terminal_rArr -> rArr, local_Container_Terminal_load | i_Container_Terminal_load_Customs_rArrive -> load, o_Container_Terminal_load_Customs_rArrive | local_Customs_rArrive -> rArrive},
+			Shipping_Agency(true,false) || Customs(true,false,false) || Container_Terminal(true,false,false,false,false) || MF_Customs_Clearance2_Container_Terminal_rClearance || MF_Shipping_Agency_shiparr_Container_Terminal_rArr || MF_Container_Terminal_load_Customs_rArrive
+		)
+	);

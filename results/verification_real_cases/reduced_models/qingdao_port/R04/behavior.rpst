@@ -1,0 +1,20 @@
+Message Flow from makeER@Shipping_Agency to rER@Freight_Forwarder
+Message Flow from sMan3@Shipping_Agency to rMAN3@Container_Terminal
+Message Flow from sOCTN2@Transport to rOCTN2@Depot
+Message Flow from CTNA@Depot to rCTNarr@Shipping_Agency
+Message Flow from pCTN@Transport to RCTN@Owner
+Message Flow from sOCTN@Owner to rOCTN@Transport
+Message Flow from shiparr@Shipping_Agency to rArr@Container_Terminal
+Message Flow from sOCTN3@Depot to rOCTN3@Container_Terminal
+Message Flow from sMan2@Shipping_Agency to rMan2@Customs
+Message Flow from load@Container_Terminal to rArrive@Customs
+Message Flow from sECTN@Depot to rECTN@Transport
+Message Flow from ask@Shipping_Agency to rSA@Depot
+Message Flow from sER@Freight_Forwarder to rER2@Transport
+RPST for Owner: .(RCTN,sOCTN)
+RPST for Freight_Forwarder: .(rER,sER)
+RPST for Shipping_Agency: .(sMan2,sMan3,makeER,ask,rCTNarr,shiparr)
+RPST for Customs: .(|(rMan2,rArrive),CIQ)
+RPST for Container_Terminal: .(|(rOCTN3,rMAN3,rArr),load)
+RPST for Transport: .(|(rECTN,rER2),pCTN,rOCTN,sOCTN2)
+RPST for Depot: .(rSA,sECTN,CTNA,rOCTN2,sOCTN3)

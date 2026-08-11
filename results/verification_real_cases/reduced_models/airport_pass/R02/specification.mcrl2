@@ -1,0 +1,15 @@
+act No, local_Passenger_Denial, local_Passenger_Permission, local_Passenger_Retrieve, local_Airport_Allow, local_Airport_Disallow, local_Airport_Stamp, i_Airport_Allow_Passenger_Permission, o_Airport_Allow_Passenger_Permission, Allow, Permission, i_Airport_Stamp_Passenger_Retrieve, o_Airport_Stamp_Passenger_Retrieve, Stamp, Retrieve, i_Airport_Disallow_Passenger_Denial, o_Airport_Disallow_Passenger_Denial, Disallow, Denial;
+proc
+	Passenger(s0,s1,s2: Bool) = (s0 && !s1) -> local_Passenger_Denial . Passenger(false,true,s2) + (s0 && !s2) -> local_Passenger_Permission . Passenger(false,s1,true) + (s2 && !s1) -> local_Passenger_Retrieve . Passenger(s0,true,false) + (s2 && !s1) -> No . Passenger(s0,true,false) + delta;
+	Airport(s0,s1,s2: Bool) = (s0 && !s1) -> local_Airport_Disallow . Airport(false,true,s2) + (s0 && !s2) -> local_Airport_Allow . Airport(false,s1,true) + (s2 && !s1) -> local_Airport_Stamp . Airport(s0,true,false) + (s2 && !s1) -> tau . Airport(s0,true,false) + delta;
+	MF_Airport_Allow_Passenger_Permission = i_Airport_Allow_Passenger_Permission . o_Airport_Allow_Passenger_Permission;
+	MF_Airport_Stamp_Passenger_Retrieve = i_Airport_Stamp_Passenger_Retrieve . o_Airport_Stamp_Passenger_Retrieve;
+	MF_Airport_Disallow_Passenger_Denial = i_Airport_Disallow_Passenger_Denial . o_Airport_Disallow_Passenger_Denial;
+init
+	allow(
+		{No, Allow, Permission, Stamp, Retrieve, Disallow, Denial},
+		comm(
+			{local_Airport_Allow | i_Airport_Allow_Passenger_Permission -> Allow, o_Airport_Allow_Passenger_Permission | local_Passenger_Permission -> Permission, local_Airport_Stamp | i_Airport_Stamp_Passenger_Retrieve -> Stamp, o_Airport_Stamp_Passenger_Retrieve | local_Passenger_Retrieve -> Retrieve, local_Airport_Disallow | i_Airport_Disallow_Passenger_Denial -> Disallow, o_Airport_Disallow_Passenger_Denial | local_Passenger_Denial -> Denial},
+			Passenger(true,false,false) || Airport(true,false,false) || MF_Airport_Allow_Passenger_Permission || MF_Airport_Stamp_Passenger_Retrieve || MF_Airport_Disallow_Passenger_Denial
+		)
+	);

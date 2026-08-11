@@ -1,0 +1,119 @@
+{
+  "constraint_id": "R06",
+  "constraint_type": "response",
+  "source": "rSA",
+  "target": "sOCTN2",
+  "property_alphabet": [
+    "rSA",
+    "sOCTN2"
+  ],
+  "metrics": {
+    "participants": 4,
+    "activities": 9,
+    "message_flows": 4,
+    "sequence_structures": 3,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 8
+  },
+  "retained_actions": [
+    {
+      "participant": "Depot",
+      "activity": "rSA",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Depot",
+      "activity": "sECTN",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Owner",
+      "activity": "RCTN",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Owner",
+      "activity": "sOCTN",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Shipping_Agency",
+      "activity": "ask",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "pCTN",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "rECTN",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "rOCTN",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "sOCTN2",
+      "reasons": [
+        "property alphabet"
+      ]
+    }
+  ],
+  "localized_senders": [
+    {
+      "participant": "Transport",
+      "activity": "sOCTN2"
+    }
+  ],
+  "retained_message_flows": [
+    {
+      "source": "pCTN",
+      "source_participant": "Transport",
+      "target": "RCTN",
+      "target_participant": "Owner"
+    },
+    {
+      "source": "sOCTN",
+      "source_participant": "Owner",
+      "target": "rOCTN",
+      "target_participant": "Transport"
+    },
+    {
+      "source": "sECTN",
+      "source_participant": "Depot",
+      "target": "rECTN",
+      "target_participant": "Transport"
+    },
+    {
+      "source": "ask",
+      "source_participant": "Shipping_Agency",
+      "target": "rSA",
+      "target_participant": "Depot"
+    }
+  ]
+}

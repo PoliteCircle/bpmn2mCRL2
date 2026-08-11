@@ -1,0 +1,147 @@
+{
+  "constraint_id": "R02",
+  "constraint_type": "response",
+  "source": "make",
+  "target": "ship",
+  "property_alphabet": [
+    "make",
+    "ship"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 12,
+    "message_flows": 6,
+    "sequence_structures": 4,
+    "choice_structures": 4,
+    "parallel_structures": 0,
+    "initial_processes": 8
+  },
+  "retained_actions": [
+    {
+      "participant": "Client",
+      "activity": "OK",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Client",
+      "activity": "Repayment",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Client",
+      "activity": "Rproduct",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Client",
+      "activity": "make",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Client",
+      "activity": "receive3",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Client",
+      "activity": "refused",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Company",
+      "activity": "Request",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Company",
+      "activity": "Rnotification",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Company",
+      "activity": "Rpayment",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Company",
+      "activity": "available",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Company",
+      "activity": "inavailable",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Company",
+      "activity": "ship",
+      "reasons": [
+        "property alphabet",
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "available",
+      "source_participant": "Company",
+      "target": "receive3",
+      "target_participant": "Client"
+    },
+    {
+      "source": "inavailable",
+      "source_participant": "Company",
+      "target": "OK",
+      "target_participant": "Client"
+    },
+    {
+      "source": "refused",
+      "source_participant": "Client",
+      "target": "Rnotification",
+      "target_participant": "Company"
+    },
+    {
+      "source": "make",
+      "source_participant": "Client",
+      "target": "Rpayment",
+      "target_participant": "Company"
+    },
+    {
+      "source": "ship",
+      "source_participant": "Company",
+      "target": "Rproduct",
+      "target_participant": "Client"
+    },
+    {
+      "source": "Request",
+      "source_participant": "Company",
+      "target": "Repayment",
+      "target_participant": "Client"
+    }
+  ]
+}

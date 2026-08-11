@@ -1,0 +1,53 @@
+{
+  "constraint_id": "R03",
+  "constraint_type": "response",
+  "source": "Sdeparture",
+  "target": "Rdeparture",
+  "property_alphabet": [
+    "Sdeparture",
+    "Rdeparture"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 3,
+    "message_flows": 1,
+    "sequence_structures": 1,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 3
+  },
+  "retained_actions": [
+    {
+      "participant": "agency",
+      "activity": "Rdeparture",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "agency",
+      "activity": "pre",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "port",
+      "activity": "Sdeparture",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "Sdeparture",
+      "source_participant": "port",
+      "target": "pre",
+      "target_participant": "agency"
+    }
+  ]
+}

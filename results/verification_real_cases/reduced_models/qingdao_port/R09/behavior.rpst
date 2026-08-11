@@ -1,0 +1,6 @@
+Message Flow from Clearance2@Customs to rClearance@Container_Terminal
+Message Flow from shiparr@Shipping_Agency to rArr@Container_Terminal
+Message Flow from load@Container_Terminal to rArrive@Customs
+RPST for Shipping_Agency: shiparr
+RPST for Customs: .(rArrive,Clearance2)
+RPST for Container_Terminal: .(rArr,load,rClearance,depart)

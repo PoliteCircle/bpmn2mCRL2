@@ -1,0 +1,8 @@
+act Audit_001, Skip_001;
+proc
+	Coordinator(s0,s1: Bool) = (s0 && !s1) -> Skip_001 . Coordinator(false,true) + (s0 && !s1) -> Audit_001 . Coordinator(false,true) + delta;
+init
+	allow(
+		{Audit_001, Skip_001},
+		Coordinator(true,false)
+	);

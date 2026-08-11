@@ -1,0 +1,169 @@
+{
+  "constraint_id": "C01_responded_existence_positive",
+  "constraint_type": "responded_existence",
+  "source": "Audit_001",
+  "target": "Issue_006",
+  "property_alphabet": [
+    "Audit_001",
+    "Issue_006"
+  ],
+  "metrics": {
+    "participants": 4,
+    "activities": 14,
+    "message_flows": 6,
+    "sequence_structures": 4,
+    "choice_structures": 1,
+    "parallel_structures": 0,
+    "initial_processes": 10
+  },
+  "retained_actions": [
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_003",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_004",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_005",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Audit_001",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_003",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_004",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_005",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_006",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Participant_01",
+      "activity": "Complete_005",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_01",
+      "activity": "Receive_005",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_03",
+      "activity": "Complete_003",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_03",
+      "activity": "Receive_003",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_04",
+      "activity": "Complete_004",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_04",
+      "activity": "Receive_004",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    }
+  ],
+  "localized_senders": [
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_006"
+    }
+  ],
+  "retained_message_flows": [
+    {
+      "source": "Issue_003",
+      "source_participant": "Coordinator",
+      "target": "Receive_003",
+      "target_participant": "Participant_03"
+    },
+    {
+      "source": "Complete_003",
+      "source_participant": "Participant_03",
+      "target": "Accept_003",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_004",
+      "source_participant": "Coordinator",
+      "target": "Receive_004",
+      "target_participant": "Participant_04"
+    },
+    {
+      "source": "Complete_004",
+      "source_participant": "Participant_04",
+      "target": "Accept_004",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_005",
+      "source_participant": "Coordinator",
+      "target": "Receive_005",
+      "target_participant": "Participant_01"
+    },
+    {
+      "source": "Complete_005",
+      "source_participant": "Participant_01",
+      "target": "Accept_005",
+      "target_participant": "Coordinator"
+    }
+  ]
+}

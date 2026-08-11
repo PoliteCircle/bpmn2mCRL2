@@ -1,0 +1,47 @@
+{
+  "constraint_id": "C07_precedence_positive",
+  "constraint_type": "precedence",
+  "source": "Issue_001",
+  "target": "Receive_001",
+  "property_alphabet": [
+    "Issue_001",
+    "Receive_001"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 2,
+    "message_flows": 1,
+    "sequence_structures": 1,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 3
+  },
+  "retained_actions": [
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_001",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_01",
+      "activity": "Receive_001",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "Issue_001",
+      "source_participant": "Coordinator",
+      "target": "Receive_001",
+      "target_participant": "Participant_01"
+    }
+  ]
+}

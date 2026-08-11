@@ -1,0 +1,135 @@
+{
+  "constraint_id": "R03",
+  "constraint_type": "response",
+  "source": "Collect",
+  "target": "Eat",
+  "property_alphabet": [
+    "Collect",
+    "Eat"
+  ],
+  "metrics": {
+    "participants": 3,
+    "activities": 11,
+    "message_flows": 5,
+    "sequence_structures": 3,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 8
+  },
+  "retained_actions": [
+    {
+      "participant": "chef",
+      "activity": "InformEm",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "chef",
+      "activity": "needed",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "employee",
+      "activity": "Collect",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "employee",
+      "activity": "Hand",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "employee",
+      "activity": "Inform",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "employee",
+      "activity": "Meal",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "employee",
+      "activity": "Setoff",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "guest",
+      "activity": "Eat",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "guest",
+      "activity": "Pay",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "guest",
+      "activity": "Take",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "guest",
+      "activity": "ready",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "Pay",
+      "source_participant": "guest",
+      "target": "Collect",
+      "target_participant": "employee"
+    },
+    {
+      "source": "Hand",
+      "source_participant": "employee",
+      "target": "Take",
+      "target_participant": "guest"
+    },
+    {
+      "source": "Setoff",
+      "source_participant": "employee",
+      "target": "ready",
+      "target_participant": "guest"
+    },
+    {
+      "source": "Inform",
+      "source_participant": "employee",
+      "target": "needed",
+      "target_participant": "chef"
+    },
+    {
+      "source": "InformEm",
+      "source_participant": "chef",
+      "target": "Meal",
+      "target_participant": "employee"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+    xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+    xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+    xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+    xmlns:constraint="https://example.org/bpmn/constraint"
+    id="Definitions_PossibleResponse"
+    targetNamespace="https://example.org/possible-response">
+  <bpmn:collaboration id="Collaboration_PossibleResponse">
+    <bpmn:participant id="Participant_Coordinator" name="Coordinator" processRef="Process_Coordinator" />
+    <bpmn:participant id="Participant_Executor" name="Executor" processRef="Process_Executor" />
+    <bpmn:messageFlow id="Message_Request" sourceRef="Task_Send" targetRef="Task_Receive" />
+    <bpmn:messageFlow
+        id="Constraint_Response_Send_Approve"
+        sourceRef="Task_Send"
+        targetRef="Task_Approve"
+        constraint:declarative="response" />
+  </bpmn:collaboration>
+
+  <bpmn:process id="Process_Coordinator" isExecutable="false">
+    <bpmn:startEvent id="Start_Coordinator">
+      <bpmn:outgoing>Flow_C0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_Prepare" name="Prepare_request">
+      <bpmn:incoming>Flow_C0</bpmn:incoming>
+      <bpmn:outgoing>Flow_C1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Send" name="Send_request">
+      <bpmn:incoming>Flow_C1</bpmn:incoming>
+      <bpmn:outgoing>Flow_C2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Coordinator">
+      <bpmn:incoming>Flow_C2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_C0" sourceRef="Start_Coordinator" targetRef="Task_Prepare" />
+    <bpmn:sequenceFlow id="Flow_C1" sourceRef="Task_Prepare" targetRef="Task_Send" />
+    <bpmn:sequenceFlow id="Flow_C2" sourceRef="Task_Send" targetRef="End_Coordinator" />
+  </bpmn:process>
+
+  <bpmn:process id="Process_Executor" isExecutable="false">
+    <bpmn:startEvent id="Start_Executor">
+      <bpmn:outgoing>Flow_E1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_Receive" name="Receive_request">
+      <bpmn:incoming>Flow_E1</bpmn:incoming>
+      <bpmn:outgoing>Flow_E2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_Decision" name="Decision">
+      <bpmn:incoming>Flow_E2</bpmn:incoming>
+      <bpmn:outgoing>Flow_Approve</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Reject</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_Approve" name="Approve_request">
+      <bpmn:incoming>Flow_Approve</bpmn:incoming>
+      <bpmn:outgoing>Flow_E3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Reject" name="Reject_request">
+      <bpmn:incoming>Flow_Reject</bpmn:incoming>
+      <bpmn:outgoing>Flow_E4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_Merge">
+      <bpmn:incoming>Flow_E3</bpmn:incoming>
+      <bpmn:incoming>Flow_E4</bpmn:incoming>
+      <bpmn:outgoing>Flow_E5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_Executor">
+      <bpmn:incoming>Flow_E5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_E1" sourceRef="Start_Executor" targetRef="Task_Receive" />
+    <bpmn:sequenceFlow id="Flow_E2" sourceRef="Task_Receive" targetRef="Gateway_Decision" />
+    <bpmn:sequenceFlow id="Flow_Approve" sourceRef="Gateway_Decision" targetRef="Task_Approve" />
+    <bpmn:sequenceFlow id="Flow_Reject" sourceRef="Gateway_Decision" targetRef="Task_Reject" />
+    <bpmn:sequenceFlow id="Flow_E3" sourceRef="Task_Approve" targetRef="Gateway_Merge" />
+    <bpmn:sequenceFlow id="Flow_E4" sourceRef="Task_Reject" targetRef="Gateway_Merge" />
+    <bpmn:sequenceFlow id="Flow_E5" sourceRef="Gateway_Merge" targetRef="End_Executor" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="Diagram_PossibleResponse">
+    <bpmndi:BPMNPlane id="Plane_PossibleResponse" bpmnElement="Collaboration_PossibleResponse">
+      <bpmndi:BPMNShape id="Participant_Coordinator_di" bpmnElement="Participant_Coordinator" isHorizontal="true">
+        <dc:Bounds x="100" y="50" width="750" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_Coordinator_di" bpmnElement="Start_Coordinator">
+        <dc:Bounds x="150" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Prepare_di" bpmnElement="Task_Prepare">
+        <dc:Bounds x="230" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Send_di" bpmnElement="Task_Send">
+        <dc:Bounds x="400" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Coordinator_di" bpmnElement="End_Coordinator">
+        <dc:Bounds x="560" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_C0_di" bpmnElement="Flow_C0">
+        <di:waypoint x="186" y="140" />
+        <di:waypoint x="230" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_C1_di" bpmnElement="Flow_C1">
+        <di:waypoint x="330" y="140" />
+        <di:waypoint x="400" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_C2_di" bpmnElement="Flow_C2">
+        <di:waypoint x="500" y="140" />
+        <di:waypoint x="560" y="140" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNShape id="Participant_Executor_di" bpmnElement="Participant_Executor" isHorizontal="true">
+        <dc:Bounds x="100" y="300" width="750" height="280" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_Executor_di" bpmnElement="Start_Executor">
+        <dc:Bounds x="150" y="422" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Receive_di" bpmnElement="Task_Receive">
+        <dc:Bounds x="230" y="400" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Decision_di" bpmnElement="Gateway_Decision" isMarkerVisible="true">
+        <dc:Bounds x="380" y="415" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Approve_di" bpmnElement="Task_Approve">
+        <dc:Bounds x="480" y="330" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Reject_di" bpmnElement="Task_Reject">
+        <dc:Bounds x="480" y="470" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Merge_di" bpmnElement="Gateway_Merge" isMarkerVisible="true">
+        <dc:Bounds x="640" y="415" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Executor_di" bpmnElement="End_Executor">
+        <dc:Bounds x="750" y="422" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_E1_di" bpmnElement="Flow_E1">
+        <di:waypoint x="186" y="440" />
+        <di:waypoint x="230" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_E2_di" bpmnElement="Flow_E2">
+        <di:waypoint x="330" y="440" />
+        <di:waypoint x="380" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Approve_di" bpmnElement="Flow_Approve">
+        <di:waypoint x="405" y="415" />
+        <di:waypoint x="405" y="370" />
+        <di:waypoint x="480" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Reject_di" bpmnElement="Flow_Reject">
+        <di:waypoint x="405" y="465" />
+        <di:waypoint x="405" y="510" />
+        <di:waypoint x="480" y="510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_E3_di" bpmnElement="Flow_E3">
+        <di:waypoint x="580" y="370" />
+        <di:waypoint x="665" y="370" />
+        <di:waypoint x="665" y="415" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_E4_di" bpmnElement="Flow_E4">
+        <di:waypoint x="580" y="510" />
+        <di:waypoint x="665" y="510" />
+        <di:waypoint x="665" y="465" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_E5_di" bpmnElement="Flow_E5">
+        <di:waypoint x="690" y="440" />
+        <di:waypoint x="750" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Message_Request_di" bpmnElement="Message_Request">
+        <di:waypoint x="450" y="180" />
+        <di:waypoint x="450" y="260" />
+        <di:waypoint x="280" y="260" />
+        <di:waypoint x="280" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Constraint_Response_Send_Approve_di" bpmnElement="Constraint_Response_Send_Approve">
+        <di:waypoint x="500" y="140" />
+        <di:waypoint x="620" y="140" />
+        <di:waypoint x="620" y="370" />
+        <di:waypoint x="580" y="370" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,5 @@
+Message Flow from Sreceipt1@agency to receipt1@forwarder
+Message Flow from man2@agency to man2@forwarder
+Message Flow from SO@forwarder to RSO@agency
+RPST for forwarder: .(SO,man2,receipt1)
+RPST for agency: .(RSO,man2,Sreceipt1)

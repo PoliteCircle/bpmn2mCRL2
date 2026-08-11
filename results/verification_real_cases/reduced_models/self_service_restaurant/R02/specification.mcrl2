@@ -1,0 +1,13 @@
+act local_employee_Inform, InformEm, local_chef_needed, i_employee_Inform_chef_needed, o_employee_Inform_chef_needed, Inform, needed;
+proc
+	employee(s0,s1: Bool) = (s0 && !s1) -> local_employee_Inform . employee(false,true) + delta;
+	chef(s0,s1,s2: Bool) = (s0 && !s2) -> local_chef_needed . chef(false,s1,true) + (s2 && !s1) -> InformEm . chef(s0,true,false) + delta;
+	MF_employee_Inform_chef_needed = i_employee_Inform_chef_needed . o_employee_Inform_chef_needed;
+init
+	allow(
+		{InformEm, Inform, needed},
+		comm(
+			{local_employee_Inform | i_employee_Inform_chef_needed -> Inform, o_employee_Inform_chef_needed | local_chef_needed -> needed},
+			employee(true,false) || chef(true,false,false) || MF_employee_Inform_chef_needed
+		)
+	);

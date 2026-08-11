@@ -1,0 +1,92 @@
+{
+  "constraint_id": "R02",
+  "constraint_type": "response",
+  "source": "Disallow",
+  "target": "No",
+  "property_alphabet": [
+    "Disallow",
+    "No"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 7,
+    "message_flows": 3,
+    "sequence_structures": 2,
+    "choice_structures": 4,
+    "parallel_structures": 0,
+    "initial_processes": 5
+  },
+  "retained_actions": [
+    {
+      "participant": "Airport",
+      "activity": "Allow",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Airport",
+      "activity": "Disallow",
+      "reasons": [
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Airport",
+      "activity": "Stamp",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Passenger",
+      "activity": "Denial",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Passenger",
+      "activity": "No",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Passenger",
+      "activity": "Permission",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Passenger",
+      "activity": "Retrieve",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "Allow",
+      "source_participant": "Airport",
+      "target": "Permission",
+      "target_participant": "Passenger"
+    },
+    {
+      "source": "Stamp",
+      "source_participant": "Airport",
+      "target": "Retrieve",
+      "target_participant": "Passenger"
+    },
+    {
+      "source": "Disallow",
+      "source_participant": "Airport",
+      "target": "Denial",
+      "target_participant": "Passenger"
+    }
+  ]
+}

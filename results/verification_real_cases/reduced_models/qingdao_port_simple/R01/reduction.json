@@ -1,0 +1,200 @@
+{
+  "constraint_id": "R01",
+  "constraint_type": "response",
+  "source": "SO",
+  "target": "Rdeparture",
+  "property_alphabet": [
+    "SO",
+    "Rdeparture"
+  ],
+  "metrics": {
+    "participants": 3,
+    "activities": 17,
+    "message_flows": 8,
+    "sequence_structures": 3,
+    "choice_structures": 0,
+    "parallel_structures": 2,
+    "initial_processes": 11
+  },
+  "retained_actions": [
+    {
+      "participant": "agency",
+      "activity": "CTN",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "agency",
+      "activity": "RSO",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "agency",
+      "activity": "Rdeparture",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "agency",
+      "activity": "Sarrival",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "agency",
+      "activity": "Sreceipt1",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "agency",
+      "activity": "man1",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "agency",
+      "activity": "man2",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "agency",
+      "activity": "pre",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "forwarder",
+      "activity": "SO",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "forwarder",
+      "activity": "Sreceipt2",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "forwarder",
+      "activity": "man2",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "forwarder",
+      "activity": "receipt1",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "port",
+      "activity": "Rarrival",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "port",
+      "activity": "Sdeparture",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "port",
+      "activity": "manifest1",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "port",
+      "activity": "prepare",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "port",
+      "activity": "receipt2",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "Sreceipt1",
+      "source_participant": "agency",
+      "target": "receipt1",
+      "target_participant": "forwarder"
+    },
+    {
+      "source": "man2",
+      "source_participant": "agency",
+      "target": "man2",
+      "target_participant": "forwarder"
+    },
+    {
+      "source": "CTN",
+      "source_participant": "agency",
+      "target": "prepare",
+      "target_participant": "port"
+    },
+    {
+      "source": "Sreceipt2",
+      "source_participant": "forwarder",
+      "target": "receipt2",
+      "target_participant": "port"
+    },
+    {
+      "source": "man1",
+      "source_participant": "agency",
+      "target": "manifest1",
+      "target_participant": "port"
+    },
+    {
+      "source": "Sarrival",
+      "source_participant": "agency",
+      "target": "Rarrival",
+      "target_participant": "port"
+    },
+    {
+      "source": "Sdeparture",
+      "source_participant": "port",
+      "target": "pre",
+      "target_participant": "agency"
+    },
+    {
+      "source": "SO",
+      "source_participant": "forwarder",
+      "target": "RSO",
+      "target_participant": "agency"
+    }
+  ]
+}

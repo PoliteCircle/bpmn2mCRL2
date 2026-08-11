@@ -1,0 +1,15 @@
+Message Flow from Complete_001@Participant_01 to Accept_001@Coordinator
+Message Flow from Handoff_002@Participant_01 to Receive_002@Participant_02
+Message Flow from Complete_002@Participant_02 to Accept_002@Coordinator
+Message Flow from Issue_003@Coordinator to Receive_003@Participant_03
+Message Flow from Complete_003@Participant_03 to Accept_003@Coordinator
+Message Flow from Issue_004@Coordinator to Receive_004@Participant_04
+Message Flow from Complete_004@Participant_04 to Accept_004@Coordinator
+Message Flow from Issue_005@Coordinator to Receive_005@Participant_01
+Message Flow from Complete_005@Participant_01 to Accept_005@Coordinator
+Message Flow from Issue_006@Coordinator to Receive_006@Participant_02
+RPST for Coordinator: .(|(Accept_002,Accept_001),tau,Issue_003,Accept_003,Issue_004,Accept_004,Issue_005,Accept_005,Issue_006)
+RPST for Participant_01: .(Complete_001,Handoff_002,Receive_005,Complete_005)
+RPST for Participant_02: .(Receive_002,Complete_002,Receive_006)
+RPST for Participant_03: .(Receive_003,Complete_003)
+RPST for Participant_04: .(Receive_004,Complete_004)

@@ -1,0 +1,7 @@
+Message Flow from Sscore3@CSB to View@CSF
+Message Flow from Sscore2@SS to Rscore2@CSB
+Message Flow from Sscore@SS to Rscore@CSB
+Message Flow from report@SS to Action_delay@CSB
+RPST for CSF: .(RequestCS,View)
+RPST for CSB: .(+(Rscore2,.(Action_delay,Rscore)),Sscore3)
+RPST for SS: +(Sscore2,.(report,Sscore))

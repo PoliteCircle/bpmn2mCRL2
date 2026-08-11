@@ -1,0 +1,18 @@
+act local_Owner_RCTN, local_Owner_sOCTN, local_Shipping_Agency_ask, local_Transport_pCTN, local_Transport_rECTN, local_Transport_rOCTN, sOCTN2, local_Depot_rSA, local_Depot_sECTN, i_Transport_pCTN_Owner_RCTN, o_Transport_pCTN_Owner_RCTN, pCTN, RCTN, i_Owner_sOCTN_Transport_rOCTN, o_Owner_sOCTN_Transport_rOCTN, sOCTN, rOCTN, i_Depot_sECTN_Transport_rECTN, o_Depot_sECTN_Transport_rECTN, sECTN, rECTN, i_Shipping_Agency_ask_Depot_rSA, o_Shipping_Agency_ask_Depot_rSA, ask, rSA;
+proc
+	Owner(s0,s1,s2: Bool) = (s0 && !s2) -> local_Owner_RCTN . Owner(false,s1,true) + (s2 && !s1) -> local_Owner_sOCTN . Owner(s0,true,false) + delta;
+	Shipping_Agency(s0,s1: Bool) = (s0 && !s1) -> local_Shipping_Agency_ask . Shipping_Agency(false,true) + delta;
+	Transport(s0,s1,s2,s3,s4: Bool) = (s0 && !s2) -> local_Transport_rECTN . Transport(false,s1,true,s3,s4) + (s2 && !s3) -> local_Transport_pCTN . Transport(s0,s1,false,true,s4) + (s3 && !s4) -> local_Transport_rOCTN . Transport(s0,s1,s2,false,true) + (s4 && !s1) -> sOCTN2 . Transport(s0,true,s2,s3,false) + delta;
+	Depot(s0,s1,s2: Bool) = (s0 && !s2) -> local_Depot_rSA . Depot(false,s1,true) + (s2 && !s1) -> local_Depot_sECTN . Depot(s0,true,false) + delta;
+	MF_Transport_pCTN_Owner_RCTN = i_Transport_pCTN_Owner_RCTN . o_Transport_pCTN_Owner_RCTN;
+	MF_Owner_sOCTN_Transport_rOCTN = i_Owner_sOCTN_Transport_rOCTN . o_Owner_sOCTN_Transport_rOCTN;
+	MF_Depot_sECTN_Transport_rECTN = i_Depot_sECTN_Transport_rECTN . o_Depot_sECTN_Transport_rECTN;
+	MF_Shipping_Agency_ask_Depot_rSA = i_Shipping_Agency_ask_Depot_rSA . o_Shipping_Agency_ask_Depot_rSA;
+init
+	allow(
+		{sOCTN2, pCTN, RCTN, sOCTN, rOCTN, sECTN, rECTN, ask, rSA},
+		comm(
+			{local_Transport_pCTN | i_Transport_pCTN_Owner_RCTN -> pCTN, o_Transport_pCTN_Owner_RCTN | local_Owner_RCTN -> RCTN, local_Owner_sOCTN | i_Owner_sOCTN_Transport_rOCTN -> sOCTN, o_Owner_sOCTN_Transport_rOCTN | local_Transport_rOCTN -> rOCTN, local_Depot_sECTN | i_Depot_sECTN_Transport_rECTN -> sECTN, o_Depot_sECTN_Transport_rECTN | local_Transport_rECTN -> rECTN, local_Shipping_Agency_ask | i_Shipping_Agency_ask_Depot_rSA -> ask, o_Shipping_Agency_ask_Depot_rSA | local_Depot_rSA -> rSA},
+			Owner(true,false,false) || Shipping_Agency(true,false) || Transport(true,false,false,false,false) || Depot(true,false,false) || MF_Transport_pCTN_Owner_RCTN || MF_Owner_sOCTN_Transport_rOCTN || MF_Depot_sECTN_Transport_rECTN || MF_Shipping_Agency_ask_Depot_rSA
+		)
+	);

@@ -1,0 +1,33 @@
+Message Flow from Issue_003@Coordinator to Receive_003@Participant_03
+Message Flow from Complete_003@Participant_03 to Accept_003@Coordinator
+Message Flow from Issue_004@Coordinator to Receive_004@Participant_04
+Message Flow from Complete_004@Participant_04 to Accept_004@Coordinator
+Message Flow from Issue_005@Coordinator to Receive_005@Participant_05
+Message Flow from Complete_005@Participant_05 to Accept_005@Coordinator
+Message Flow from Issue_006@Coordinator to Receive_006@Participant_06
+Message Flow from Complete_006@Participant_06 to Accept_006@Coordinator
+Message Flow from Handoff_007@Participant_06 to Receive_007@Participant_07
+Message Flow from Complete_007@Participant_07 to Accept_007@Coordinator
+Message Flow from Issue_008@Coordinator to Receive_008@Participant_08
+Message Flow from Complete_008@Participant_08 to Accept_008@Coordinator
+Message Flow from Issue_009@Coordinator to Receive_009@Participant_01
+Message Flow from Complete_009@Participant_01 to Accept_009@Coordinator
+Message Flow from Issue_010@Coordinator to Receive_010@Participant_02
+Message Flow from Complete_010@Participant_02 to Accept_010@Coordinator
+Message Flow from Handoff_011@Participant_02 to Receive_011@Participant_03
+Message Flow from Complete_011@Participant_03 to Accept_011@Coordinator
+Message Flow from Issue_012@Coordinator to Receive_012@Participant_04
+Message Flow from Complete_012@Participant_04 to Accept_012@Coordinator
+Message Flow from Issue_013@Coordinator to Receive_013@Participant_05
+Message Flow from Complete_013@Participant_05 to Accept_013@Coordinator
+Message Flow from Issue_014@Coordinator to Receive_014@Participant_06
+Message Flow from Complete_014@Participant_06 to Accept_014@Coordinator
+RPST for Coordinator: .(+(tau,Audit_001),Issue_003,Accept_003,Issue_004,Accept_004,Issue_005,Accept_005,Issue_006,Accept_006,Accept_007,Issue_008,Accept_008,|(.(Issue_009,Accept_009),.(Issue_010,Accept_010)),tau,Accept_011,Issue_012,Accept_012,Issue_013,Accept_013,Issue_014,Accept_014,Issue_016,tau)
+RPST for Participant_01: .(Receive_009,Complete_009)
+RPST for Participant_02: .(Receive_010,Complete_010,Handoff_011)
+RPST for Participant_03: .(Receive_003,Complete_003,Receive_011,Complete_011)
+RPST for Participant_04: .(Receive_004,Complete_004,Receive_012,Complete_012)
+RPST for Participant_05: .(Receive_005,Complete_005,Receive_013,Complete_013)
+RPST for Participant_06: .(Receive_006,Complete_006,Handoff_007,Receive_014,Complete_014)
+RPST for Participant_07: .(Receive_007,Complete_007)
+RPST for Participant_08: .(Receive_008,Complete_008)

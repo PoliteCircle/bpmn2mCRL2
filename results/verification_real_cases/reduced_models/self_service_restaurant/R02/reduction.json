@@ -1,0 +1,58 @@
+{
+  "constraint_id": "R02",
+  "constraint_type": "response",
+  "source": "Inform",
+  "target": "InformEm",
+  "property_alphabet": [
+    "Inform",
+    "InformEm"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 3,
+    "message_flows": 1,
+    "sequence_structures": 1,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 3
+  },
+  "retained_actions": [
+    {
+      "participant": "chef",
+      "activity": "InformEm",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "chef",
+      "activity": "needed",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "employee",
+      "activity": "Inform",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [
+    {
+      "participant": "chef",
+      "activity": "InformEm"
+    }
+  ],
+  "retained_message_flows": [
+    {
+      "source": "Inform",
+      "source_participant": "employee",
+      "target": "needed",
+      "target_participant": "chef"
+    }
+  ]
+}

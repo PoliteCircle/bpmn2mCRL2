@@ -1,0 +1,87 @@
+{
+  "constraint_id": "R02",
+  "constraint_type": "response",
+  "source": "RSO",
+  "target": "receipt1",
+  "property_alphabet": [
+    "RSO",
+    "receipt1"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 6,
+    "message_flows": 3,
+    "sequence_structures": 2,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 5
+  },
+  "retained_actions": [
+    {
+      "participant": "agency",
+      "activity": "RSO",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "agency",
+      "activity": "Sreceipt1",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "agency",
+      "activity": "man2",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "forwarder",
+      "activity": "SO",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "forwarder",
+      "activity": "man2",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "forwarder",
+      "activity": "receipt1",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "Sreceipt1",
+      "source_participant": "agency",
+      "target": "receipt1",
+      "target_participant": "forwarder"
+    },
+    {
+      "source": "man2",
+      "source_participant": "agency",
+      "target": "man2",
+      "target_participant": "forwarder"
+    },
+    {
+      "source": "SO",
+      "source_participant": "forwarder",
+      "target": "RSO",
+      "target_participant": "agency"
+    }
+  ]
+}

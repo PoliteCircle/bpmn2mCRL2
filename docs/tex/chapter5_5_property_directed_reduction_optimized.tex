@@ -1,0 +1,248 @@
+% 第 5.5 节替换稿。
+% 依赖论文现有宏包：amsmath、amssymb、booktabs、tabularx、array、algorithm2e。
+% 本文件仅包含正文，不包含 \documentclass 与导言区。
+
+\section{使用扩展会话类型缩减验证复杂度}
+\label{sec:property-directed-reduction}
+
+前述方法将协作业务流程中的参与方子流程与消息流分别建模为
+mCRL2 进程，再通过通信、限制和并行组合得到全模型。全模型完整保留
+公共协作视图中的可观察行为，适合验证全局死锁、完整终止等系统级性质；
+但当待验证业务约束只涉及少量活动时，与约束无关的参与方、消息进程和
+并行分支仍会进入状态空间。随着参与方、消息流和并行结构数量增长，这些
+无关行为会显著增加线性化与性质求解的开销。
+
+本文的验证框架同时包含全模型验证路径和缩减模型验证路径。前者作为
+完整语义基线，后者面向单条业务约束，在生成 mCRL2 模型之前缩减扩展
+全局会话类型。缩减模型的构造过程为
+\begin{equation}
+  C \xrightarrow{\mathrm{Global}} G(C)
+    \xrightarrow{\mathrm{Reduce}_{\varphi}} G_{\varphi}
+    \xrightarrow{\mathrm{Rebuild}} C_{\varphi}
+    \xrightarrow{\mathrm{mCRL2}} \mathcal{M}(C_{\varphi}),
+  \label{eq:reduction-pipeline}
+\end{equation}
+其中，$C$ 为原协作业务流程，$G(C)$ 为其扩展全局会话类型，
+$\varphi$ 为待验证业务约束，$G_{\varphi}$ 为与 $\varphi$ 相关的全局行为，
+$C_{\varphi}$ 为据此重构的缩减协作流程。两条验证路径使用相同的 BPMN
+解析、消息通信语义、业务约束翻译和 mCRL2 求解工具，差异仅在于进入
+mCRL2 转换前是否执行面向性质的缩减。因此，第~\ref{chap:多场景案例验证与现有方法对比}~章中的
+配对实验可以把结果差异归因于验证对象是否缩减，而不是求解器或语义实现
+不同。
+
+\subsection{研究意义与方案选择}
+\label{subsec:reduction-strategy-selection}
+
+设协作业务流程包含参与方集合 $\mathcal{P}$ 和消息流集合 $M$。全模型
+包含 $|\mathcal{P}|$ 个参与方进程与 $|M|$ 个消息进程，初始进程数量为
+$N_{\mathrm{proc}}(C)=|\mathcal{P}|+|M|$。若参与方进程 $P_i$ 的局部状态数
+为 $s_i$，消息进程 $Q_m$ 的局部状态数为 $q_m$，则并行组合状态数满足
+如下乘积上界：
+\begin{equation}
+  \left|\mathrm{States}(\mathcal{M}(C))\right|
+  \leq
+  \prod_{i\in\mathcal{P}} s_i
+  \prod_{m\in M} q_m.
+  \label{eq:full-model-state-upper-bound}
+\end{equation}
+同步关系会排除部分不可达组合，因此实际状态数通常低于该上界；但式
+\eqref{eq:full-model-state-upper-bound} 表明，每增加一个参与方进程或消息
+进程，都可能引入新的状态乘积因子。并行结构还会产生大量交错执行。若一个
+并行块含 $k$ 个分支，各分支分别包含 $n_1,\ldots,n_k$ 个保持局部顺序的
+活动，则忽略同步约束时，其交错序列数为
+\begin{equation}
+  N_{\mathrm{interleave}}
+  =\frac{(n_1+\cdots+n_k)!}{n_1!\cdots n_k!}.
+  \label{eq:parallel-interleavings}
+\end{equation}
+即使某一分支与当前业务约束无关，该分支仍会与相关分支交错并形成额外
+状态。因此，缩减应在状态空间生成之前进行，而不是在完整 LTS 已经生成后
+再隐藏无关动作。
+
+表~\ref{tab:reduction-strategy-comparison} 比较了三种缩减位置。本文选择
+扩展全局会话类型作为中间表示：它既保留参与方内部的顺序、排他与并行结构，
+又显式记录跨参与方消息端点，因而比直接在 BPMN 图上删除节点更便于给出
+形式化规则；同时，它位于 mCRL2 模型生成之前，可以避免完整状态空间的
+初始构造开销。
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \caption{不同性质相关缩减位置的比较}
+  \label{tab:reduction-strategy-comparison}
+  \begin{tabularx}{\textwidth}{
+      >{\centering\arraybackslash}p{0.20\textwidth}
+      >{\raggedright\arraybackslash}X
+      >{\raggedright\arraybackslash}X
+      >{\centering\arraybackslash}p{0.15\textwidth}}
+    \toprule
+    缩减位置 & 优点 & 主要局限 & 避免完整状态空间生成 \\
+    \midrule
+    BPMN 协作图 & 直接作用于原模型，结果便于业务人员理解
+      & 图级删除规则难以完整表达消息因果与并行汇合的语义条件 & 是 \\
+    完整 LTS & 可复用成熟的隐藏、互模拟与最小化工具
+      & 完整状态空间已经生成，不能降低初始线性化和状态构造成本 & 否 \\
+    扩展全局会话类型 & 同时保留局部控制流和跨参与方消息关系，便于形式化描述缩减规则
+      & 必须给出严格的透明性条件和保持性证明 & 是 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+缩减目标不是获得节点数最少的子模型，而是在限定语义范围内保持待验证
+约束所观察到的行为。设 $\Sigma_{\varphi}=\mathrm{Act}(\varphi)$ 为
+$\varphi$ 直接引用的活动字母表，$\mathrm{MTr}(C)$ 为 $C$ 的有限最大执行
+迹集合，$\pi_{\Sigma}(\sigma)$ 表示执行迹 $\sigma$ 在字母表 $\Sigma$
+上的投影。本文要求
+\begin{equation}
+  \pi_{\Sigma_{\varphi}}\!\left(\mathrm{MTr}(C)\right)
+  =
+  \pi_{\Sigma_{\varphi}}\!\left(\mathrm{MTr}(C_{\varphi})\right).
+  \label{eq:maximal-trace-projection-preservation}
+\end{equation}
+第~\ref{sec:业务约束翻译}~节中的响应存在、共存、响应、前置和后继五类
+ConDec 约束，其真值仅依赖约束活动在有限最大执行迹上的出现性和相对次序。
+因此，式~\eqref{eq:maximal-trace-projection-preservation} 成立时，全模型与
+缩减模型对这五类约束给出相同判定。
+
+为使证明前提与实现行为一致，本文将缩减的适用范围限定如下：协作业务
+流程有限、无环且结构化，只含顺序、排他和并行组合；约束所引用的活动标签
+在协作范围内具有唯一位置；每个消息活动至多属于一条消息流，接收端不存在
+多发送者歧义；消息采用可靠异步语义，已经执行的发送不因接收方尚未执行而
+阻塞；待验证性质属于上述五类有限迹约束。循环、非结构化网关、数据条件，
+以及显式观察缓冲区内容、内部动作、全局死锁或完整终止的性质，仍使用全模型
+验证路径。实现对越出该范围的输入显式报错，不继续执行无法证明安全的缩减。
+
+\subsection{缩减规则与算法}
+\label{subsec:property-reduction-rules}
+
+缩减算法首先把每个参与方的流程树转换为带虚拟入口与出口的结构化因果图。
+对于顺序结构，前一子结构的出口连接后一子结构的入口；对于排他和并行结构，
+各分支分别连接共同入口与共同出口。虚拟节点不对应业务活动，只用于保持
+单入单出边界与分支间的独立因果通道。该表示的节点数和边数与流程树规模
+线性相关，并能避免把排他分支错误地合并为同一条执行路径。
+
+算法随后以 $\Sigma_{\varphi}$ 对应的活动实例为种子，计算必要行为闭包
+$K_{\varphi}$。闭包反复加入以下行为：（1）保留接收活动所依赖的发送端；
+（2）保留任意两个性质活动之间所有因果通道上的消息边及其端点；（3）保留
+使性质活动可达所必需的非透明局部前缀；（4）保留决定性质活动是否发生的
+排他结构以及不能安全删除的并行汇合结构；（5）对无法证明透明的片段采用
+保守策略，保留其全部活动。
+
+这里必须取所有相关因果通道的并集，不能仅选择消息边最少或路径最短的一条
+通道。当两个性质活动之间存在多条排他通道时，若只保留一条通道并把另一条
+替换为静默路径，原本受消息依赖限制的分支就可能产生新的性质投影，从而
+破坏式~\eqref{eq:maximal-trace-projection-preservation}。
+
+片段透明性由三个条件共同决定：其一，片段不含 $\Sigma_{\varphi}$ 中的
+活动；其二，每次进入该片段后均能在有限步内到达其结构出口；其三，删除
+片段不改变相关活动的可达性、排他选择和必要并行汇合。第二个条件通过全局
+不动点计算。普通局部活动和已启用的发送能够完成；接收活动只有在对应发送端
+被证明必然发生时才被视为可完成；顺序结构要求组成片段逐项完成，排他结构
+要求每个可选分支都能完成，并行结构要求所有分支都能完成。未能在不动点中
+得到证明的片段不会被删除。
+
+表~\ref{tab:property-reduction-rules} 给出四类递归规则。其中 $H$ 表示相对
+$\Sigma_{\varphi}$ 不可观察且满足上述透明性条件的片段，$\varepsilon$ 表示
+空分支。
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \caption{面向业务约束的协作行为缩减规则}
+  \label{tab:property-reduction-rules}
+  \begin{tabularx}{\textwidth}{
+      >{\centering\arraybackslash}p{0.08\textwidth}
+      >{\centering\arraybackslash}p{0.24\textwidth}
+      >{\raggedright\arraybackslash}X}
+    \toprule
+    规则 & 变换 & 适用条件与保持内容 \\
+    \midrule
+    R1 & $X;H;Y\rightsquigarrow_{\varphi}X;Y$
+      & 删除透明顺序片段，保持相关活动的出现性与先后次序。 \\
+    R2 & $X+H\rightsquigarrow_{\varphi}X+\varepsilon$
+      & 保留空分支，以保存“选择该分支后不再出现相关活动”的执行；仅当两个分支的相关投影相同时才进一步合并。 \\
+    R3 & $X\parallel H\rightsquigarrow_{\varphi}X$
+      & 仅删除必然完成且不参与必要汇合的透明并行分支；若只余一个非空分支，则同时消除对应分裂与汇合。 \\
+    R4 & 消息端点缩减
+      & 相关接收或必要因果通道上的消息保留完整发送端、消息进程和接收端；仅发送端相关且接收侧透明时，将发送保留为局部可观察活动；通信整体透明时删除该消息流。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+算法~\ref{alg:property-directed-reduction} 给出完整过程。
+
+\begin{algorithm}[!htbp]
+  \caption{基于扩展全局会话类型的性质相关协作流程缩减}
+  \label{alg:property-directed-reduction}
+  \KwIn{协作流程 $C$，扩展全局会话类型 $G(C)$，业务约束 $\varphi$}
+  \KwOut{性质相关全局行为 $G_{\varphi}$，缩减协作流程 $C_{\varphi}$}
+  $\Sigma_{\varphi}\leftarrow\mathrm{Act}(\varphi)$\;
+  为每条消息 $m$ 建立 $\mathrm{snd}(m)$、$\mathrm{rcv}(m)$、
+  $\mathrm{src}(m)$ 与 $\mathrm{dst}(m)$ 索引\;
+  用结构虚拟入口与出口构造局部因果边，并加入消息边\;
+  $K_{\varphi}\leftarrow\Sigma_{\varphi}$ 对应的唯一活动实例\;
+  计算 $K_{\varphi}$ 中活动的前向与反向可达集\;
+  将任意两个性质活动之间所有因果通道上的消息边并入 $K_{\varphi}$\;
+  \Repeat{$K_{\varphi}$ 不再变化}{
+    若 $\mathrm{rcv}(m)\in K_{\varphi}$，则加入 $\mathrm{snd}(m)$ 及必要发送前缀\;
+    加入通向 $K_{\varphi}$ 的非透明局部前缀\;
+    加入决定相关活动分支的排他结构和不能安全删除的并行汇合\;
+  }
+  $G_{\varphi}\leftarrow\mathrm{ReduceNode}(G(C),K_{\varphi},\Sigma_{\varphi})$
+  \tcp*{递归应用 R1--R4}
+  $C_{\varphi}\leftarrow\mathrm{Rebuild}(G_{\varphi})$\;
+  对循环、标签歧义、悬空端点和多重消息端点等越界输入返回错误\;
+  \Return{$G_{\varphi},C_{\varphi}$}\;
+\end{algorithm}
+
+设结构化因果图包含 $n_G$ 个节点、$e_G$ 条边，消息流数量为 $|M|$，性质
+引用 $k=|\Sigma_{\varphi}|$ 个活动。结构图构造的时间复杂度为
+$O(n_G+e_G)$，可达集缓存和因果通道计算的保守上界为
+$O(k(n_G+e_G)+k^2(n_G+|M|))$，空间复杂度为
+$O(kn_G+n_G+e_G)$。本文验证的五类约束均引用两个活动，即 $k=2$，因此
+缩减器对输入模型规模近似线性。该复杂度仅描述缩减器本身，后续模型检查的
+收益仍取决于被移除的并行状态因子、消息同步和 PBES 规模。
+
+\subsection{算法正确性证明与算法效果说明}
+\label{subsec:property-reduction-correctness}
+
+在第~\ref{subsec:reduction-strategy-selection}~节限定的输入范围内，缩减算法
+满足如下保持性命题：对任一五类 ConDec 业务约束 $\varphi$，算法返回的
+$C_{\varphi}$ 满足式~\eqref{eq:maximal-trace-projection-preservation}，进而有
+\begin{equation}
+  C\models\varphi
+  \quad\Longleftrightarrow\quad
+  C_{\varphi}\models\varphi.
+  \label{eq:property-truth-preservation}
+\end{equation}
+
+证明按局部控制流结构和跨参与方通信结构分别进行。对于局部结构，以流程树
+为归纳对象。R1 仅删除投影为空且必然完成的顺序片段，因此不改变前后相关
+活动的次序；R2 显式保留空分支，因此不会丢失“不发生相关活动”的投影；
+R3 删除的并行分支不含相关活动、必然完成且不参与必要汇合，其交错动作在
+$\Sigma_{\varphi}$ 上均被擦除，故删除前后的相关投影相同。
+
+对于通信结构，若相关活动是接收端，R4 将对应发送端、消息进程和接收端
+整体保留，因此不会使接收在缺少发送时被启用；若仅发送端相关，则可靠异步
+发送语义保证隐藏透明接收侧不会改变发送活动及后续相关活动的可达性；若
+消息流位于两个相关活动之间的因果通道上，该消息流已在必要行为闭包阶段
+被保留。由于闭包取所有相关因果通道的并集，排他分支中的替代通信路径不会
+被任意丢弃。
+
+由上述局部归纳和消息端点讨论可得：$C$ 的每条有限最大执行迹均能在
+$C_{\varphi}$ 中找到具有相同 $\Sigma_{\varphi}$ 投影的执行迹；反向地，
+R1--R4 不会引入新的相关活动、相关次序或缺少发送前提的接收行为，因此
+$C_{\varphi}$ 中的每个相关投影也对应 $C$ 中的一条有限最大执行迹。于是
+式~\eqref{eq:maximal-trace-projection-preservation} 与
+式~\eqref{eq:property-truth-preservation} 成立。
+
+缩减保持约束真值并不意味着其运行时间在任意规模下都小于全模型路径。
+全模型可以只线性化一次并让多条性质共享同一 LPS；缩减模型则需为每条性质
+分别计算闭包、重构模型并线性化。当流程较小且需要批量验证多条约束时，
+重复构造的固定开销可能超过求解收益；当无关并行分支、消息进程和参与方
+较多，或者只交互式验证少量约束时，状态空间与 PBES 的缩减才更容易转化为
+端到端时间收益。第~\ref{sec:collaboration-verification-experiment}~节通过
+有限最大迹投影预言机、六档受控规模模型和论文实际案例分别检验保持性、
+问题规模缩减和性能边界。

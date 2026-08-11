@@ -1,0 +1,13 @@
+act local_Owner_orderFF, local_Freight_Forwarder_rOrder, sOrder, i_Owner_orderFF_Freight_Forwarder_rOrder, o_Owner_orderFF_Freight_Forwarder_rOrder, orderFF, rOrder;
+proc
+	Owner(s0,s1: Bool) = (s0 && !s1) -> local_Owner_orderFF . Owner(false,true) + delta;
+	Freight_Forwarder(s0,s1,s2: Bool) = (s0 && !s2) -> local_Freight_Forwarder_rOrder . Freight_Forwarder(false,s1,true) + (s2 && !s1) -> sOrder . Freight_Forwarder(s0,true,false) + delta;
+	MF_Owner_orderFF_Freight_Forwarder_rOrder = i_Owner_orderFF_Freight_Forwarder_rOrder . o_Owner_orderFF_Freight_Forwarder_rOrder;
+init
+	allow(
+		{sOrder, orderFF, rOrder},
+		comm(
+			{local_Owner_orderFF | i_Owner_orderFF_Freight_Forwarder_rOrder -> orderFF, o_Owner_orderFF_Freight_Forwarder_rOrder | local_Freight_Forwarder_rOrder -> rOrder},
+			Owner(true,false) || Freight_Forwarder(true,false,false) || MF_Owner_orderFF_Freight_Forwarder_rOrder
+		)
+	);

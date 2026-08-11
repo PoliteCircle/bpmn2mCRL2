@@ -1,0 +1,116 @@
+{
+  "constraint_id": "C02_responded_existence_negative",
+  "constraint_type": "responded_existence",
+  "source": "Issue_001",
+  "target": "Audit_001",
+  "property_alphabet": [
+    "Issue_001",
+    "Audit_001"
+  ],
+  "metrics": {
+    "participants": 3,
+    "activities": 9,
+    "message_flows": 4,
+    "sequence_structures": 4,
+    "choice_structures": 1,
+    "parallel_structures": 1,
+    "initial_processes": 7
+  },
+  "retained_actions": [
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_001",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_002",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Audit_001",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_001",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_01",
+      "activity": "Complete_001",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_01",
+      "activity": "Handoff_002",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_01",
+      "activity": "Receive_001",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_02",
+      "activity": "Complete_002",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_02",
+      "activity": "Receive_002",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "Issue_001",
+      "source_participant": "Coordinator",
+      "target": "Receive_001",
+      "target_participant": "Participant_01"
+    },
+    {
+      "source": "Complete_001",
+      "source_participant": "Participant_01",
+      "target": "Accept_001",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Handoff_002",
+      "source_participant": "Participant_01",
+      "target": "Receive_002",
+      "target_participant": "Participant_02"
+    },
+    {
+      "source": "Complete_002",
+      "source_participant": "Participant_02",
+      "target": "Accept_002",
+      "target_participant": "Coordinator"
+    }
+  ]
+}

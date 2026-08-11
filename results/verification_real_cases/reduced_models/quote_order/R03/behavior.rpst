@@ -1,0 +1,6 @@
+Message Flow from Submit@Client to Rrequest@Seller
+Message Flow from Squote@Seller to Rquote@Client
+Message Flow from Sorder@Client to ROrder@Seller
+Message Flow from Snotification@Client to RNotification@Seller
+RPST for Client: .(Submit,Rquote,+(Sorder,Snotification))
+RPST for Seller: .(Rrequest,Squote,+(RNotification,.(ROrder,Handle)))

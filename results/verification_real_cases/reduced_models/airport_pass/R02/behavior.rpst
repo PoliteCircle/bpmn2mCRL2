@@ -1,0 +1,5 @@
+Message Flow from Allow@Airport to Permission@Passenger
+Message Flow from Stamp@Airport to Retrieve@Passenger
+Message Flow from Disallow@Airport to Denial@Passenger
+RPST for Passenger: +(Denial,.(Permission,+(Retrieve,No)))
+RPST for Airport: +(Disallow,.(Allow,+(Stamp,tau)))

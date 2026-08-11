@@ -1,0 +1,119 @@
+{
+  "constraint_id": "R04",
+  "constraint_type": "response",
+  "source": "Sscore2",
+  "target": "Sscore3",
+  "property_alphabet": [
+    "Sscore2",
+    "Sscore3"
+  ],
+  "metrics": {
+    "participants": 3,
+    "activities": 9,
+    "message_flows": 4,
+    "sequence_structures": 4,
+    "choice_structures": 2,
+    "parallel_structures": 0,
+    "initial_processes": 7
+  },
+  "retained_actions": [
+    {
+      "participant": "CSB",
+      "activity": "Action_delay",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "CSB",
+      "activity": "Rscore",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "CSB",
+      "activity": "Rscore2",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "CSB",
+      "activity": "Sscore3",
+      "reasons": [
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "CSF",
+      "activity": "RequestCS",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "CSF",
+      "activity": "View",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "SS",
+      "activity": "Sscore",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "SS",
+      "activity": "Sscore2",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "SS",
+      "activity": "report",
+      "reasons": [
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [
+    {
+      "participant": "CSF",
+      "activity": "RequestCS"
+    }
+  ],
+  "retained_message_flows": [
+    {
+      "source": "Sscore3",
+      "source_participant": "CSB",
+      "target": "View",
+      "target_participant": "CSF"
+    },
+    {
+      "source": "Sscore2",
+      "source_participant": "SS",
+      "target": "Rscore2",
+      "target_participant": "CSB"
+    },
+    {
+      "source": "Sscore",
+      "source_participant": "SS",
+      "target": "Rscore",
+      "target_participant": "CSB"
+    },
+    {
+      "source": "report",
+      "source_participant": "SS",
+      "target": "Action_delay",
+      "target_participant": "CSB"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Message Flow from Place@guest to Order_received@employee
+Message Flow from Pay@guest to Collect@employee
+Message Flow from Inform@employee to needed@chef
+Message Flow from InformEm@chef to Meal@employee
+RPST for guest: .(Enter,Place,Pay)
+RPST for employee: .(Order_received,Collect,Inform,Meal,Setoff)
+RPST for chef: .(needed,InformEm)

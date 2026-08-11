@@ -1,0 +1,13 @@
+act local_Shipping_Agency_makeCrew, Personnel, local_SBGS_Rcrew, i_Shipping_Agency_makeCrew_SBGS_Rcrew, o_Shipping_Agency_makeCrew_SBGS_Rcrew, makeCrew, Rcrew;
+proc
+	Shipping_Agency(s0,s1: Bool) = (s0 && !s1) -> local_Shipping_Agency_makeCrew . Shipping_Agency(false,true) + delta;
+	SBGS(s0,s1,s2: Bool) = (s0 && !s2) -> local_SBGS_Rcrew . SBGS(false,s1,true) + (s2 && !s1) -> Personnel . SBGS(s0,true,false) + delta;
+	MF_Shipping_Agency_makeCrew_SBGS_Rcrew = i_Shipping_Agency_makeCrew_SBGS_Rcrew . o_Shipping_Agency_makeCrew_SBGS_Rcrew;
+init
+	allow(
+		{Personnel, makeCrew, Rcrew},
+		comm(
+			{local_Shipping_Agency_makeCrew | i_Shipping_Agency_makeCrew_SBGS_Rcrew -> makeCrew, o_Shipping_Agency_makeCrew_SBGS_Rcrew | local_SBGS_Rcrew -> Rcrew},
+			Shipping_Agency(true,false) || SBGS(true,false,false) || MF_Shipping_Agency_makeCrew_SBGS_Rcrew
+		)
+	);

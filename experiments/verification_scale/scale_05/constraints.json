@@ -1,0 +1,119 @@
+{
+  "scale_id": "scale_05",
+  "participants": 16,
+  "message_flows": 72,
+  "parallel_blocks": 5,
+  "xor_blocks": 5,
+  "chain_links": 8,
+  "transactions": 36,
+  "constraint_types": [
+    "coexistence",
+    "precedence",
+    "responded_existence",
+    "response",
+    "succession"
+  ],
+  "locality_classes": [
+    "adjacent_message",
+    "adjacent_message_reverse",
+    "choice_sensitive_long_range",
+    "cross_participant_long_range",
+    "cross_participant_long_range_reverse",
+    "exclusive_choice",
+    "intra_participant",
+    "intra_participant_reverse"
+  ],
+  "constraints": [
+    {
+      "constraint_id": "C01_responded_existence_positive",
+      "constraint_type": "responded_existence",
+      "source": "Audit_001",
+      "target": "Issue_036",
+      "locality": "choice_sensitive_long_range",
+      "expected": true,
+      "description": "若可选审计发生，则后续末批任务必然被下发。"
+    },
+    {
+      "constraint_id": "C02_responded_existence_negative",
+      "constraint_type": "responded_existence",
+      "source": "Issue_001",
+      "target": "Audit_001",
+      "locality": "choice_sensitive_long_range",
+      "expected": false,
+      "description": "首批任务总会下发，但可选择跳过审计。"
+    },
+    {
+      "constraint_id": "C03_coexistence_positive",
+      "constraint_type": "coexistence",
+      "source": "Issue_001",
+      "target": "Accept_001",
+      "locality": "intra_participant",
+      "expected": true,
+      "description": "首批下发与首批结果接收共同出现。"
+    },
+    {
+      "constraint_id": "C04_coexistence_negative",
+      "constraint_type": "coexistence",
+      "source": "Audit_001",
+      "target": "Skip_001",
+      "locality": "exclusive_choice",
+      "expected": false,
+      "description": "审计与跳过审计位于互斥分支，不能共同出现。"
+    },
+    {
+      "constraint_id": "C05_response_positive",
+      "constraint_type": "response",
+      "source": "Issue_018",
+      "target": "Accept_018",
+      "locality": "intra_participant",
+      "expected": true,
+      "description": "中间批次下发后最终接收处理结果。"
+    },
+    {
+      "constraint_id": "C06_response_negative",
+      "constraint_type": "response",
+      "source": "Accept_018",
+      "target": "Issue_018",
+      "locality": "intra_participant_reverse",
+      "expected": false,
+      "description": "结果接收后不会重新发生同一批次的下发。"
+    },
+    {
+      "constraint_id": "C07_precedence_positive",
+      "constraint_type": "precedence",
+      "source": "Issue_001",
+      "target": "Receive_001",
+      "locality": "adjacent_message",
+      "expected": true,
+      "description": "参与方接收首批任务前必有协调方下发。"
+    },
+    {
+      "constraint_id": "C08_precedence_negative",
+      "constraint_type": "precedence",
+      "source": "Receive_001",
+      "target": "Issue_001",
+      "locality": "adjacent_message_reverse",
+      "expected": false,
+      "description": "首批下发不可能以前置接收为条件。"
+    },
+    {
+      "constraint_id": "C09_succession_positive",
+      "constraint_type": "succession",
+      "source": "Complete_001",
+      "target": "Receive_036",
+      "locality": "cross_participant_long_range",
+      "expected": true,
+      "description": "首批完成先于末批接收，且首批完成后最终进入末批。"
+    },
+    {
+      "constraint_id": "C10_succession_negative",
+      "constraint_type": "succession",
+      "source": "Receive_036",
+      "target": "Complete_001",
+      "locality": "cross_participant_long_range_reverse",
+      "expected": false,
+      "description": "末批接收与首批完成的后继方向故意颠倒。"
+    }
+  ],
+  "bpmn_sha256": "5766c26ffddeb0b74df3ac0b2caf54fd8a40b4182449a5dd78ff27ecce8d4696"
+}

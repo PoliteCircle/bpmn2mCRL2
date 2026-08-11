@@ -1,0 +1,8 @@
+Message Flow from Pay@guest to Collect@employee
+Message Flow from Hand@employee to Take@guest
+Message Flow from Setoff@employee to ready@guest
+Message Flow from Inform@employee to needed@chef
+Message Flow from InformEm@chef to Meal@employee
+RPST for guest: .(Pay,Take,ready,Eat)
+RPST for employee: .(Collect,Hand,Inform,Meal,Setoff)
+RPST for chef: .(needed,InformEm)

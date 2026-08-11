@@ -1,0 +1,13 @@
+act local_Customs_Broker_declare, Ssuccess, local_Customs_rDeclaration, i_Customs_Broker_declare_Customs_rDeclaration, o_Customs_Broker_declare_Customs_rDeclaration, declare, rDeclaration;
+proc
+	Customs_Broker(s0,s1: Bool) = (s0 && !s1) -> local_Customs_Broker_declare . Customs_Broker(false,true) + delta;
+	Customs(s0,s1,s2: Bool) = (s0 && !s2) -> local_Customs_rDeclaration . Customs(false,s1,true) + (s2 && !s1) -> Ssuccess . Customs(s0,true,false) + delta;
+	MF_Customs_Broker_declare_Customs_rDeclaration = i_Customs_Broker_declare_Customs_rDeclaration . o_Customs_Broker_declare_Customs_rDeclaration;
+init
+	allow(
+		{Ssuccess, declare, rDeclaration},
+		comm(
+			{local_Customs_Broker_declare | i_Customs_Broker_declare_Customs_rDeclaration -> declare, o_Customs_Broker_declare_Customs_rDeclaration | local_Customs_rDeclaration -> rDeclaration},
+			Customs_Broker(true,false) || Customs(true,false,false) || MF_Customs_Broker_declare_Customs_rDeclaration
+		)
+	);

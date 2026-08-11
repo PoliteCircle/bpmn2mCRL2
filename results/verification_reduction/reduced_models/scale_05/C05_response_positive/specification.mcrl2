@@ -1,0 +1,14 @@
+act local_Coordinator_Accept_018, local_Coordinator_Issue_018, local_Participant_03_Complete_018, local_Participant_03_Receive_018, i_Coordinator_Issue_018_Participant_03_Receive_018, o_Coordinator_Issue_018_Participant_03_Receive_018, Issue_018, Receive_018, i_Participant_03_Complete_018_Coordinator_Accept_018, o_Participant_03_Complete_018_Coordinator_Accept_018, Complete_018, Accept_018;
+proc
+	Coordinator(s0,s1,s2,s3,s4,s5,s6,s7: Bool) = (s0 && !s2) -> tau . Coordinator(false,s1,true,s3,s4,s5,s6,s7) + (s2 && !s3) -> tau . Coordinator(s0,s1,false,true,s4,s5,s6,s7) + (s3 && !s5) -> local_Coordinator_Issue_018 . Coordinator(s0,s1,s2,false,s4,true,s6,s7) + (s5 && !s4) -> local_Coordinator_Accept_018 . Coordinator(s0,s1,s2,s3,true,false,s6,s7) + (s4 && !s6) -> tau . Coordinator(s0,s1,s2,s3,false,s5,true,s7) + (s6 && !s7) -> tau . Coordinator(s0,s1,s2,s3,s4,s5,false,true) + (s7 && !s1) -> tau . Coordinator(s0,true,s2,s3,s4,s5,s6,false) + delta;
+	Participant_03(s0,s1,s2: Bool) = (s0 && !s2) -> local_Participant_03_Receive_018 . Participant_03(false,s1,true) + (s2 && !s1) -> local_Participant_03_Complete_018 . Participant_03(s0,true,false) + delta;
+	MF_Coordinator_Issue_018_Participant_03_Receive_018 = i_Coordinator_Issue_018_Participant_03_Receive_018 . o_Coordinator_Issue_018_Participant_03_Receive_018;
+	MF_Participant_03_Complete_018_Coordinator_Accept_018 = i_Participant_03_Complete_018_Coordinator_Accept_018 . o_Participant_03_Complete_018_Coordinator_Accept_018;
+init
+	allow(
+		{Issue_018, Receive_018, Complete_018, Accept_018},
+		comm(
+			{local_Coordinator_Issue_018 | i_Coordinator_Issue_018_Participant_03_Receive_018 -> Issue_018, o_Coordinator_Issue_018_Participant_03_Receive_018 | local_Participant_03_Receive_018 -> Receive_018, local_Participant_03_Complete_018 | i_Participant_03_Complete_018_Coordinator_Accept_018 -> Complete_018, o_Participant_03_Complete_018_Coordinator_Accept_018 | local_Coordinator_Accept_018 -> Accept_018},
+			Coordinator(true,false,false,false,false,false,false,false) || Participant_03(true,false,false) || MF_Coordinator_Issue_018_Participant_03_Receive_018 || MF_Participant_03_Complete_018_Coordinator_Accept_018
+		)
+	);

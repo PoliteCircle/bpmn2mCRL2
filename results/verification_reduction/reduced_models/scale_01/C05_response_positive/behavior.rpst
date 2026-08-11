@@ -1,0 +1,4 @@
+Message Flow from Issue_003@Coordinator to Receive_003@Participant_03
+Message Flow from Complete_003@Participant_03 to Accept_003@Coordinator
+RPST for Coordinator: .(tau,Issue_003,Accept_003)
+RPST for Participant_03: .(Receive_003,Complete_003)

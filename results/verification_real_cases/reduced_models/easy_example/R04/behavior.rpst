@@ -1,0 +1,4 @@
+Message Flow from B3@B to C1@C
+Message Flow from C2@C to B4@B
+RPST for B: .(B1,B3,B4)
+RPST for C: .(C1,+(C2,tau),C6)

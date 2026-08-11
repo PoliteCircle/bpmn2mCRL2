@@ -1,0 +1,3 @@
+Message Flow from orderFF@Owner to rOrder@Freight_Forwarder
+RPST for Owner: orderFF
+RPST for Freight_Forwarder: .(rOrder,sOrder)

@@ -1,0 +1,16 @@
+act local_Owner_RCTN, local_Owner_sOCTN, local_Transport_pCTN, local_Transport_rOCTN, local_Transport_sOCTN2, local_Depot_rOCTN2, sOCTN3, i_Transport_sOCTN2_Depot_rOCTN2, o_Transport_sOCTN2_Depot_rOCTN2, sOCTN2, rOCTN2, i_Transport_pCTN_Owner_RCTN, o_Transport_pCTN_Owner_RCTN, pCTN, RCTN, i_Owner_sOCTN_Transport_rOCTN, o_Owner_sOCTN_Transport_rOCTN, sOCTN, rOCTN;
+proc
+	Owner(s0,s1,s2: Bool) = (s0 && !s2) -> local_Owner_RCTN . Owner(false,s1,true) + (s2 && !s1) -> local_Owner_sOCTN . Owner(s0,true,false) + delta;
+	Transport(s0,s1,s2,s3: Bool) = (s0 && !s2) -> local_Transport_pCTN . Transport(false,s1,true,s3) + (s2 && !s3) -> local_Transport_rOCTN . Transport(s0,s1,false,true) + (s3 && !s1) -> local_Transport_sOCTN2 . Transport(s0,true,s2,false) + delta;
+	Depot(s0,s1,s2: Bool) = (s0 && !s2) -> local_Depot_rOCTN2 . Depot(false,s1,true) + (s2 && !s1) -> sOCTN3 . Depot(s0,true,false) + delta;
+	MF_Transport_sOCTN2_Depot_rOCTN2 = i_Transport_sOCTN2_Depot_rOCTN2 . o_Transport_sOCTN2_Depot_rOCTN2;
+	MF_Transport_pCTN_Owner_RCTN = i_Transport_pCTN_Owner_RCTN . o_Transport_pCTN_Owner_RCTN;
+	MF_Owner_sOCTN_Transport_rOCTN = i_Owner_sOCTN_Transport_rOCTN . o_Owner_sOCTN_Transport_rOCTN;
+init
+	allow(
+		{sOCTN3, sOCTN2, rOCTN2, pCTN, RCTN, sOCTN, rOCTN},
+		comm(
+			{local_Transport_sOCTN2 | i_Transport_sOCTN2_Depot_rOCTN2 -> sOCTN2, o_Transport_sOCTN2_Depot_rOCTN2 | local_Depot_rOCTN2 -> rOCTN2, local_Transport_pCTN | i_Transport_pCTN_Owner_RCTN -> pCTN, o_Transport_pCTN_Owner_RCTN | local_Owner_RCTN -> RCTN, local_Owner_sOCTN | i_Owner_sOCTN_Transport_rOCTN -> sOCTN, o_Owner_sOCTN_Transport_rOCTN | local_Transport_rOCTN -> rOCTN},
+			Owner(true,false,false) || Transport(true,false,false,false) || Depot(true,false,false) || MF_Transport_sOCTN2_Depot_rOCTN2 || MF_Transport_pCTN_Owner_RCTN || MF_Owner_sOCTN_Transport_rOCTN
+		)
+	);

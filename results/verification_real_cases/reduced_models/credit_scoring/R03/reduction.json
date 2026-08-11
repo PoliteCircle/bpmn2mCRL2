@@ -1,0 +1,131 @@
+{
+  "constraint_id": "R03",
+  "constraint_type": "response",
+  "source": "request",
+  "target": "View",
+  "property_alphabet": [
+    "request",
+    "View"
+  ],
+  "metrics": {
+    "participants": 3,
+    "activities": 10,
+    "message_flows": 5,
+    "sequence_structures": 4,
+    "choice_structures": 2,
+    "parallel_structures": 0,
+    "initial_processes": 8
+  },
+  "retained_actions": [
+    {
+      "participant": "CSB",
+      "activity": "Action_delay",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "CSB",
+      "activity": "Rscore",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "CSB",
+      "activity": "Rscore2",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "CSB",
+      "activity": "Sscore3",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "CSB",
+      "activity": "request",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "CSF",
+      "activity": "View",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "SS",
+      "activity": "Rrequest",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "SS",
+      "activity": "Sscore",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "SS",
+      "activity": "Sscore2",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "SS",
+      "activity": "report",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "Sscore3",
+      "source_participant": "CSB",
+      "target": "View",
+      "target_participant": "CSF"
+    },
+    {
+      "source": "request",
+      "source_participant": "CSB",
+      "target": "Rrequest",
+      "target_participant": "SS"
+    },
+    {
+      "source": "Sscore2",
+      "source_participant": "SS",
+      "target": "Rscore2",
+      "target_participant": "CSB"
+    },
+    {
+      "source": "Sscore",
+      "source_participant": "SS",
+      "target": "Rscore",
+      "target_participant": "CSB"
+    },
+    {
+      "source": "report",
+      "source_participant": "SS",
+      "target": "Action_delay",
+      "target_participant": "CSB"
+    }
+  ]
+}

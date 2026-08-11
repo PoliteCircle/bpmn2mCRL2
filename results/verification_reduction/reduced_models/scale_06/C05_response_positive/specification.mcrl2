@@ -1,0 +1,14 @@
+act local_Coordinator_Accept_024, local_Coordinator_Issue_024, local_Participant_05_Complete_024, local_Participant_05_Receive_024, i_Coordinator_Issue_024_Participant_05_Receive_024, o_Coordinator_Issue_024_Participant_05_Receive_024, Issue_024, Receive_024, i_Participant_05_Complete_024_Coordinator_Accept_024, o_Participant_05_Complete_024_Coordinator_Accept_024, Complete_024, Accept_024;
+proc
+	Coordinator(s0,s1,s2,s3,s4,s5,s6,s7,s8: Bool) = (s0 && !s2) -> tau . Coordinator(false,s1,true,s3,s4,s5,s6,s7,s8) + (s2 && !s3) -> tau . Coordinator(s0,s1,false,true,s4,s5,s6,s7,s8) + (s3 && !s4) -> tau . Coordinator(s0,s1,s2,false,true,s5,s6,s7,s8) + (s4 && !s5) -> local_Coordinator_Issue_024 . Coordinator(s0,s1,s2,s3,false,true,s6,s7,s8) + (s5 && !s6) -> local_Coordinator_Accept_024 . Coordinator(s0,s1,s2,s3,s4,false,true,s7,s8) + (s6 && !s7) -> tau . Coordinator(s0,s1,s2,s3,s4,s5,false,true,s8) + (s7 && !s8) -> tau . Coordinator(s0,s1,s2,s3,s4,s5,s6,false,true) + (s8 && !s1) -> tau . Coordinator(s0,true,s2,s3,s4,s5,s6,s7,false) + delta;
+	Participant_05(s0,s1,s2: Bool) = (s0 && !s2) -> local_Participant_05_Receive_024 . Participant_05(false,s1,true) + (s2 && !s1) -> local_Participant_05_Complete_024 . Participant_05(s0,true,false) + delta;
+	MF_Coordinator_Issue_024_Participant_05_Receive_024 = i_Coordinator_Issue_024_Participant_05_Receive_024 . o_Coordinator_Issue_024_Participant_05_Receive_024;
+	MF_Participant_05_Complete_024_Coordinator_Accept_024 = i_Participant_05_Complete_024_Coordinator_Accept_024 . o_Participant_05_Complete_024_Coordinator_Accept_024;
+init
+	allow(
+		{Issue_024, Receive_024, Complete_024, Accept_024},
+		comm(
+			{local_Coordinator_Issue_024 | i_Coordinator_Issue_024_Participant_05_Receive_024 -> Issue_024, o_Coordinator_Issue_024_Participant_05_Receive_024 | local_Participant_05_Receive_024 -> Receive_024, local_Participant_05_Complete_024 | i_Participant_05_Complete_024_Coordinator_Accept_024 -> Complete_024, o_Participant_05_Complete_024_Coordinator_Accept_024 | local_Coordinator_Accept_024 -> Accept_024},
+			Coordinator(true,false,false,false,false,false,false,false,false) || Participant_05(true,false,false) || MF_Coordinator_Issue_024_Participant_05_Receive_024 || MF_Participant_05_Complete_024_Coordinator_Accept_024
+		)
+	);

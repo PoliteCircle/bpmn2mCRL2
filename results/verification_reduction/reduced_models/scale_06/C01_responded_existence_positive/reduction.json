@@ -1,0 +1,1886 @@
+{
+  "constraint_id": "C01_responded_existence_positive",
+  "constraint_type": "responded_existence",
+  "source": "Audit_001",
+  "target": "Issue_048",
+  "property_alphabet": [
+    "Audit_001",
+    "Issue_048"
+  ],
+  "metrics": {
+    "participants": 20,
+    "activities": 178,
+    "message_flows": 88,
+    "sequence_structures": 26,
+    "choice_structures": 1,
+    "parallel_structures": 4,
+    "initial_processes": 108
+  },
+  "retained_actions": [
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_003",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_004",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_005",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_006",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_007",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_008",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_009",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_010",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_011",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_012",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_013",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_014",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_015",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_016",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_017",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_018",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_019",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_020",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_021",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_022",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_023",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_024",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_025",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_026",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_027",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_028",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_029",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_030",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_031",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_032",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_033",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_034",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_035",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_036",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_037",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_038",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_039",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_040",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_041",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_042",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_043",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_044",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_045",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_046",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Audit_001",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_003",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_004",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_005",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_006",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_008",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_009",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_010",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_011",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_013",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_014",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_015",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_016",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_018",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_019",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_020",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_021",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_023",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_024",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_025",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_026",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_027",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_029",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_030",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_031",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_032",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_034",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_035",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_036",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_037",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_039",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_040",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_041",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_042",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_044",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_045",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_046",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_048",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Participant_01",
+      "activity": "Complete_020",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_01",
+      "activity": "Complete_039",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_01",
+      "activity": "Receive_020",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_01",
+      "activity": "Receive_039",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_02",
+      "activity": "Complete_021",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_02",
+      "activity": "Complete_040",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_02",
+      "activity": "Handoff_022",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_02",
+      "activity": "Receive_021",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_02",
+      "activity": "Receive_040",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_03",
+      "activity": "Complete_003",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_03",
+      "activity": "Complete_022",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_03",
+      "activity": "Complete_041",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_03",
+      "activity": "Receive_003",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_03",
+      "activity": "Receive_022",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_03",
+      "activity": "Receive_041",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_04",
+      "activity": "Complete_004",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_04",
+      "activity": "Complete_023",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_04",
+      "activity": "Complete_042",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_04",
+      "activity": "Handoff_043",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_04",
+      "activity": "Receive_004",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_04",
+      "activity": "Receive_023",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_04",
+      "activity": "Receive_042",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_05",
+      "activity": "Complete_005",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_05",
+      "activity": "Complete_024",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_05",
+      "activity": "Complete_043",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_05",
+      "activity": "Receive_005",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_05",
+      "activity": "Receive_024",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_05",
+      "activity": "Receive_043",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_06",
+      "activity": "Complete_006",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_06",
+      "activity": "Complete_025",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_06",
+      "activity": "Complete_044",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_06",
+      "activity": "Handoff_007",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_06",
+      "activity": "Receive_006",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_06",
+      "activity": "Receive_025",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_06",
+      "activity": "Receive_044",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_07",
+      "activity": "Complete_007",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_07",
+      "activity": "Complete_026",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_07",
+      "activity": "Complete_045",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_07",
+      "activity": "Receive_007",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_07",
+      "activity": "Receive_026",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_07",
+      "activity": "Receive_045",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_08",
+      "activity": "Complete_008",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_08",
+      "activity": "Complete_027",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_08",
+      "activity": "Complete_046",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_08",
+      "activity": "Handoff_028",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_08",
+      "activity": "Receive_008",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_08",
+      "activity": "Receive_027",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_08",
+      "activity": "Receive_046",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_09",
+      "activity": "Complete_009",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_09",
+      "activity": "Complete_028",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_09",
+      "activity": "Receive_009",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_09",
+      "activity": "Receive_028",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_10",
+      "activity": "Complete_010",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_10",
+      "activity": "Complete_029",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_10",
+      "activity": "Receive_010",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_10",
+      "activity": "Receive_029",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_11",
+      "activity": "Complete_011",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_11",
+      "activity": "Complete_030",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_11",
+      "activity": "Handoff_012",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_11",
+      "activity": "Receive_011",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_11",
+      "activity": "Receive_030",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_12",
+      "activity": "Complete_012",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_12",
+      "activity": "Complete_031",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_12",
+      "activity": "Receive_012",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_12",
+      "activity": "Receive_031",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_13",
+      "activity": "Complete_013",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_13",
+      "activity": "Complete_032",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_13",
+      "activity": "Handoff_033",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_13",
+      "activity": "Receive_013",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_13",
+      "activity": "Receive_032",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_14",
+      "activity": "Complete_014",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_14",
+      "activity": "Complete_033",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_14",
+      "activity": "Receive_014",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_14",
+      "activity": "Receive_033",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_15",
+      "activity": "Complete_015",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_15",
+      "activity": "Complete_034",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_15",
+      "activity": "Receive_015",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_15",
+      "activity": "Receive_034",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_16",
+      "activity": "Complete_016",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_16",
+      "activity": "Complete_035",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_16",
+      "activity": "Handoff_017",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_16",
+      "activity": "Receive_016",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_16",
+      "activity": "Receive_035",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_17",
+      "activity": "Complete_017",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_17",
+      "activity": "Complete_036",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_17",
+      "activity": "Receive_017",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_17",
+      "activity": "Receive_036",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_18",
+      "activity": "Complete_018",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_18",
+      "activity": "Complete_037",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_18",
+      "activity": "Handoff_038",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_18",
+      "activity": "Receive_018",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_18",
+      "activity": "Receive_037",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_19",
+      "activity": "Complete_019",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_19",
+      "activity": "Complete_038",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_19",
+      "activity": "Receive_019",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Participant_19",
+      "activity": "Receive_038",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "Issue_003",
+      "source_participant": "Coordinator",
+      "target": "Receive_003",
+      "target_participant": "Participant_03"
+    },
+    {
+      "source": "Complete_003",
+      "source_participant": "Participant_03",
+      "target": "Accept_003",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_004",
+      "source_participant": "Coordinator",
+      "target": "Receive_004",
+      "target_participant": "Participant_04"
+    },
+    {
+      "source": "Complete_004",
+      "source_participant": "Participant_04",
+      "target": "Accept_004",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_005",
+      "source_participant": "Coordinator",
+      "target": "Receive_005",
+      "target_participant": "Participant_05"
+    },
+    {
+      "source": "Complete_005",
+      "source_participant": "Participant_05",
+      "target": "Accept_005",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_006",
+      "source_participant": "Coordinator",
+      "target": "Receive_006",
+      "target_participant": "Participant_06"
+    },
+    {
+      "source": "Complete_006",
+      "source_participant": "Participant_06",
+      "target": "Accept_006",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Handoff_007",
+      "source_participant": "Participant_06",
+      "target": "Receive_007",
+      "target_participant": "Participant_07"
+    },
+    {
+      "source": "Complete_007",
+      "source_participant": "Participant_07",
+      "target": "Accept_007",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_008",
+      "source_participant": "Coordinator",
+      "target": "Receive_008",
+      "target_participant": "Participant_08"
+    },
+    {
+      "source": "Complete_008",
+      "source_participant": "Participant_08",
+      "target": "Accept_008",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_009",
+      "source_participant": "Coordinator",
+      "target": "Receive_009",
+      "target_participant": "Participant_09"
+    },
+    {
+      "source": "Complete_009",
+      "source_participant": "Participant_09",
+      "target": "Accept_009",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_010",
+      "source_participant": "Coordinator",
+      "target": "Receive_010",
+      "target_participant": "Participant_10"
+    },
+    {
+      "source": "Complete_010",
+      "source_participant": "Participant_10",
+      "target": "Accept_010",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_011",
+      "source_participant": "Coordinator",
+      "target": "Receive_011",
+      "target_participant": "Participant_11"
+    },
+    {
+      "source": "Complete_011",
+      "source_participant": "Participant_11",
+      "target": "Accept_011",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Handoff_012",
+      "source_participant": "Participant_11",
+      "target": "Receive_012",
+      "target_participant": "Participant_12"
+    },
+    {
+      "source": "Complete_012",
+      "source_participant": "Participant_12",
+      "target": "Accept_012",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_013",
+      "source_participant": "Coordinator",
+      "target": "Receive_013",
+      "target_participant": "Participant_13"
+    },
+    {
+      "source": "Complete_013",
+      "source_participant": "Participant_13",
+      "target": "Accept_013",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_014",
+      "source_participant": "Coordinator",
+      "target": "Receive_014",
+      "target_participant": "Participant_14"
+    },
+    {
+      "source": "Complete_014",
+      "source_participant": "Participant_14",
+      "target": "Accept_014",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_015",
+      "source_participant": "Coordinator",
+      "target": "Receive_015",
+      "target_participant": "Participant_15"
+    },
+    {
+      "source": "Complete_015",
+      "source_participant": "Participant_15",
+      "target": "Accept_015",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_016",
+      "source_participant": "Coordinator",
+      "target": "Receive_016",
+      "target_participant": "Participant_16"
+    },
+    {
+      "source": "Complete_016",
+      "source_participant": "Participant_16",
+      "target": "Accept_016",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Handoff_017",
+      "source_participant": "Participant_16",
+      "target": "Receive_017",
+      "target_participant": "Participant_17"
+    },
+    {
+      "source": "Complete_017",
+      "source_participant": "Participant_17",
+      "target": "Accept_017",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_018",
+      "source_participant": "Coordinator",
+      "target": "Receive_018",
+      "target_participant": "Participant_18"
+    },
+    {
+      "source": "Complete_018",
+      "source_participant": "Participant_18",
+      "target": "Accept_018",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_019",
+      "source_participant": "Coordinator",
+      "target": "Receive_019",
+      "target_participant": "Participant_19"
+    },
+    {
+      "source": "Complete_019",
+      "source_participant": "Participant_19",
+      "target": "Accept_019",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_020",
+      "source_participant": "Coordinator",
+      "target": "Receive_020",
+      "target_participant": "Participant_01"
+    },
+    {
+      "source": "Complete_020",
+      "source_participant": "Participant_01",
+      "target": "Accept_020",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_021",
+      "source_participant": "Coordinator",
+      "target": "Receive_021",
+      "target_participant": "Participant_02"
+    },
+    {
+      "source": "Complete_021",
+      "source_participant": "Participant_02",
+      "target": "Accept_021",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Handoff_022",
+      "source_participant": "Participant_02",
+      "target": "Receive_022",
+      "target_participant": "Participant_03"
+    },
+    {
+      "source": "Complete_022",
+      "source_participant": "Participant_03",
+      "target": "Accept_022",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_023",
+      "source_participant": "Coordinator",
+      "target": "Receive_023",
+      "target_participant": "Participant_04"
+    },
+    {
+      "source": "Complete_023",
+      "source_participant": "Participant_04",
+      "target": "Accept_023",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_024",
+      "source_participant": "Coordinator",
+      "target": "Receive_024",
+      "target_participant": "Participant_05"
+    },
+    {
+      "source": "Complete_024",
+      "source_participant": "Participant_05",
+      "target": "Accept_024",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_025",
+      "source_participant": "Coordinator",
+      "target": "Receive_025",
+      "target_participant": "Participant_06"
+    },
+    {
+      "source": "Complete_025",
+      "source_participant": "Participant_06",
+      "target": "Accept_025",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_026",
+      "source_participant": "Coordinator",
+      "target": "Receive_026",
+      "target_participant": "Participant_07"
+    },
+    {
+      "source": "Complete_026",
+      "source_participant": "Participant_07",
+      "target": "Accept_026",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_027",
+      "source_participant": "Coordinator",
+      "target": "Receive_027",
+      "target_participant": "Participant_08"
+    },
+    {
+      "source": "Complete_027",
+      "source_participant": "Participant_08",
+      "target": "Accept_027",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Handoff_028",
+      "source_participant": "Participant_08",
+      "target": "Receive_028",
+      "target_participant": "Participant_09"
+    },
+    {
+      "source": "Complete_028",
+      "source_participant": "Participant_09",
+      "target": "Accept_028",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_029",
+      "source_participant": "Coordinator",
+      "target": "Receive_029",
+      "target_participant": "Participant_10"
+    },
+    {
+      "source": "Complete_029",
+      "source_participant": "Participant_10",
+      "target": "Accept_029",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_030",
+      "source_participant": "Coordinator",
+      "target": "Receive_030",
+      "target_participant": "Participant_11"
+    },
+    {
+      "source": "Complete_030",
+      "source_participant": "Participant_11",
+      "target": "Accept_030",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_031",
+      "source_participant": "Coordinator",
+      "target": "Receive_031",
+      "target_participant": "Participant_12"
+    },
+    {
+      "source": "Complete_031",
+      "source_participant": "Participant_12",
+      "target": "Accept_031",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_032",
+      "source_participant": "Coordinator",
+      "target": "Receive_032",
+      "target_participant": "Participant_13"
+    },
+    {
+      "source": "Complete_032",
+      "source_participant": "Participant_13",
+      "target": "Accept_032",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Handoff_033",
+      "source_participant": "Participant_13",
+      "target": "Receive_033",
+      "target_participant": "Participant_14"
+    },
+    {
+      "source": "Complete_033",
+      "source_participant": "Participant_14",
+      "target": "Accept_033",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_034",
+      "source_participant": "Coordinator",
+      "target": "Receive_034",
+      "target_participant": "Participant_15"
+    },
+    {
+      "source": "Complete_034",
+      "source_participant": "Participant_15",
+      "target": "Accept_034",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_035",
+      "source_participant": "Coordinator",
+      "target": "Receive_035",
+      "target_participant": "Participant_16"
+    },
+    {
+      "source": "Complete_035",
+      "source_participant": "Participant_16",
+      "target": "Accept_035",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_036",
+      "source_participant": "Coordinator",
+      "target": "Receive_036",
+      "target_participant": "Participant_17"
+    },
+    {
+      "source": "Complete_036",
+      "source_participant": "Participant_17",
+      "target": "Accept_036",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_037",
+      "source_participant": "Coordinator",
+      "target": "Receive_037",
+      "target_participant": "Participant_18"
+    },
+    {
+      "source": "Complete_037",
+      "source_participant": "Participant_18",
+      "target": "Accept_037",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Handoff_038",
+      "source_participant": "Participant_18",
+      "target": "Receive_038",
+      "target_participant": "Participant_19"
+    },
+    {
+      "source": "Complete_038",
+      "source_participant": "Participant_19",
+      "target": "Accept_038",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_039",
+      "source_participant": "Coordinator",
+      "target": "Receive_039",
+      "target_participant": "Participant_01"
+    },
+    {
+      "source": "Complete_039",
+      "source_participant": "Participant_01",
+      "target": "Accept_039",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_040",
+      "source_participant": "Coordinator",
+      "target": "Receive_040",
+      "target_participant": "Participant_02"
+    },
+    {
+      "source": "Complete_040",
+      "source_participant": "Participant_02",
+      "target": "Accept_040",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_041",
+      "source_participant": "Coordinator",
+      "target": "Receive_041",
+      "target_participant": "Participant_03"
+    },
+    {
+      "source": "Complete_041",
+      "source_participant": "Participant_03",
+      "target": "Accept_041",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_042",
+      "source_participant": "Coordinator",
+      "target": "Receive_042",
+      "target_participant": "Participant_04"
+    },
+    {
+      "source": "Complete_042",
+      "source_participant": "Participant_04",
+      "target": "Accept_042",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Handoff_043",
+      "source_participant": "Participant_04",
+      "target": "Receive_043",
+      "target_participant": "Participant_05"
+    },
+    {
+      "source": "Complete_043",
+      "source_participant": "Participant_05",
+      "target": "Accept_043",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_044",
+      "source_participant": "Coordinator",
+      "target": "Receive_044",
+      "target_participant": "Participant_06"
+    },
+    {
+      "source": "Complete_044",
+      "source_participant": "Participant_06",
+      "target": "Accept_044",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_045",
+      "source_participant": "Coordinator",
+      "target": "Receive_045",
+      "target_participant": "Participant_07"
+    },
+    {
+      "source": "Complete_045",
+      "source_participant": "Participant_07",
+      "target": "Accept_045",
+      "target_participant": "Coordinator"
+    },
+    {
+      "source": "Issue_046",
+      "source_participant": "Coordinator",
+      "target": "Receive_046",
+      "target_participant": "Participant_08"
+    },
+    {
+      "source": "Complete_046",
+      "source_participant": "Participant_08",
+      "target": "Accept_046",
+      "target_participant": "Coordinator"
+    }
+  ]
+}

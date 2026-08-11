@@ -1,0 +1,84 @@
+{
+  "constraint_id": "R04",
+  "constraint_type": "response",
+  "source": "B1",
+  "target": "C6",
+  "property_alphabet": [
+    "B1",
+    "C6"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 6,
+    "message_flows": 2,
+    "sequence_structures": 2,
+    "choice_structures": 1,
+    "parallel_structures": 0,
+    "initial_processes": 4
+  },
+  "retained_actions": [
+    {
+      "participant": "B",
+      "activity": "B1",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "B",
+      "activity": "B3",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "B",
+      "activity": "B4",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "C",
+      "activity": "C1",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "C",
+      "activity": "C2",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "C",
+      "activity": "C6",
+      "reasons": [
+        "property alphabet"
+      ]
+    }
+  ],
+  "localized_senders": [
+    {
+      "participant": "C",
+      "activity": "C6"
+    }
+  ],
+  "retained_message_flows": [
+    {
+      "source": "B3",
+      "source_participant": "B",
+      "target": "C1",
+      "target_participant": "C"
+    },
+    {
+      "source": "C2",
+      "source_participant": "C",
+      "target": "B4",
+      "target_participant": "B"
+    }
+  ]
+}

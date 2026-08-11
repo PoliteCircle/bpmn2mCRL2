@@ -1,0 +1,279 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:constraint="https://example.org/bpmn/constraint" id="Definitions_scale_03" targetNamespace="https://example.org/bpmn2mcrl2/verification-scale" exporter="bpmn2mCRL2 multi-dimensional verification benchmark" exporterVersion="2.0">
+  <bpmn:collaboration id="Collaboration_scale_03">
+    <bpmn:participant id="Pool_00" name="Coordinator" processRef="Process_Coordinator" />
+    <bpmn:participant id="Pool_01" name="Participant_01" processRef="Process_Participant_01" />
+    <bpmn:participant id="Pool_02" name="Participant_02" processRef="Process_Participant_02" />
+    <bpmn:participant id="Pool_03" name="Participant_03" processRef="Process_Participant_03" />
+    <bpmn:participant id="Pool_04" name="Participant_04" processRef="Process_Participant_04" />
+    <bpmn:participant id="Pool_05" name="Participant_05" processRef="Process_Participant_05" />
+    <bpmn:participant id="Pool_06" name="Participant_06" processRef="Process_Participant_06" />
+    <bpmn:participant id="Pool_07" name="Participant_07" processRef="Process_Participant_07" />
+    <bpmn:participant id="Pool_08" name="Participant_08" processRef="Process_Participant_08" />
+    <bpmn:messageFlow id="Message_Dispatch_001" name="Dispatch_001" sourceRef="Coordinator_Issue_001" targetRef="Participant_01_Receive_001" />
+    <bpmn:messageFlow id="Message_Result_001" name="Result_001" sourceRef="Participant_01_Complete_001" targetRef="Coordinator_Accept_001" />
+    <bpmn:messageFlow id="Message_Chain_002" name="Chain_002" sourceRef="Participant_01_Handoff_002" targetRef="Participant_02_Receive_002" />
+    <bpmn:messageFlow id="Message_Result_002" name="Result_002" sourceRef="Participant_02_Complete_002" targetRef="Coordinator_Accept_002" />
+    <bpmn:messageFlow id="Message_Dispatch_003" name="Dispatch_003" sourceRef="Coordinator_Issue_003" targetRef="Participant_03_Receive_003" />
+    <bpmn:messageFlow id="Message_Result_003" name="Result_003" sourceRef="Participant_03_Complete_003" targetRef="Coordinator_Accept_003" />
+    <bpmn:messageFlow id="Message_Dispatch_004" name="Dispatch_004" sourceRef="Coordinator_Issue_004" targetRef="Participant_04_Receive_004" />
+    <bpmn:messageFlow id="Message_Result_004" name="Result_004" sourceRef="Participant_04_Complete_004" targetRef="Coordinator_Accept_004" />
+    <bpmn:messageFlow id="Message_Dispatch_005" name="Dispatch_005" sourceRef="Coordinator_Issue_005" targetRef="Participant_05_Receive_005" />
+    <bpmn:messageFlow id="Message_Result_005" name="Result_005" sourceRef="Participant_05_Complete_005" targetRef="Coordinator_Accept_005" />
+    <bpmn:messageFlow id="Message_Dispatch_006" name="Dispatch_006" sourceRef="Coordinator_Issue_006" targetRef="Participant_06_Receive_006" />
+    <bpmn:messageFlow id="Message_Result_006" name="Result_006" sourceRef="Participant_06_Complete_006" targetRef="Coordinator_Accept_006" />
+    <bpmn:messageFlow id="Message_Chain_007" name="Chain_007" sourceRef="Participant_06_Handoff_007" targetRef="Participant_07_Receive_007" />
+    <bpmn:messageFlow id="Message_Result_007" name="Result_007" sourceRef="Participant_07_Complete_007" targetRef="Coordinator_Accept_007" />
+    <bpmn:messageFlow id="Message_Dispatch_008" name="Dispatch_008" sourceRef="Coordinator_Issue_008" targetRef="Participant_08_Receive_008" />
+    <bpmn:messageFlow id="Message_Result_008" name="Result_008" sourceRef="Participant_08_Complete_008" targetRef="Coordinator_Accept_008" />
+    <bpmn:messageFlow id="Message_Dispatch_009" name="Dispatch_009" sourceRef="Coordinator_Issue_009" targetRef="Participant_01_Receive_009" />
+    <bpmn:messageFlow id="Message_Result_009" name="Result_009" sourceRef="Participant_01_Complete_009" targetRef="Coordinator_Accept_009" />
+    <bpmn:messageFlow id="Message_Dispatch_010" name="Dispatch_010" sourceRef="Coordinator_Issue_010" targetRef="Participant_02_Receive_010" />
+    <bpmn:messageFlow id="Message_Result_010" name="Result_010" sourceRef="Participant_02_Complete_010" targetRef="Coordinator_Accept_010" />
+    <bpmn:messageFlow id="Message_Chain_011" name="Chain_011" sourceRef="Participant_02_Handoff_011" targetRef="Participant_03_Receive_011" />
+    <bpmn:messageFlow id="Message_Result_011" name="Result_011" sourceRef="Participant_03_Complete_011" targetRef="Coordinator_Accept_011" />
+    <bpmn:messageFlow id="Message_Dispatch_012" name="Dispatch_012" sourceRef="Coordinator_Issue_012" targetRef="Participant_04_Receive_012" />
+    <bpmn:messageFlow id="Message_Result_012" name="Result_012" sourceRef="Participant_04_Complete_012" targetRef="Coordinator_Accept_012" />
+    <bpmn:messageFlow id="Message_Dispatch_013" name="Dispatch_013" sourceRef="Coordinator_Issue_013" targetRef="Participant_05_Receive_013" />
+    <bpmn:messageFlow id="Message_Result_013" name="Result_013" sourceRef="Participant_05_Complete_013" targetRef="Coordinator_Accept_013" />
+    <bpmn:messageFlow id="Message_Dispatch_014" name="Dispatch_014" sourceRef="Coordinator_Issue_014" targetRef="Participant_06_Receive_014" />
+    <bpmn:messageFlow id="Message_Result_014" name="Result_014" sourceRef="Participant_06_Complete_014" targetRef="Coordinator_Accept_014" />
+    <bpmn:messageFlow id="Message_Dispatch_015" name="Dispatch_015" sourceRef="Coordinator_Issue_015" targetRef="Participant_07_Receive_015" />
+    <bpmn:messageFlow id="Message_Result_015" name="Result_015" sourceRef="Participant_07_Complete_015" targetRef="Coordinator_Accept_015" />
+    <bpmn:messageFlow id="Message_Chain_016" name="Chain_016" sourceRef="Participant_07_Handoff_016" targetRef="Participant_08_Receive_016" />
+    <bpmn:messageFlow id="Message_Result_016" name="Result_016" sourceRef="Participant_08_Complete_016" targetRef="Coordinator_Accept_016" />
+    <bpmn:messageFlow id="Constraint_C01_responded_existence_positive" name="C01_responded_existence_positive" sourceRef="Coordinator_Audit_001" targetRef="Coordinator_Issue_016" constraint:declarative="responded_existence" constraint:expected="true" />
+    <bpmn:messageFlow id="Constraint_C02_responded_existence_negative" name="C02_responded_existence_negative" sourceRef="Coordinator_Issue_001" targetRef="Coordinator_Audit_001" constraint:declarative="responded_existence" constraint:expected="false" />
+    <bpmn:messageFlow id="Constraint_C03_coexistence_positive" name="C03_coexistence_positive" sourceRef="Coordinator_Issue_001" targetRef="Coordinator_Accept_001" constraint:declarative="coexistence" constraint:expected="true" />
+    <bpmn:messageFlow id="Constraint_C04_coexistence_negative" name="C04_coexistence_negative" sourceRef="Coordinator_Audit_001" targetRef="Coordinator_Skip_001" constraint:declarative="coexistence" constraint:expected="false" />
+    <bpmn:messageFlow id="Constraint_C05_response_positive" name="C05_response_positive" sourceRef="Coordinator_Issue_008" targetRef="Coordinator_Accept_008" constraint:declarative="response" constraint:expected="true" />
+    <bpmn:messageFlow id="Constraint_C06_response_negative" name="C06_response_negative" sourceRef="Coordinator_Accept_008" targetRef="Coordinator_Issue_008" constraint:declarative="response" constraint:expected="false" />
+    <bpmn:messageFlow id="Constraint_C07_precedence_positive" name="C07_precedence_positive" sourceRef="Coordinator_Issue_001" targetRef="Participant_01_Receive_001" constraint:declarative="precedence" constraint:expected="true" />
+    <bpmn:messageFlow id="Constraint_C08_precedence_negative" name="C08_precedence_negative" sourceRef="Participant_01_Receive_001" targetRef="Coordinator_Issue_001" constraint:declarative="precedence" constraint:expected="false" />
+    <bpmn:messageFlow id="Constraint_C09_succession_positive" name="C09_succession_positive" sourceRef="Participant_01_Complete_001" targetRef="Participant_08_Receive_016" constraint:declarative="succession" constraint:expected="true" />
+    <bpmn:messageFlow id="Constraint_C10_succession_negative" name="C10_succession_negative" sourceRef="Participant_08_Receive_016" targetRef="Participant_01_Complete_001" constraint:declarative="succession" constraint:expected="false" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Coordinator" isExecutable="false">
+    <bpmn:startEvent id="Start_Coordinator" />
+    <bpmn:endEvent id="End_Coordinator" />
+    <bpmn:parallelGateway id="ParallelSplit_001" />
+    <bpmn:parallelGateway id="ParallelJoin_001" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0001" sourceRef="Start_Coordinator" targetRef="ParallelSplit_001" />
+    <bpmn:task id="Coordinator_Issue_001" name="Issue_001" />
+    <bpmn:task id="Coordinator_Accept_001" name="Accept_001" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0002" sourceRef="ParallelSplit_001" targetRef="Coordinator_Issue_001" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0003" sourceRef="Coordinator_Issue_001" targetRef="Coordinator_Accept_001" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0004" sourceRef="Coordinator_Accept_001" targetRef="ParallelJoin_001" />
+    <bpmn:task id="Coordinator_Issue_002" name="Issue_002" />
+    <bpmn:task id="Coordinator_Accept_002" name="Accept_002" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0005" sourceRef="ParallelSplit_001" targetRef="Coordinator_Issue_002" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0006" sourceRef="Coordinator_Issue_002" targetRef="Coordinator_Accept_002" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0007" sourceRef="Coordinator_Accept_002" targetRef="ParallelJoin_001" />
+    <bpmn:exclusiveGateway id="ChoiceSplit_001" />
+    <bpmn:exclusiveGateway id="ChoiceJoin_001" />
+    <bpmn:task id="Coordinator_Audit_001" name="Audit_001" />
+    <bpmn:task id="Coordinator_Skip_001" name="Skip_001" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0008" sourceRef="ParallelJoin_001" targetRef="ChoiceSplit_001" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0009" sourceRef="ChoiceSplit_001" targetRef="Coordinator_Audit_001" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0010" sourceRef="ChoiceSplit_001" targetRef="Coordinator_Skip_001" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0011" sourceRef="Coordinator_Audit_001" targetRef="ChoiceJoin_001" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0012" sourceRef="Coordinator_Skip_001" targetRef="ChoiceJoin_001" />
+    <bpmn:task id="Coordinator_Issue_003" name="Issue_003" />
+    <bpmn:task id="Coordinator_Accept_003" name="Accept_003" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0013" sourceRef="ChoiceJoin_001" targetRef="Coordinator_Issue_003" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0014" sourceRef="Coordinator_Issue_003" targetRef="Coordinator_Accept_003" />
+    <bpmn:task id="Coordinator_Issue_004" name="Issue_004" />
+    <bpmn:task id="Coordinator_Accept_004" name="Accept_004" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0015" sourceRef="Coordinator_Accept_003" targetRef="Coordinator_Issue_004" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0016" sourceRef="Coordinator_Issue_004" targetRef="Coordinator_Accept_004" />
+    <bpmn:task id="Coordinator_Issue_005" name="Issue_005" />
+    <bpmn:task id="Coordinator_Accept_005" name="Accept_005" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0017" sourceRef="Coordinator_Accept_004" targetRef="Coordinator_Issue_005" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0018" sourceRef="Coordinator_Issue_005" targetRef="Coordinator_Accept_005" />
+    <bpmn:task id="Coordinator_Issue_006" name="Issue_006" />
+    <bpmn:task id="Coordinator_Accept_006" name="Accept_006" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0019" sourceRef="Coordinator_Accept_005" targetRef="Coordinator_Issue_006" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0020" sourceRef="Coordinator_Issue_006" targetRef="Coordinator_Accept_006" />
+    <bpmn:task id="Coordinator_Issue_007" name="Issue_007" />
+    <bpmn:task id="Coordinator_Accept_007" name="Accept_007" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0021" sourceRef="Coordinator_Accept_006" targetRef="Coordinator_Issue_007" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0022" sourceRef="Coordinator_Issue_007" targetRef="Coordinator_Accept_007" />
+    <bpmn:task id="Coordinator_Issue_008" name="Issue_008" />
+    <bpmn:task id="Coordinator_Accept_008" name="Accept_008" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0023" sourceRef="Coordinator_Accept_007" targetRef="Coordinator_Issue_008" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0024" sourceRef="Coordinator_Issue_008" targetRef="Coordinator_Accept_008" />
+    <bpmn:parallelGateway id="ParallelSplit_009" />
+    <bpmn:parallelGateway id="ParallelJoin_009" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0025" sourceRef="Coordinator_Accept_008" targetRef="ParallelSplit_009" />
+    <bpmn:task id="Coordinator_Issue_009" name="Issue_009" />
+    <bpmn:task id="Coordinator_Accept_009" name="Accept_009" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0026" sourceRef="ParallelSplit_009" targetRef="Coordinator_Issue_009" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0027" sourceRef="Coordinator_Issue_009" targetRef="Coordinator_Accept_009" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0028" sourceRef="Coordinator_Accept_009" targetRef="ParallelJoin_009" />
+    <bpmn:task id="Coordinator_Issue_010" name="Issue_010" />
+    <bpmn:task id="Coordinator_Accept_010" name="Accept_010" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0029" sourceRef="ParallelSplit_009" targetRef="Coordinator_Issue_010" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0030" sourceRef="Coordinator_Issue_010" targetRef="Coordinator_Accept_010" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0031" sourceRef="Coordinator_Accept_010" targetRef="ParallelJoin_009" />
+    <bpmn:exclusiveGateway id="ChoiceSplit_009" />
+    <bpmn:exclusiveGateway id="ChoiceJoin_009" />
+    <bpmn:task id="Coordinator_Audit_009" name="Audit_009" />
+    <bpmn:task id="Coordinator_Skip_009" name="Skip_009" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0032" sourceRef="ParallelJoin_009" targetRef="ChoiceSplit_009" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0033" sourceRef="ChoiceSplit_009" targetRef="Coordinator_Audit_009" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0034" sourceRef="ChoiceSplit_009" targetRef="Coordinator_Skip_009" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0035" sourceRef="Coordinator_Audit_009" targetRef="ChoiceJoin_009" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0036" sourceRef="Coordinator_Skip_009" targetRef="ChoiceJoin_009" />
+    <bpmn:task id="Coordinator_Issue_011" name="Issue_011" />
+    <bpmn:task id="Coordinator_Accept_011" name="Accept_011" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0037" sourceRef="ChoiceJoin_009" targetRef="Coordinator_Issue_011" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0038" sourceRef="Coordinator_Issue_011" targetRef="Coordinator_Accept_011" />
+    <bpmn:task id="Coordinator_Issue_012" name="Issue_012" />
+    <bpmn:task id="Coordinator_Accept_012" name="Accept_012" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0039" sourceRef="Coordinator_Accept_011" targetRef="Coordinator_Issue_012" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0040" sourceRef="Coordinator_Issue_012" targetRef="Coordinator_Accept_012" />
+    <bpmn:task id="Coordinator_Issue_013" name="Issue_013" />
+    <bpmn:task id="Coordinator_Accept_013" name="Accept_013" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0041" sourceRef="Coordinator_Accept_012" targetRef="Coordinator_Issue_013" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0042" sourceRef="Coordinator_Issue_013" targetRef="Coordinator_Accept_013" />
+    <bpmn:task id="Coordinator_Issue_014" name="Issue_014" />
+    <bpmn:task id="Coordinator_Accept_014" name="Accept_014" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0043" sourceRef="Coordinator_Accept_013" targetRef="Coordinator_Issue_014" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0044" sourceRef="Coordinator_Issue_014" targetRef="Coordinator_Accept_014" />
+    <bpmn:parallelGateway id="ParallelSplit_015" />
+    <bpmn:parallelGateway id="ParallelJoin_015" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0045" sourceRef="Coordinator_Accept_014" targetRef="ParallelSplit_015" />
+    <bpmn:task id="Coordinator_Issue_015" name="Issue_015" />
+    <bpmn:task id="Coordinator_Accept_015" name="Accept_015" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0046" sourceRef="ParallelSplit_015" targetRef="Coordinator_Issue_015" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0047" sourceRef="Coordinator_Issue_015" targetRef="Coordinator_Accept_015" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0048" sourceRef="Coordinator_Accept_015" targetRef="ParallelJoin_015" />
+    <bpmn:task id="Coordinator_Issue_016" name="Issue_016" />
+    <bpmn:task id="Coordinator_Accept_016" name="Accept_016" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0049" sourceRef="ParallelSplit_015" targetRef="Coordinator_Issue_016" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0050" sourceRef="Coordinator_Issue_016" targetRef="Coordinator_Accept_016" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0051" sourceRef="Coordinator_Accept_016" targetRef="ParallelJoin_015" />
+    <bpmn:exclusiveGateway id="ChoiceSplit_016" />
+    <bpmn:exclusiveGateway id="ChoiceJoin_016" />
+    <bpmn:task id="Coordinator_Audit_016" name="Audit_016" />
+    <bpmn:task id="Coordinator_Skip_016" name="Skip_016" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0052" sourceRef="ParallelJoin_015" targetRef="ChoiceSplit_016" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0053" sourceRef="ChoiceSplit_016" targetRef="Coordinator_Audit_016" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0054" sourceRef="ChoiceSplit_016" targetRef="Coordinator_Skip_016" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0055" sourceRef="Coordinator_Audit_016" targetRef="ChoiceJoin_016" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0056" sourceRef="Coordinator_Skip_016" targetRef="ChoiceJoin_016" />
+    <bpmn:sequenceFlow id="Flow_Coordinator_0057" sourceRef="ChoiceJoin_016" targetRef="End_Coordinator" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_01" isExecutable="false">
+    <bpmn:startEvent id="Start_Participant_01" />
+    <bpmn:endEvent id="End_Participant_01" />
+    <bpmn:task id="Participant_01_Receive_001" name="Receive_001" />
+    <bpmn:task id="Participant_01_Complete_001" name="Complete_001" />
+    <bpmn:sequenceFlow id="Flow_Participant_01_0001" sourceRef="Start_Participant_01" targetRef="Participant_01_Receive_001" />
+    <bpmn:sequenceFlow id="Flow_Participant_01_0002" sourceRef="Participant_01_Receive_001" targetRef="Participant_01_Complete_001" />
+    <bpmn:task id="Participant_01_Handoff_002" name="Handoff_002" />
+    <bpmn:sequenceFlow id="Flow_Participant_01_0003" sourceRef="Participant_01_Complete_001" targetRef="Participant_01_Handoff_002" />
+    <bpmn:task id="Participant_01_Receive_009" name="Receive_009" />
+    <bpmn:task id="Participant_01_Complete_009" name="Complete_009" />
+    <bpmn:sequenceFlow id="Flow_Participant_01_0004" sourceRef="Participant_01_Handoff_002" targetRef="Participant_01_Receive_009" />
+    <bpmn:sequenceFlow id="Flow_Participant_01_0005" sourceRef="Participant_01_Receive_009" targetRef="Participant_01_Complete_009" />
+    <bpmn:sequenceFlow id="Flow_Participant_01_0006" sourceRef="Participant_01_Complete_009" targetRef="End_Participant_01" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_02" isExecutable="false">
+    <bpmn:startEvent id="Start_Participant_02" />
+    <bpmn:endEvent id="End_Participant_02" />
+    <bpmn:task id="Participant_02_Receive_002" name="Receive_002" />
+    <bpmn:task id="Participant_02_Complete_002" name="Complete_002" />
+    <bpmn:sequenceFlow id="Flow_Participant_02_0001" sourceRef="Start_Participant_02" targetRef="Participant_02_Receive_002" />
+    <bpmn:sequenceFlow id="Flow_Participant_02_0002" sourceRef="Participant_02_Receive_002" targetRef="Participant_02_Complete_002" />
+    <bpmn:task id="Participant_02_Receive_010" name="Receive_010" />
+    <bpmn:task id="Participant_02_Complete_010" name="Complete_010" />
+    <bpmn:sequenceFlow id="Flow_Participant_02_0003" sourceRef="Participant_02_Complete_002" targetRef="Participant_02_Receive_010" />
+    <bpmn:sequenceFlow id="Flow_Participant_02_0004" sourceRef="Participant_02_Receive_010" targetRef="Participant_02_Complete_010" />
+    <bpmn:task id="Participant_02_Handoff_011" name="Handoff_011" />
+    <bpmn:sequenceFlow id="Flow_Participant_02_0005" sourceRef="Participant_02_Complete_010" targetRef="Participant_02_Handoff_011" />
+    <bpmn:sequenceFlow id="Flow_Participant_02_0006" sourceRef="Participant_02_Handoff_011" targetRef="End_Participant_02" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_03" isExecutable="false">
+    <bpmn:startEvent id="Start_Participant_03" />
+    <bpmn:endEvent id="End_Participant_03" />
+    <bpmn:task id="Participant_03_Receive_003" name="Receive_003" />
+    <bpmn:task id="Participant_03_Complete_003" name="Complete_003" />
+    <bpmn:sequenceFlow id="Flow_Participant_03_0001" sourceRef="Start_Participant_03" targetRef="Participant_03_Receive_003" />
+    <bpmn:sequenceFlow id="Flow_Participant_03_0002" sourceRef="Participant_03_Receive_003" targetRef="Participant_03_Complete_003" />
+    <bpmn:task id="Participant_03_Receive_011" name="Receive_011" />
+    <bpmn:task id="Participant_03_Complete_011" name="Complete_011" />
+    <bpmn:sequenceFlow id="Flow_Participant_03_0003" sourceRef="Participant_03_Complete_003" targetRef="Participant_03_Receive_011" />
+    <bpmn:sequenceFlow id="Flow_Participant_03_0004" sourceRef="Participant_03_Receive_011" targetRef="Participant_03_Complete_011" />
+    <bpmn:sequenceFlow id="Flow_Participant_03_0005" sourceRef="Participant_03_Complete_011" targetRef="End_Participant_03" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_04" isExecutable="false">
+    <bpmn:startEvent id="Start_Participant_04" />
+    <bpmn:endEvent id="End_Participant_04" />
+    <bpmn:task id="Participant_04_Receive_004" name="Receive_004" />
+    <bpmn:task id="Participant_04_Complete_004" name="Complete_004" />
+    <bpmn:sequenceFlow id="Flow_Participant_04_0001" sourceRef="Start_Participant_04" targetRef="Participant_04_Receive_004" />
+    <bpmn:sequenceFlow id="Flow_Participant_04_0002" sourceRef="Participant_04_Receive_004" targetRef="Participant_04_Complete_004" />
+    <bpmn:task id="Participant_04_Receive_012" name="Receive_012" />
+    <bpmn:task id="Participant_04_Complete_012" name="Complete_012" />
+    <bpmn:sequenceFlow id="Flow_Participant_04_0003" sourceRef="Participant_04_Complete_004" targetRef="Participant_04_Receive_012" />
+    <bpmn:sequenceFlow id="Flow_Participant_04_0004" sourceRef="Participant_04_Receive_012" targetRef="Participant_04_Complete_012" />
+    <bpmn:sequenceFlow id="Flow_Participant_04_0005" sourceRef="Participant_04_Complete_012" targetRef="End_Participant_04" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_05" isExecutable="false">
+    <bpmn:startEvent id="Start_Participant_05" />
+    <bpmn:endEvent id="End_Participant_05" />
+    <bpmn:task id="Participant_05_Receive_005" name="Receive_005" />
+    <bpmn:task id="Participant_05_Complete_005" name="Complete_005" />
+    <bpmn:sequenceFlow id="Flow_Participant_05_0001" sourceRef="Start_Participant_05" targetRef="Participant_05_Receive_005" />
+    <bpmn:sequenceFlow id="Flow_Participant_05_0002" sourceRef="Participant_05_Receive_005" targetRef="Participant_05_Complete_005" />
+    <bpmn:task id="Participant_05_Receive_013" name="Receive_013" />
+    <bpmn:task id="Participant_05_Complete_013" name="Complete_013" />
+    <bpmn:sequenceFlow id="Flow_Participant_05_0003" sourceRef="Participant_05_Complete_005" targetRef="Participant_05_Receive_013" />
+    <bpmn:sequenceFlow id="Flow_Participant_05_0004" sourceRef="Participant_05_Receive_013" targetRef="Participant_05_Complete_013" />
+    <bpmn:sequenceFlow id="Flow_Participant_05_0005" sourceRef="Participant_05_Complete_013" targetRef="End_Participant_05" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_06" isExecutable="false">
+    <bpmn:startEvent id="Start_Participant_06" />
+    <bpmn:endEvent id="End_Participant_06" />
+    <bpmn:task id="Participant_06_Receive_006" name="Receive_006" />
+    <bpmn:task id="Participant_06_Complete_006" name="Complete_006" />
+    <bpmn:sequenceFlow id="Flow_Participant_06_0001" sourceRef="Start_Participant_06" targetRef="Participant_06_Receive_006" />
+    <bpmn:sequenceFlow id="Flow_Participant_06_0002" sourceRef="Participant_06_Receive_006" targetRef="Participant_06_Complete_006" />
+    <bpmn:task id="Participant_06_Handoff_007" name="Handoff_007" />
+    <bpmn:sequenceFlow id="Flow_Participant_06_0003" sourceRef="Participant_06_Complete_006" targetRef="Participant_06_Handoff_007" />
+    <bpmn:task id="Participant_06_Receive_014" name="Receive_014" />
+    <bpmn:task id="Participant_06_Complete_014" name="Complete_014" />
+    <bpmn:sequenceFlow id="Flow_Participant_06_0004" sourceRef="Participant_06_Handoff_007" targetRef="Participant_06_Receive_014" />
+    <bpmn:sequenceFlow id="Flow_Participant_06_0005" sourceRef="Participant_06_Receive_014" targetRef="Participant_06_Complete_014" />
+    <bpmn:sequenceFlow id="Flow_Participant_06_0006" sourceRef="Participant_06_Complete_014" targetRef="End_Participant_06" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_07" isExecutable="false">
+    <bpmn:startEvent id="Start_Participant_07" />
+    <bpmn:endEvent id="End_Participant_07" />
+    <bpmn:task id="Participant_07_Receive_007" name="Receive_007" />
+    <bpmn:task id="Participant_07_Complete_007" name="Complete_007" />
+    <bpmn:sequenceFlow id="Flow_Participant_07_0001" sourceRef="Start_Participant_07" targetRef="Participant_07_Receive_007" />
+    <bpmn:sequenceFlow id="Flow_Participant_07_0002" sourceRef="Participant_07_Receive_007" targetRef="Participant_07_Complete_007" />
+    <bpmn:task id="Participant_07_Receive_015" name="Receive_015" />
+    <bpmn:task id="Participant_07_Complete_015" name="Complete_015" />
+    <bpmn:sequenceFlow id="Flow_Participant_07_0003" sourceRef="Participant_07_Complete_007" targetRef="Participant_07_Receive_015" />
+    <bpmn:sequenceFlow id="Flow_Participant_07_0004" sourceRef="Participant_07_Receive_015" targetRef="Participant_07_Complete_015" />
+    <bpmn:task id="Participant_07_Handoff_016" name="Handoff_016" />
+    <bpmn:sequenceFlow id="Flow_Participant_07_0005" sourceRef="Participant_07_Complete_015" targetRef="Participant_07_Handoff_016" />
+    <bpmn:sequenceFlow id="Flow_Participant_07_0006" sourceRef="Participant_07_Handoff_016" targetRef="End_Participant_07" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_08" isExecutable="false">
+    <bpmn:startEvent id="Start_Participant_08" />
+    <bpmn:endEvent id="End_Participant_08" />
+    <bpmn:task id="Participant_08_Receive_008" name="Receive_008" />
+    <bpmn:task id="Participant_08_Complete_008" name="Complete_008" />
+    <bpmn:sequenceFlow id="Flow_Participant_08_0001" sourceRef="Start_Participant_08" targetRef="Participant_08_Receive_008" />
+    <bpmn:sequenceFlow id="Flow_Participant_08_0002" sourceRef="Participant_08_Receive_008" targetRef="Participant_08_Complete_008" />
+    <bpmn:task id="Participant_08_Receive_016" name="Receive_016" />
+    <bpmn:task id="Participant_08_Complete_016" name="Complete_016" />
+    <bpmn:sequenceFlow id="Flow_Participant_08_0003" sourceRef="Participant_08_Complete_008" targetRef="Participant_08_Receive_016" />
+    <bpmn:sequenceFlow id="Flow_Participant_08_0004" sourceRef="Participant_08_Receive_016" targetRef="Participant_08_Complete_016" />
+    <bpmn:sequenceFlow id="Flow_Participant_08_0005" sourceRef="Participant_08_Complete_016" targetRef="End_Participant_08" />
+  </bpmn:process>
+</bpmn:definitions>

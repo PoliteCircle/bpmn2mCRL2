@@ -1,0 +1,11 @@
+Message Flow from Sreceipt1@agency to receipt1@forwarder
+Message Flow from man2@agency to man2@forwarder
+Message Flow from CTN@agency to prepare@port
+Message Flow from Sreceipt2@forwarder to receipt2@port
+Message Flow from man1@agency to manifest1@port
+Message Flow from Sarrival@agency to Rarrival@port
+Message Flow from Sdeparture@port to pre@agency
+Message Flow from SO@forwarder to RSO@agency
+RPST for forwarder: .(SO,man2,receipt1,Sreceipt2)
+RPST for agency: .(RSO,man1,man2,Sreceipt1,CTN,Sarrival,pre,Rdeparture)
+RPST for port: .(|(prepare,receipt2),|(manifest1,Rarrival),Sdeparture)

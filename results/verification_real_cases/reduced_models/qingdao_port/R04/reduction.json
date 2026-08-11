@@ -1,0 +1,305 @@
+{
+  "constraint_id": "R04",
+  "constraint_type": "response",
+  "source": "sMan2",
+  "target": "CIQ",
+  "property_alphabet": [
+    "sMan2",
+    "CIQ"
+  ],
+  "metrics": {
+    "participants": 7,
+    "activities": 27,
+    "message_flows": 13,
+    "sequence_structures": 7,
+    "choice_structures": 0,
+    "parallel_structures": 3,
+    "initial_processes": 20
+  },
+  "retained_actions": [
+    {
+      "participant": "Container_Terminal",
+      "activity": "load",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Container_Terminal",
+      "activity": "rArr",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Container_Terminal",
+      "activity": "rMAN3",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Container_Terminal",
+      "activity": "rOCTN3",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Customs",
+      "activity": "CIQ",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Customs",
+      "activity": "rArrive",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Customs",
+      "activity": "rMan2",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Depot",
+      "activity": "CTNA",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Depot",
+      "activity": "rOCTN2",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Depot",
+      "activity": "rSA",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Depot",
+      "activity": "sECTN",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Depot",
+      "activity": "sOCTN3",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Freight_Forwarder",
+      "activity": "rER",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Freight_Forwarder",
+      "activity": "sER",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Owner",
+      "activity": "RCTN",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Owner",
+      "activity": "sOCTN",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Shipping_Agency",
+      "activity": "ask",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Shipping_Agency",
+      "activity": "makeER",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Shipping_Agency",
+      "activity": "rCTNarr",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Shipping_Agency",
+      "activity": "sMan2",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Shipping_Agency",
+      "activity": "sMan3",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Shipping_Agency",
+      "activity": "shiparr",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "pCTN",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "rECTN",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "rER2",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "rOCTN",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "sOCTN2",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "makeER",
+      "source_participant": "Shipping_Agency",
+      "target": "rER",
+      "target_participant": "Freight_Forwarder"
+    },
+    {
+      "source": "sMan3",
+      "source_participant": "Shipping_Agency",
+      "target": "rMAN3",
+      "target_participant": "Container_Terminal"
+    },
+    {
+      "source": "sOCTN2",
+      "source_participant": "Transport",
+      "target": "rOCTN2",
+      "target_participant": "Depot"
+    },
+    {
+      "source": "CTNA",
+      "source_participant": "Depot",
+      "target": "rCTNarr",
+      "target_participant": "Shipping_Agency"
+    },
+    {
+      "source": "pCTN",
+      "source_participant": "Transport",
+      "target": "RCTN",
+      "target_participant": "Owner"
+    },
+    {
+      "source": "sOCTN",
+      "source_participant": "Owner",
+      "target": "rOCTN",
+      "target_participant": "Transport"
+    },
+    {
+      "source": "shiparr",
+      "source_participant": "Shipping_Agency",
+      "target": "rArr",
+      "target_participant": "Container_Terminal"
+    },
+    {
+      "source": "sOCTN3",
+      "source_participant": "Depot",
+      "target": "rOCTN3",
+      "target_participant": "Container_Terminal"
+    },
+    {
+      "source": "sMan2",
+      "source_participant": "Shipping_Agency",
+      "target": "rMan2",
+      "target_participant": "Customs"
+    },
+    {
+      "source": "load",
+      "source_participant": "Container_Terminal",
+      "target": "rArrive",
+      "target_participant": "Customs"
+    },
+    {
+      "source": "sECTN",
+      "source_participant": "Depot",
+      "target": "rECTN",
+      "target_participant": "Transport"
+    },
+    {
+      "source": "ask",
+      "source_participant": "Shipping_Agency",
+      "target": "rSA",
+      "target_participant": "Depot"
+    },
+    {
+      "source": "sER",
+      "source_participant": "Freight_Forwarder",
+      "target": "rER2",
+      "target_participant": "Transport"
+    }
+  ]
+}

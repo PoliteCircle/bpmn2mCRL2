@@ -1,0 +1,89 @@
+{
+  "constraint_id": "R08",
+  "constraint_type": "response",
+  "source": "ask",
+  "target": "RCTN",
+  "property_alphabet": [
+    "ask",
+    "RCTN"
+  ],
+  "metrics": {
+    "participants": 4,
+    "activities": 6,
+    "message_flows": 3,
+    "sequence_structures": 2,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 7
+  },
+  "retained_actions": [
+    {
+      "participant": "Depot",
+      "activity": "rSA",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Depot",
+      "activity": "sECTN",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Owner",
+      "activity": "RCTN",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Shipping_Agency",
+      "activity": "ask",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "pCTN",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "rECTN",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "pCTN",
+      "source_participant": "Transport",
+      "target": "RCTN",
+      "target_participant": "Owner"
+    },
+    {
+      "source": "sECTN",
+      "source_participant": "Depot",
+      "target": "rECTN",
+      "target_participant": "Transport"
+    },
+    {
+      "source": "ask",
+      "source_participant": "Shipping_Agency",
+      "target": "rSA",
+      "target_participant": "Depot"
+    }
+  ]
+}

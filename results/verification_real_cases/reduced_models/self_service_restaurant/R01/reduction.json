@@ -1,0 +1,127 @@
+{
+  "constraint_id": "R01",
+  "constraint_type": "response",
+  "source": "Enter",
+  "target": "Setoff",
+  "property_alphabet": [
+    "Enter",
+    "Setoff"
+  ],
+  "metrics": {
+    "participants": 3,
+    "activities": 10,
+    "message_flows": 4,
+    "sequence_structures": 3,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 7
+  },
+  "retained_actions": [
+    {
+      "participant": "chef",
+      "activity": "InformEm",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "chef",
+      "activity": "needed",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "employee",
+      "activity": "Collect",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "employee",
+      "activity": "Inform",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "employee",
+      "activity": "Meal",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "employee",
+      "activity": "Order_received",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "employee",
+      "activity": "Setoff",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "guest",
+      "activity": "Enter",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "guest",
+      "activity": "Pay",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "guest",
+      "activity": "Place",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [
+    {
+      "participant": "employee",
+      "activity": "Setoff"
+    }
+  ],
+  "retained_message_flows": [
+    {
+      "source": "Place",
+      "source_participant": "guest",
+      "target": "Order_received",
+      "target_participant": "employee"
+    },
+    {
+      "source": "Pay",
+      "source_participant": "guest",
+      "target": "Collect",
+      "target_participant": "employee"
+    },
+    {
+      "source": "Inform",
+      "source_participant": "employee",
+      "target": "needed",
+      "target_participant": "chef"
+    },
+    {
+      "source": "InformEm",
+      "source_participant": "chef",
+      "target": "Meal",
+      "target_participant": "employee"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "constraint_id": "R05",
+  "constraint_type": "response",
+  "source": "Scertificate1",
+  "target": "verification",
+  "property_alphabet": [
+    "Scertificate1",
+    "verification"
+  ],
+  "metrics": {
+    "participants": 4,
+    "activities": 28,
+    "message_flows": 8,
+    "sequence_structures": 8,
+    "choice_structures": 4,
+    "parallel_structures": 0,
+    "initial_processes": 12
+  },
+  "retained_actions": [
+    {
+      "participant": "Batching_plant",
+      "activity": "Prepare_concrete_mixing",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Batching_plant",
+      "activity": "Rrefuse",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Batching_plant",
+      "activity": "Scertificate1",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Batching_plant",
+      "activity": "Scertificate2",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Batching_plant",
+      "activity": "accepted",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Batching_plant",
+      "activity": "ship",
+      "reasons": [
+        "nontransparent fragment",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "Begin",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "Draw",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "Fill",
+      "reasons": [
+        "nontransparent fragment",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "Finish",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "Maintain",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "Place",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "Rarrival",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "certificate",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "laboratory",
+      "reasons": [
+        "nontransparent fragment",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "not_valid",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Laboratory",
+      "activity": "Execute",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Laboratory",
+      "activity": "Provide",
+      "reasons": [
+        "nontransparent fragment",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Laboratory",
+      "activity": "Rspeciment",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Laboratory",
+      "activity": "Verify",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Laboratory",
+      "activity": "suspend",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Works_manager",
+      "activity": "Acquire",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Works_manager",
+      "activity": "Arrange",
+      "reasons": [
+        "nontransparent fragment",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Works_manager",
+      "activity": "collect",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Works_manager",
+      "activity": "delivery",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Works_manager",
+      "activity": "refuse",
+      "reasons": [
+        "nontransparent fragment",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Works_manager",
+      "activity": "test",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "Works_manager",
+      "activity": "verification",
+      "reasons": [
+        "property alphabet"
+      ]
+    }
+  ],
+  "localized_senders": [
+    {
+      "participant": "Building_contractor",
+      "activity": "Draw"
+    },
+    {
+      "participant": "Building_contractor",
+      "activity": "Place"
+    }
+  ],
+  "retained_message_flows": [
+    {
+      "source": "refuse",
+      "source_participant": "Works_manager",
+      "target": "Rrefuse",
+      "target_participant": "Batching_plant"
+    },
+    {
+      "source": "Provide",
+      "source_participant": "Laboratory",
+      "target": "test",
+      "target_participant": "Works_manager"
+    },
+    {
+      "source": "Scertificate2",
+      "source_participant": "Batching_plant",
+      "target": "certificate",
+      "target_participant": "Building_contractor"
+    },
+    {
+      "source": "Scertificate1",
+      "source_participant": "Batching_plant",
+      "target": "Acquire",
+      "target_participant": "Works_manager"
+    },
+    {
+      "source": "ship",
+      "source_participant": "Batching_plant",
+      "target": "Rarrival",
+      "target_participant": "Building_contractor"
+    },
+    {
+      "source": "Fill",
+      "source_participant": "Building_contractor",
+      "target": "Verify",
+      "target_participant": "Laboratory"
+    },
+    {
+      "source": "laboratory",
+      "source_participant": "Building_contractor",
+      "target": "Rspeciment",
+      "target_participant": "Laboratory"
+    },
+    {
+      "source": "Arrange",
+      "source_participant": "Works_manager",
+      "target": "accepted",
+      "target_participant": "Batching_plant"
+    }
+  ]
+}

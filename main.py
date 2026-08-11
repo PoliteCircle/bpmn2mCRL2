@@ -1,13 +1,13 @@
 import re
-from rpst2proc import convert_to_mcrl2
-
-import xml.etree.ElementTree as ET
-import pm4py
-import os
 import shutil
 import subprocess
+import xml.etree.ElementTree as ET
 from pathlib import Path
-import shutil
+
+import pm4py
+
+from condec import formula_for_constraint
+from rpst2proc import convert_to_mcrl2
 
 # 注册命名空间，防止写出 ns0, ns1
 ET.register_namespace('bpmn', 'http://www.omg.org/spec/BPMN/20100524/MODEL')
@@ -16,6 +16,7 @@ ET.register_namespace('dc', 'http://www.omg.org/spec/DD/20100524/DC')
 ET.register_namespace('di', 'http://www.omg.org/spec/DD/20100524/DI')
 ET.register_namespace('camunda', 'http://camunda.org/schema/1.0/bpmn')
 ET.register_namespace('modeler', 'http://camunda.org/schema/modeler/1.0')
+ET.register_namespace('constraint', 'https://example.org/bpmn/constraint')
 
 def generate_proc_from_rpst(name, rpst_str):
     # 这是你已有的 RPST 转 proc 的函数模拟实现
@@ -30,10 +31,13 @@ def parse_input(input_text):
     for line in lines:
         line = line.strip()
         if line.startswith("Message Flow"):
-            match = re.match(r"Message Flow from (\w+) to (\w+)", line)
+            match = re.match(
+                r"Message Flow from (\w+)(?:@(\w+))? to (\w+)(?:@(\w+))?",
+                line,
+            )
             if match:
-                source, target = match.groups()
-                message_flows.append((source, target))
+                source, source_process, target, target_process = match.groups()
+                message_flows.append((source, target, source_process, target_process))
         elif line.startswith("RPST for"):
             match = re.match(r"RPST for (\w+):\s*(.*)", line)
             if match:
@@ -54,51 +58,109 @@ def generate_mcrl2(input_text):
     proc_list = []
     init_list = []
     allow_list = []
-    # comm_list = []
+    comm_list = []
+
+    # Message endpoint activities must remain visible to the property formula,
+    # but they may not execute without their corresponding message process.
+    # Rename their local process occurrences and expose the original activity
+    # name only as the result of a communication.  This prevents response
+    # properties from becoming vacuously true because the activity is hidden in
+    # an unsynchronised multi-action such as ``A | i_A_B``.
+    endpoint_names_by_process = {}
+    global_endpoint_names = set()
+    for source, target, source_process, target_process in message_flows:
+        if source_process:
+            endpoint_names_by_process.setdefault(source_process, set()).add(source)
+        else:
+            global_endpoint_names.add(source)
+        if target_process:
+            endpoint_names_by_process.setdefault(target_process, set()).add(target)
+        else:
+            global_endpoint_names.add(target)
+
+    def local_action(process_name, action_name):
+        if process_name:
+            return f"local_{process_name}_{action_name}"
+        return f"local_{action_name}"
+
+    def append_unique(items, value):
+        if value not in items:
+            items.append(value)
+
+    def localise_endpoints(process_name, rpst_expression):
+        result = rpst_expression
+        endpoint_names = global_endpoint_names | endpoint_names_by_process.get(process_name, set())
+        for endpoint in sorted(endpoint_names, key=len, reverse=True):
+            result = re.sub(
+                rf"(?<!\w){re.escape(endpoint)}(?!\w)",
+                local_action(process_name if endpoint not in global_endpoint_names else None, endpoint),
+                result,
+            )
+        return result
 
     # 使用正则表达式来匹配 act 部分
     for name, rpst_str in rpsts:
-        mcrl2code = generate_proc_from_rpst(name, rpst_str)
+        mcrl2code = generate_proc_from_rpst(name, localise_endpoints(name, rpst_str))
         act_pattern = re.compile(r"act ([\w, ]+);")
         act_match = act_pattern.search(mcrl2code)
         if act_match:
             acts = act_match.group(1).split(',')
             for act in acts:
-                act_list.append(act.strip())   # 去除多余的空格
-                allow_list.append(act.strip())
+                action = act.strip()
+                append_unique(act_list, action)
+                append_unique(allow_list, action)
 
         # 使用正则表达式来匹配 proc 部分
-        proc_pattern = re.compile(r"proc (\w+) = (.*?);")
+        proc_pattern = re.compile(r"proc\s+([^=]+?)\s*=\s*(.*?);")
         proc_match = proc_pattern.search(mcrl2code)
+        if proc_match is None:
+            raise ValueError(f"cannot parse generated process declaration for {name}")
         proc_list.append(proc_match.group(1) + " = " + proc_match.group(2) + ";")
 
         # 使用正则表达式来匹配 init 部分
-        init_pattern = re.compile(r"init ([\w, ]+);")
+        init_pattern = re.compile(r"init\s+(.*?);")
         init_match = init_pattern.search(mcrl2code)
+        if init_match is None:
+            raise ValueError(f"cannot parse generated initial process for {name}")
         init_list.append(init_match.group(1))
 
     # Message flow procs
-    for source, target in message_flows:
+    for source, target, source_process, target_process in message_flows:
         # 若流程清洗后 activity 已不存在，则跳过该 message flow
-        if source not in act_list or target not in act_list:
-            continue
-        flow_name = f"MF_{source}_{target}"
-        init_list.append(flow_name)
-        flow_in = f"i_{source}_{target}"
-        comm_in = f"{source} | i_{source}_{target}"
-        flow_out = f"o_{source}_{target}"
-        comm_out = f"o_{source}_{target} | {target}"
-        if source in allow_list:
-            allow_list.remove(source)
+        local_source = local_action(source_process, source)
+        local_target = local_action(target_process, target)
+        if local_source not in act_list or local_target not in act_list:
+            missing = [
+                endpoint
+                for endpoint in (local_source, local_target)
+                if endpoint not in act_list
+            ]
+            raise ValueError(
+                "message-flow endpoint disappeared during BPMN-to-process-tree "
+                f"conversion: {source}@{source_process} -> {target}@{target_process}; "
+                f"missing={missing}"
+            )
+        flow_key = "_".join(
+            part
+            for part in (source_process, source, target_process, target)
+            if part
+        )
+        flow_name = f"MF_{flow_key}"
+        append_unique(init_list, flow_name)
+        flow_in = f"i_{flow_key}"
+        flow_out = f"o_{flow_key}"
+        visible_source = source
+        visible_target = target
 
-        if target in allow_list:
-            allow_list.remove(target)
-        act_list.append(flow_in)
-        act_list.append(flow_out)
-        # comm_list.append(comm_in)
-        # comm_list.append(comm_out)
-        allow_list.append(comm_in)
-        allow_list.append(comm_out)
+        for local_endpoint in (local_source, local_target):
+            if local_endpoint in allow_list:
+                allow_list.remove(local_endpoint)
+        for action in (flow_in, flow_out, visible_source, visible_target):
+            append_unique(act_list, action)
+        append_unique(allow_list, visible_source)
+        append_unique(allow_list, visible_target)
+        append_unique(comm_list, f"{local_source} | {flow_in} -> {visible_source}")
+        append_unique(comm_list, f"{flow_out} | {local_target} -> {visible_target}")
         proc_list.append(f"{flow_name} = {flow_in} . {flow_out};")
 
     # init expression
@@ -106,97 +168,180 @@ def generate_mcrl2(input_text):
     # print(act_list)
     # print(proc_list)
     # print(init_list)
+    parallel_processes = " || ".join(init_list)
+    if comm_list:
+        parallel_processes = (
+            "comm(\n\t\t\t{" + ", ".join(comm_list) + "},\n\t\t\t"
+            + parallel_processes
+            + "\n\t\t)"
+        )
+
     return "act " + ", ".join(act_list) + ";\n" \
         + "proc\n\t" + "\n\t".join(proc_list) \
         + "\ninit\n\t" \
         + "allow(\n\t\t{" + ", ".join(allow_list) + "},\n\t\t" \
-        + " || ".join(init_list) \
+        + parallel_processes \
         + "\n\t);"
 
-##########################################
-##########################################
-##########################################
-# bpmnco2bpmns的代码
+CONSTRAINT_NS = "https://example.org/bpmn/constraint"
+
+
+def _local_name(value: str) -> str:
+    return value.rsplit("}", 1)[-1].rsplit(":", 1)[-1]
+
+
+def _repair_constraint_namespace(content: str) -> str:
+    """Repair the unbound ``constraint:`` prefix found in legacy cases."""
+    if "constraint:" not in content or re.search(r"xmlns:constraint\s*=", content):
+        return content
+    return re.sub(
+        r"(<(?:\w+:)?definitions\b)",
+        rf'\1 xmlns:constraint="{CONSTRAINT_NS}"',
+        content,
+        count=1,
+    )
+
+
+def _normalise_message_events(root: ET.Element, message_endpoint_ids: set[str]) -> None:
+    """Preserve observable message start/end events as ordinary activities.
+
+    PM4Py removes start and end events when it creates a process tree. A
+    message flow may nevertheless target/source such an event. The endpoint is
+    converted to a task with the same stable id and label, and a fresh silent
+    start/end event is inserted around it.
+    """
+    for process in root.findall(_qn("process")):
+        for element in list(process):
+            element_id = element.attrib.get("id", "")
+            if element.tag == _qn("eventBasedGateway"):
+                element.tag = _qn("exclusiveGateway")
+
+            if not _is_event(element):
+                if "name" in element.attrib:
+                    element.attrib["name"] = _sanitize_name(element.attrib["name"])
+                continue
+
+            is_message_endpoint = element_id in message_endpoint_ids
+            if is_message_endpoint and not element.attrib.get("name"):
+                element.attrib["name"] = _sanitize_name(element_id)
+
+            if _is_start_event(element) and is_message_endpoint:
+                bridge_id = f"Flow__before__{element_id}"
+                start_id = f"Start__before__{element_id}"
+                _convert_event_to_task_inplace(element)
+                incoming = ET.Element(_qn("incoming"))
+                incoming.text = bridge_id
+                element.insert(0, incoming)
+                start = ET.Element(_qn("startEvent"), {"id": start_id})
+                outgoing = ET.SubElement(start, _qn("outgoing"))
+                outgoing.text = bridge_id
+                bridge = ET.Element(
+                    _qn("sequenceFlow"),
+                    {"id": bridge_id, "sourceRef": start_id, "targetRef": element_id},
+                )
+                process.extend((start, bridge))
+            elif _is_end_event(element) and is_message_endpoint:
+                bridge_id = f"Flow__after__{element_id}"
+                end_id = f"End__after__{element_id}"
+                _convert_event_to_task_inplace(element)
+                outgoing = ET.SubElement(element, _qn("outgoing"))
+                outgoing.text = bridge_id
+                end = ET.Element(_qn("endEvent"), {"id": end_id})
+                incoming = ET.SubElement(end, _qn("incoming"))
+                incoming.text = bridge_id
+                bridge = ET.Element(
+                    _qn("sequenceFlow"),
+                    {"id": bridge_id, "sourceRef": element_id, "targetRef": end_id},
+                )
+                process.extend((end, bridge))
+            elif not _is_start_event(element) and not _is_end_event(element):
+                _convert_event_to_task_inplace(element)
+
+            if "name" in element.attrib:
+                element.attrib["name"] = _sanitize_name(element.attrib["name"])
+
 
 def parse_bpmn(input_file):
-    with open(input_file, 'r') as file:
-        content = file.read()
-    # print(content)
-    pattern = r'(<\s*(bpmn:messageFlow|bpmn:sequenceFlow)[^>]*constraint:declarative="[^"]*"[^>]*\s*/>)'
-    # pattern = r'(bpmn:messageFlow|bpmn:sequenceFlow)'
-    # 使用正则表达式查找所有符合条件的元素
-    removed_elements = re.findall(pattern, content)
+    """Parse, validate and normalise a collaboration BPMN document."""
+    content = Path(input_file).read_text(encoding="utf-8-sig")
+    root = ET.fromstring(_repair_constraint_namespace(content))
+    parent_by_child = {child: parent for parent in root.iter() for child in parent}
+    declarative_records: list[tuple[str, str, str]] = []
+    removed_flow_ids: set[str] = set()
 
-    # 删除这些元素
-    modified_xml = re.sub(pattern, '', content)
-    # print("removed_elements=")
-    # for element in removed_elements:
-        # print(element)
-    # print("-------")
-    # print(modified_xml)
+    for element in list(root.iter()):
+        declaration = next(
+            (
+                value
+                for key, value in element.attrib.items()
+                if _local_name(key) == "declarative"
+            ),
+            None,
+        )
+        # One legacy model encodes the same notation only as name="constraint".
+        if declaration is None and element.attrib.get("name", "").lower() == "constraint":
+            declaration = "response"
+        if declaration is None:
+            continue
+        source_ref = element.attrib.get("sourceRef")
+        target_ref = element.attrib.get("targetRef")
+        if not source_ref or not target_ref:
+            raise ValueError(
+                f"declarative edge {element.attrib.get('id', '<unnamed>')} has no endpoints"
+            )
+        declarative_records.append((source_ref, target_ref, declaration.lower()))
+        if element.attrib.get("id"):
+            removed_flow_ids.add(element.attrib["id"])
+        parent = parent_by_child.get(element)
+        if parent is None:
+            raise ValueError("declarative edge has no XML parent")
+        parent.remove(element)
 
-    # return modified_xml, removed_elements
+    if removed_flow_ids:
+        for element in root.iter():
+            for child in list(element):
+                if (
+                    _local_name(child.tag) in {"incoming", "outgoing"}
+                    and (child.text or "").strip() in removed_flow_ids
+                ):
+                    element.remove(child)
 
-    # 从删除的flow元素中提取id
-    removed_ids = [re.search(r'id="([^"]*)"', element[0]).group(1) for element in removed_elements]
+    collaboration = root.find(_qn("collaboration"))
+    if collaboration is None:
+        raise ValueError("BPMN document contains no collaboration")
+    message_flows = collaboration.findall(_qn("messageFlow"))
+    endpoint_ids = {
+        endpoint
+        for flow in message_flows
+        for endpoint in (flow.attrib.get("sourceRef"), flow.attrib.get("targetRef"))
+        if endpoint
+    }
+    _normalise_message_events(root, endpoint_ids)
 
-    # print("removedids")
-    # print(removed_ids)
-    # 处理incoming和outgoing信息
-    for flow_id in removed_ids:
-        # 删除所有任务中的incoming或outgoing为flow_id的连接
-        # 使用 flow_id 创建正则表达式匹配要删除的 <bpmn:incoming>元素
-        pattern = rf'<bpmn:incoming>{flow_id}</bpmn:incoming>'
-        # 删除匹配的部分
-        modified_xml = re.sub(pattern, '', modified_xml)
+    elements_by_id = {
+        element.attrib["id"]: element
+        for element in root.iter()
+        if element.attrib.get("id")
+    }
+    constraints: list[tuple[str, str, str]] = []
+    for source_ref, target_ref, declaration in declarative_records:
+        try:
+            source = elements_by_id[source_ref]
+            target = elements_by_id[target_ref]
+        except KeyError as error:
+            raise ValueError(f"constraint endpoint does not exist: {error.args[0]}") from error
+        constraints.append(
+            (
+                _sanitize_name(source.attrib.get("name") or source_ref),
+                _sanitize_name(target.attrib.get("name") or target_ref),
+                declaration,
+            )
+        )
 
-        # 使用 flow_id 创建正则表达式匹配要删除的 <bpmn:outgoing>元素
-        pattern = rf'<bpmn:outgoing>{flow_id}</bpmn:outgoing>'
-        # 删除匹配的部分
-        modified_xml = re.sub(pattern, '', modified_xml)
-
-    # print("-------modified_xml")
-    # print(modified_xml)
-    tree = ET.ElementTree(ET.fromstring(modified_xml))
-    root = tree.getroot()
-
-    # 获取 collaboration 和其他信息
-    collaboration = root.find('{http://www.omg.org/spec/BPMN/20100524/MODEL}collaboration')
-    participants = collaboration.findall('{http://www.omg.org/spec/BPMN/20100524/MODEL}participant')
-    message_flows = collaboration.findall('{http://www.omg.org/spec/BPMN/20100524/MODEL}messageFlow')
-
-    processes = root.findall('{http://www.omg.org/spec/BPMN/20100524/MODEL}process')
-    bpmndi = root.findall('{http://www.omg.org/spec/BPMN/20100524/DI}BPMNDiagram')
-
-    # 查找包含 constraint:declarative 属性的元素
-    constraints = []
-
-    # print(constraints)
-
-    for element in removed_elements:
-        # 获取 sourceRef 和 targetRef
-        source_ref = re.search(r'sourceRef="([^"]*)"', element[0])
-        target_ref = re.search(r'targetRef="([^"]*)"', element[0])
-
-        if source_ref and target_ref:
-            source_ref_value = source_ref.group(1)
-            target_ref_value = target_ref.group(1)
-
-            # 根据 sourceRef 和 targetRef 获取对应的元素
-            source_element = root.find(f".//*[@id='{source_ref_value}']")
-            target_element = root.find(f".//*[@id='{target_ref_value}']")
-
-            # 获取 name 属性
-            source_name = source_element.attrib.get('name', 'Unnamed') if source_element is not None else 'Unnamed'
-            target_name = target_element.attrib.get('name', 'Unnamed') if target_element is not None else 'Unnamed'
-            # print(element)
-            type = re.search(r'constraint:declarative="([^"]*)"', element[0]).group(1)
-            # 将 source_name 和 target_name 组成的 tuple 添加到 constraints 列表
-            constraints.append((source_name, target_name, type))
-    #
-    # print("constraints:")
-    # print(constraints)
-
+    participants = collaboration.findall(_qn("participant"))
+    processes = root.findall(_qn("process"))
+    bpmndi = root.findall(_qndi("BPMNDiagram"))
+    modified_xml = ET.tostring(root, encoding="unicode")
     return collaboration, participants, message_flows, processes, bpmndi, constraints, modified_xml
 
 
@@ -208,6 +353,11 @@ def extract_process_by_id(processes, process_id):
 
 
 def generate_bpmn_for_process(collaboration, process, bpmndi, output_file):
+    # Keep task/event names valid and consistent with mCRL2 identifiers.
+    for element in process.iter():
+        if "name" in element.attrib:
+            element.attrib["name"] = _sanitize_name(element.attrib.get("name", ""))
+
     # 创建新的 definitions 元素
     bpmn = ET.Element('{http://www.omg.org/spec/BPMN/20100524/MODEL}definitions', {
         'xmlns:modeler': 'http://camunda.org/schema/modeler/1.0',
@@ -286,8 +436,51 @@ def _convert_event_to_task_inplace(elem: ET.Element) -> None:
         if k in elem.attrib:
             del elem.attrib[k]
 
+MCRL2_RESERVED_IDENTIFIERS = {
+    "act",
+    "allow",
+    "block",
+    "comm",
+    "cons",
+    "delay",
+    "delta",
+    "div",
+    "end",
+    "eqn",
+    "exists",
+    "false",
+    "forall",
+    "glob",
+    "hide",
+    "if",
+    "in",
+    "init",
+    "lambda",
+    "map",
+    "mod",
+    "mu",
+    "nu",
+    "proc",
+    "rename",
+    "sort",
+    "struct",
+    "sum",
+    "tau",
+    "true",
+    "var",
+    "whr",
+}
+
+
 def _sanitize_name(s: str) -> str:
-    return (s or "").replace(" ", "_")
+    value = re.sub(r"\W+", "_", s or "", flags=re.UNICODE).strip("_")
+    if not value:
+        return "Unnamed"
+    if value[0].isdigit():
+        value = f"N_{value}"
+    if value in MCRL2_RESERVED_IDENTIFIERS:
+        value = f"Action_{value}"
+    return value
 
 def _collect_all_bpmn_ids(root: ET.Element) -> set[str]:
     ids: set[str] = set()
@@ -400,7 +593,13 @@ def preprocess_collaboration_bpmn(
 
 
 
-def output_message_flows(message_flows, processes):
+def output_message_flows(message_flows, processes, participants=None):
+    process_names = {}
+    if participants is not None:
+        process_names = {
+            participant.attrib.get("processRef"): _sanitize_name(participant.attrib.get("name", "Participant"))
+            for participant in participants
+        }
     result = ""
     for flow in message_flows:
         source_ref = flow.attrib.get('sourceRef')
@@ -409,64 +608,32 @@ def output_message_flows(message_flows, processes):
         # 获取源和目标活动的 name，而不是 id
         source_name = None
         target_name = None
+        source_process = None
+        target_process = None
         for process in processes:
             for activity in process:
                 if activity.attrib.get('id') == source_ref:
-                    source_name = activity.attrib.get('name')
+                    source_name = _sanitize_name(activity.attrib.get('name'))
+                    source_process = process_names.get(process.attrib.get("id"), _sanitize_name(process.attrib.get("id")))
                 if activity.attrib.get('id') == target_ref:
-                    target_name = activity.attrib.get('name')
+                    target_name = _sanitize_name(activity.attrib.get('name'))
+                    target_process = process_names.get(process.attrib.get("id"), _sanitize_name(process.attrib.get("id")))
 
         # 输出活动的名称
         # print(f"Message Flow from {source_name} to {target_name}")
-        result += f"Message Flow from {source_name} to {target_name}\n"
+        result += f"Message Flow from {source_name}@{source_process} to {target_name}@{target_process}\n"
     return result
-
-# 写mcrl2工程文件
-def create_folder_and_file(spec_file_content, mcrl2constraints):
-    # 完整路径
-    folder_path = os.path.join("D://", "bpmn2mcrl2project")
-    spec_file_path = os.path.join(folder_path, "bpmn2mcrl2project_spec.mcrl2")
-    proj_file_path = os.path.join(folder_path, "bpmn2mcrl2project.mcrl2proj")
-
-    # 如果文件夹已存在，先删除它
-    if os.path.exists(folder_path):
-        shutil.rmtree(folder_path)
-
-    # 重新创建文件夹
-    os.makedirs(folder_path)
-
-    # 在文件夹中创建文件，并写入内容
-    with open(spec_file_path, 'w') as f:
-        f.write(spec_file_content)
-
-    with open(proj_file_path, 'w') as f:
-        f.write("<root>\n" +
-               f" <spec>bpmn2mcrl2project_spec.mcrl2</spec>\n" +
-                " <jittyc>false</jittyc>\n" +
-                " <linearisation_method>regular</linearisation_method>\n" +
-                "</root>")
-
-    properties_path = os.path.join("D://", "bpmn2mcrl2project//properties")
-    os.makedirs(properties_path)
-    for mcrl2constraint in mcrl2constraints:
-        mcrl2constraint_file_path = os.path.join(properties_path, f"{mcrl2constraint[0]}.mcf")
-        with open(mcrl2constraint_file_path, 'w') as f:
-            f.write(f"{mcrl2constraint[1]}")
-
-
-    # print(f"文件夹 {folder_path} 和文件 {file_path} 已创建并写入内容")
 
 # 把constraint约束转化为mcrl2的约束也就是逻辑公式（hennessy-milner逻辑或mu-calculas）
 def constraint2mucalculas(constraints):
     mucalculas = []
     print("\nmcrl2的公式：")
     for constraint in constraints:
-        if constraint[2] == "response":
-            print(f"[true*.{constraint[0]}](mu X.[!{constraint[1]}]X && <true>true)")
-            calcu = []
-            calcu.append(f"{constraint[0]}_{constraint[1]}_{constraint[2]}")
-            calcu.append(f"[true*.{constraint[0]}](mu X.[!{constraint[1]}]X && <true>true)")
-            mucalculas.append(calcu)
+        formula = formula_for_constraint(constraint[2], constraint[0], constraint[1])
+        print(formula)
+        mucalculas.append(
+            [f"{constraint[0]}_{constraint[1]}_{constraint[2]}", formula]
+        )
 
     return mucalculas
 
@@ -582,7 +749,7 @@ if __name__ == "__main__":
         str(input_file))
 
     # 输出消息流
-    input_text = output_message_flows(message_flows, processes)
+    input_text = output_message_flows(message_flows, processes, participants)
 
     # 4) 拆分并生成单流程 BPMN 到 tmp_dir
     for participant in participants:
@@ -593,7 +760,7 @@ if __name__ == "__main__":
             participant_name = None
             for p in collaboration.findall('{http://www.omg.org/spec/BPMN/20100524/MODEL}participant'):
                 if p.attrib.get('processRef') == process.attrib['id']:
-                    participant_name = p.attrib.get('name', 'default_name')
+                    participant_name = _sanitize_name(p.attrib.get('name', 'default_name'))
 
             if participant_name is None:
                 participant_name = 'default_name'

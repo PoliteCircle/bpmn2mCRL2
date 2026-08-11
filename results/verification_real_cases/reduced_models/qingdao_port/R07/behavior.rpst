@@ -1,0 +1,6 @@
+Message Flow from sOCTN2@Transport to rOCTN2@Depot
+Message Flow from pCTN@Transport to RCTN@Owner
+Message Flow from sOCTN@Owner to rOCTN@Transport
+RPST for Owner: .(RCTN,sOCTN)
+RPST for Transport: .(pCTN,rOCTN,sOCTN2)
+RPST for Depot: .(rOCTN2,sOCTN3)

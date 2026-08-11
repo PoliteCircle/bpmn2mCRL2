@@ -1,0 +1,453 @@
+% 第 8.3 节替换稿。
+% 依赖论文现有宏包：amsmath、booktabs、tabularx、array、graphicx、listings、url。
+% 本文件仅包含正文，不包含 \documentclass 与导言区。
+
+\section{协作业务流程验证的多场景案例验证}
+\label{sec:collaboration-verification-experiment}
+\label{sec:协作业务流程验证的多场景案例验证}
+
+本节验证第~\ref{chap:协作流程的验证}~章提出的协作业务流程形式化验证方法。
+验证框架包含两条建立在相同通信语义上的执行路径：全模型验证路径将公共
+协作流程完整转换为 mCRL2 模型；缩减模型验证路径先在扩展全局会话类型上
+构造 $C_{\varphi}$，再进行转换与求解。两条路径共用 BPMN 输入、活动命名、
+消息端点同步、ConDec 到模态 $\mu$ 演算的翻译和 mCRL2 工具链。因此，
+二者的配对差异来自验证对象是否经过性质相关缩减，而非底层语义或求解器
+不同。
+
+与仅报告若干小型案例能否得到布尔结果相比，本节从约束判定、迹投影保持、
+模型规模、端到端时间和实际案例适用性五个层面组织证据。实验同时保留全模型
+与缩减模型的结果，不预设缩减路径一定更快，以区分“保持验证结论”和“获得
+性能收益”两个不同问题。
+
+\subsection{实验设计}
+\label{subsec:collaboration-verification-design}
+
+实验围绕以下五个研究问题展开：
+\begin{enumerate}
+  \item \textbf{RQ1（约束判定正确性）：}方法能否对响应存在、共存、响应、
+    前置和后继五类业务约束稳定地区分满足与违反情形？
+  \item \textbf{RQ2（缩减保持性）：}全模型与缩减模型是否保持式
+    \eqref{eq:maximal-trace-projection-preservation} 的有限最大执行迹投影，
+    并对同一业务约束给出相同判定？
+  \item \textbf{RQ3（问题规模缩减）：}当参与方、消息流、排他结构、并行
+    结构和跨参与方因果距离同时增长时，活动数、消息流数、LPS 求和项和
+    PBES 大小如何变化？
+  \item \textbf{RQ4（端到端效率）：}对同一模型批量验证 10 条业务约束，
+    以及独立验证一条业务约束时，两条路径的时间和外部工具峰值内存有何差异？
+  \item \textbf{RQ5（方法定位）：}本文方法与直接 BPMN 操作语义、TLA+/TLC、
+    扩展 Petri 网及 BPMN-Q 等方法在输入、性质表达和缩减位置上有何差异？
+\end{enumerate}
+
+\subsubsection{案例组与受控变量}
+
+实验由三组互补证据构成。第一组使用小型结构化协作流程枚举有限最大执行迹，
+直接比较
+$\pi_{\Sigma_{\varphi}}(\mathrm{MTr}(C))$ 与
+$\pi_{\Sigma_{\varphi}}(\mathrm{MTr}(C_{\varphi}))$，覆盖 R1--R4 以及多条
+排他消息通道的反例。该组证据直接检查语义集合，而不仅比较模型检查器最后
+返回的布尔值。
+
+第二组包含六档受控规模模型。模型描述协调方与若干遗留 PAIS 之间的
+请求--响应协作，并随规模同步增加参与方、消息流、排他块、并行块和跨参与方
+链式依赖。每档均包含 10 条业务约束，即五类 ConDec 约束各一条正向用例和
+一条负向用例。约束位置覆盖参与方内部、相邻消息端点、排他分支敏感以及
+跨多个参与方的长距离关系。表~\ref{tab:verification-scale-configurations}
+给出具体配置。
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \caption{规模化协作流程的实验配置}
+  \label{tab:verification-scale-configurations}
+  \begin{tabular}{cccccccc}
+    \toprule
+    规模 & 参与方 & 消息流 & 活动 & 排他块 & 并行块 & 链边 & 业务约束 \\
+    \midrule
+    Scale-1 & 5  & 12 & 27  & 1 & 1 & 1  & 10 \\
+    Scale-2 & 7  & 20 & 46  & 2 & 2 & 2  & 10 \\
+    Scale-3 & 9  & 32 & 74  & 3 & 3 & 4  & 10 \\
+    Scale-4 & 12 & 48 & 110 & 4 & 4 & 6  & 10 \\
+    Scale-5 & 16 & 72 & 162 & 5 & 5 & 8  & 10 \\
+    Scale-6 & 20 & 96 & 214 & 6 & 6 & 10 & 10 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+该设计不是对同一串行模板的重复复制。排他块用于检验“不发生相关活动”的
+替代分支能否被保留；并行块用于检验透明分支删除是否影响必要汇合；链边用于
+构造跨多个参与方的长距离业务约束。六档模型均满足第
+~\ref{sec:property-directed-reduction}~节规定的有限、无环和结构化前提。
+
+第三组复用论文已有 BPMN 案例。八个常规案例覆盖港口、供应链、餐饮、银行
+和机场等业务领域，共含 28 条原有业务约束；复杂青岛港案例另含 9 条跨参与方
+响应约束。常规案例用于检验不同业务拓扑、消息事件写法和既有约束能否由同一
+实现处理，复杂青岛港案例用于观察较大真实模型下的资源量级。由于实际案例中
+部分约束缺少独立人工金标准，该组实验只把两条验证路径的一致性作为实现证据，
+不把一致结果等同于对未知真值的外部证明。只有六档规模模型中的正、负对照
+约束用于“符合预期”统计。
+
+全部 BPMN 输入在流程树转换前执行统一规范化。非开始/结束中间事件转换为
+同名普通任务；作为消息端点的开始事件或结束事件转换为同名任务，并分别在
+其外侧补充新的静默开始事件或结束事件，以防 PM4Py 在流程树转换时删除应当
+可观察的消息活动；事件网关统一转换为排他网关，因此本实验只分析分支选择，
+不分析由消息到达竞争产生的显式时间语义。规范化同时修复旧案例中未绑定的
+业务约束命名空间，移除声明式约束边，使其不会被误识别为真实消息流，并检查
+缺失、重复或跨参与方歧义的消息端点。该步骤保持活动标签和本节观察的控制流
+关系，但不用于声称支持第~\ref{sec:property-directed-reduction}~节适用范围之外
+的 BPMN 语义。
+
+\subsubsection{两条验证路径与计时口径}
+
+全模型验证路径从 BPMN 协作图抽取全部参与方流程树和消息流，生成完整
+mCRL2 规范并线性化一次；同一批次的 10 条业务约束共享该 LPS。设抽取、
+规范构造、线性化和第 $j$ 条性质的 PBES 构造与求解时间分别为 $T_G$、
+$T_M$、$T_L$ 和 $T_{P,j}$，则批处理时间为
+\begin{equation}
+  T_{\mathrm{full}}^{\mathrm{batch}}
+  =T_G+T_M+T_L+\sum_{j=1}^{10}T_{P,j}.
+  \label{eq:full-batch-time}
+\end{equation}
+
+缩减模型验证路径针对每条 $\varphi_j$ 计算必要行为闭包 $K_{\varphi_j}$，
+重构 $C_{\varphi_j}$，再分别生成和求解缩减模型。其批处理时间为
+\begin{equation}
+  T_{\mathrm{red}}^{\mathrm{batch}}
+  =T_G+\sum_{j=1}^{10}
+  \left(T_{R,j}+T_{M,j}+T_{L,j}+T_{P,j}\right),
+  \label{eq:reduced-batch-time}
+\end{equation}
+其中 $T_{R,j}$ 为缩减时间。式~\eqref{eq:full-batch-time} 与
+式~\eqref{eq:reduced-batch-time} 明确体现了两种工程使用方式：全模型路径
+能够摊薄一次线性化成本，缩减模型路径则通过减小每条性质的求解问题来换取
+收益。
+
+单性质实验不以批处理时间除以 10 推算，而是选取跨参与方长距离正向后继约束
+\texttt{C09\_succession\_positive}，对两条路径分别执行完整、独立的端到端
+运行。端到端时间覆盖 BPMN 读取与抽取、缩减（如适用）、mCRL2 规范构造、
+线性化、PBES 构造和求解。显式 LTS 仅用于报告状态数和迁移数，不计入常规
+验证时间。
+
+\subsubsection{实验环境与统计方法}
+
+实验平台为 Windows 10 22H2，处理器标识为 AMD64 Family 25 Model 33；
+软件环境为 Python 3.9.13、PM4Py 2.7.18、psutil 7.1.0 和 mCRL2
+202407.1。六档规模模型在正式测量前分别预热 2 次，随后执行 20 次配对重复；
+每个重复中全模型与缩减模型的先后顺序使用固定随机种子 20260810 进行平衡
+随机化。八个常规实际案例采用相同的预热、重复次数与顺序平衡方法。
+
+外部工具峰值内存由 mCRL2 子进程树的驻留集大小（RSS）采样获得，不包含
+Python/PM4Py 主进程的 RSS，因此该指标只用于比较 mCRL2 工具阶段。时间
+统计保留均值、中位数、P95、样本标准差、变异系数和双侧 95\% Student
+$t$ 置信区间；正文报告最能回答研究问题的均值、配对差值置信区间和均值比
+加速比。配对差值定义为 $T_{\mathrm{full}}-T_{\mathrm{red}}$；置信区间整体
+大于 0 表示缩减模型路径具有稳定时间收益，整体小于 0 表示全模型路径更快，
+包含 0 则不据此断言两条路径存在稳定差异。
+
+\subsection{实验结果及分析}
+\label{subsec:collaboration-verification-results}
+
+\subsubsection{约束判定正确性与缩减保持性}
+
+表~\ref{tab:verification-judgement-results} 汇总六档规模实验。每次运行验证
+10 条业务约束，每档执行 20 次，因此每条路径在每档产生 200 次判定，其中
+正向与负向约束各 100 次。
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \caption{全模型与缩减模型的约束判定结果}
+  \label{tab:verification-judgement-results}
+  \begin{tabular}{cccc}
+    \toprule
+    规模 & 全模型符合预期 & 缩减模型符合预期 & 两路径一致 \\
+    \midrule
+    Scale-1 & 200/200 & 200/200 & 200/200 \\
+    Scale-2 & 200/200 & 200/200 & 200/200 \\
+    Scale-3 & 200/200 & 200/200 & 200/200 \\
+    Scale-4 & 200/200 & 200/200 & 200/200 \\
+    Scale-5 & 200/200 & 200/200 & 200/200 \\
+    Scale-6 & 200/200 & 200/200 & 200/200 \\
+    \midrule
+    合计 & 1200/1200 & 1200/1200 & 1200/1200 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+五类正向约束均返回 \texttt{TRUE}，五类故意违反活动出现性、共同出现性或
+相对次序的负向约束均返回 \texttt{FALSE}。有限最大迹预言机进一步直接
+检查式~\eqref{eq:maximal-trace-projection-preservation}：顺序透明片段、
+排他空分支、并行透明分支和消息端点缩减均保持相关投影；含两条排他消息
+通道的专门反例也同时保留两条通道，避免只选择一条最短路径后产生原模型中
+不存在的相关执行。该结果为 RQ1 和 RQ2 提供了相互独立的两类证据：前者
+检查性质判定，后者检查判定所依赖的迹语义集合。
+
+八个常规实际案例共有 28 条原有业务约束。每条约束重复 20 次，全模型与
+缩减模型分别执行 560 次检查，560 对结果全部一致；首次运行得到 20 条真
+约束和 8 条假约束。复杂青岛港案例的 9 条约束在每个 PBES 阶段 180~s 的
+资源边界内均完成，全模型与缩减模型逐项一致。实际案例的一致性用于检查两条
+实现路径，没有被计入“符合人工预期”的 1200 次受控判定。
+
+\subsubsection{模型规模与求解问题规模}
+
+表~\ref{tab:verification-model-size-comparison} 比较全模型与每档 10 个缩减
+模型的平均规模。PBES 大小为该档全部性质的平均文件大小；LPS 求和项反映
+线性化规范中的转移规则数量。显式 LTS 只对全模型生成，六档均在 30~s
+边界内完成。
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.15}
+  \caption{全模型与缩减模型的问题规模对比}
+  \label{tab:verification-model-size-comparison}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{ccccccc}
+    \toprule
+    规模 & 参与方（全$\rightarrow$缩减均值）
+      & 活动（全$\rightarrow$缩减均值）
+      & 消息流（全$\rightarrow$缩减均值）
+      & LPS 求和项（全$\rightarrow$缩减均值）
+      & PBES（KiB，全$\rightarrow$缩减均值）
+      & 全模型 LTS 状态/迁移 \\
+    \midrule
+    Scale-1 & $5\rightarrow2.8$  & $27\rightarrow8.1$   & $12\rightarrow3.8$  & $42\rightarrow14.1$  & $20.4\rightarrow5.2$    & 43/60 \\
+    Scale-2 & $7\rightarrow3.5$  & $46\rightarrow12.1$  & $20\rightarrow5.8$  & $70\rightarrow20.4$  & $53.0\rightarrow11.0$   & 77/112 \\
+    Scale-3 & $9\rightarrow4.1$  & $74\rightarrow19.3$  & $32\rightarrow9.4$  & $112\rightarrow31.8$ & $127.4\rightarrow28.1$  & 164/276 \\
+    Scale-4 & $12\rightarrow5.0$ & $110\rightarrow28.9$ & $48\rightarrow14.2$ & $166\rightarrow46.8$ & $275.7\rightarrow64.3$  & 248/423 \\
+    Scale-5 & $16\rightarrow6.2$ & $162\rightarrow43.3$ & $72\rightarrow21.4$ & $244\rightarrow69.0$ & $603.2\rightarrow148.5$ & 299/455 \\
+    Scale-6 & $20\rightarrow7.4$ & $214\rightarrow57.7$ & $96\rightarrow28.6$ & $322\rightarrow91.2$ & $1066.0\rightarrow270.3$& 345/486 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+从 Scale-1 到 Scale-6，活动缩减率为 70.0\%--73.9\%，消息流缩减率为
+68.3\%--71.0\%，LPS 求和项缩减率为 66.4\%--71.8\%，PBES 文件缩减率
+为 74.4\%--79.2\%。参与方缩减率由 44.0\% 增至 63.0\%，表明当参与方总数
+增长而单条业务约束仍只观察两个活动时，必要行为闭包在全模型中所占比例
+逐渐下降。
+
+活动缩减率并未随规模严格单调增加，这是因为长距离约束需要保留随参与方
+数量增长的消息因果链。该设计比只验证相邻两个活动更保守，也更接近真实
+跨组织业务规则。PBES 缩减率始终高于对应档位的活动缩减率，说明删除无关
+控制流和消息同步不仅减少源模型活动，还减少了性质实例化产生的布尔方程。
+上述结果回答 RQ3：缩减确实降低了模型与求解问题规模，但缩减比例取决于
+性质活动之间的因果距离，而不是只由原模型总活动数决定。
+
+\subsubsection{端到端时间与外部工具内存}
+
+表~\ref{tab:verification-time-comparison} 给出六档受控模型的端到端结果。
+加速比定义为全模型均值除以缩减模型均值，配对差值为
+$T_{\mathrm{full}}-T_{\mathrm{red}}$。
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.15}
+  \caption{全模型与缩减模型的端到端时间对比}
+  \label{tab:verification-time-comparison}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{cccccc}
+    \toprule
+    规模 & 10 条约束批处理：全/缩减（s） & 批处理加速比
+      & 批处理配对差值 95\% CI（s） & 单性质：全/缩减（s） & 单性质加速比 \\
+    \midrule
+    Scale-1 & 2.539/3.144  & 0.808$\times$ & $[-0.698,-0.511]$ & 0.409/0.417 & 0.982$\times$ \\
+    Scale-2 & 3.293/3.451  & 0.954$\times$ & $[-0.217,-0.098]$ & 0.579/0.516 & 1.122$\times$ \\
+    Scale-3 & 5.114/4.483  & 1.141$\times$ & $[0.555,0.707]$   & 1.001/0.902 & 1.110$\times$ \\
+    Scale-4 & 8.727/6.199  & 1.408$\times$ & $[2.475,2.583]$   & 1.790/1.597 & 1.121$\times$ \\
+    Scale-5 & 15.299/9.704 & 1.577$\times$ & $[5.273,5.917]$   & 3.403/3.066 & 1.110$\times$ \\
+    Scale-6 & 24.972/14.985& 1.666$\times$ & $[9.453,10.521]$  & 5.824/5.395 & 1.079$\times$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+批处理实验出现清晰的规模交叉点。Scale-1 和 Scale-2 中，全模型共享一次
+线性化的优势大于缩减收益，缩减路径分别慢 23.8\% 和 4.8\%，且配对差值
+置信区间均小于 0；从 Scale-3 开始，置信区间整体大于 0，批处理加速比随
+规模增至 Scale-6 的 1.666$\times$。因此，当模型较大或 PBES 求解占主导时，
+按性质缩减更有利；当模型较小且需要集中验证多条约束时，复用全模型 LPS
+更合适。
+
+单性质实验中，Scale-1 的配对差值 95\% 置信区间为
+$[-0.018,0.003]$~s，包含 0，不能据此认定两条路径存在稳定时间差异；
+Scale-2 至 Scale-6 的区间均大于 0，加速比为
+1.079$\times$--1.122$\times$。该结果说明缩减本身不产生固定比例的加速，
+其收益取决于性质闭包相对全模型的规模以及可摊薄的固定成本。
+
+六档规模模型中，全模型与缩减模型的平均外部工具峰值 RSS 分别从
+8.7/9.2~MiB 增至 45.8/42.8~MiB。Scale-1 的缩减路径峰值略高，反映了
+小问题上的工具启动与基础数据结构开销；Scale-2 至 Scale-6 均有所下降，
+但降幅小于 PBES 文件缩减幅度。由于共享库和求解器基础结构构成固定内存，
+本文不把 PBES 文件缩减率直接解释为等比例内存节省。以上结果共同回答 RQ4：
+时间和内存收益具有规模边界与使用方式边界，缩减路径并非无条件优于全模型
+路径。
+
+\subsubsection{实际案例与复杂青岛港案例}
+
+表~\ref{tab:collaboration-real-case-results} 汇总八个常规实际案例。表中的
+一致判定表示全模型与缩减模型在 20 次重复中逐项一致；时间为一个案例内
+全部业务约束的端到端批处理均值。
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.15}
+  \caption{实际案例的全模型与缩减模型配对验证结果}
+  \label{tab:collaboration-real-case-results}
+  \label{tab:协作业务流程设计时验证的多场景案例实验结果}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{ccccccc}
+    \toprule
+    案例 & 约束数 & 一致判定
+      & 活动（全$\rightarrow$缩减均值）
+      & 消息流（全$\rightarrow$缩减均值）
+      & 批处理时间：全/缩减（s） & 加速比 \\
+    \midrule
+    机场通行             & 2 & 40/40   & $13\rightarrow9.0$  & $5\rightarrow4.0$   & 0.613/0.701 & 0.87$\times$ \\
+    企业--客户           & 2 & 40/40   & $16\rightarrow13.5$ & $7\rightarrow6.5$   & 0.619/0.710 & 0.87$\times$ \\
+    混凝土浇筑           & 5 & 100/100 & $30\rightarrow22.6$ & $10\rightarrow8.4$  & 1.487/1.955 & 0.76$\times$ \\
+    信用评分             & 4 & 80/80   & $14\rightarrow10.0$ & $6\rightarrow4.8$   & 1.078/1.359 & 0.79$\times$ \\
+    简化示例             & 6 & 120/120 & $19\rightarrow7.0$  & $6\rightarrow2.3$   & 3.895/2.103 & 1.85$\times$ \\
+    简化青岛港           & 3 & 60/60   & $18\rightarrow8.7$  & $8\rightarrow4.0$   & 0.996/1.097 & 0.91$\times$ \\
+    询价订单             & 3 & 60/60   & $11\rightarrow8.7$  & $4\rightarrow3.7$   & 0.831/0.992 & 0.84$\times$ \\
+    自助餐厅             & 3 & 60/60   & $22\rightarrow8.0$  & $7\rightarrow3.3$   & 0.889/1.037 & 0.86$\times$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+除简化示例外，常规案例的全模型本身较小。尽管缩减模型仍删除了
+15.6\%--63.6\% 的活动，逐性质重复缩减和线性化的固定开销通常超过 PBES
+求解收益。这组结果与受控规模实验相互印证：保持约束真值不依赖是否获得
+加速，小型案例也不应被用来证明缩减路径在性能上恒优。
+
+复杂青岛港模型包含 9 个参与方、55 个活动和 25 条消息流。9 个缩减模型
+平均保留 10.22 个活动和 4.67 条消息流，分别缩减 81.4\% 和 81.3\%；平均
+PBES 由 578.2~KiB 降至 21.2~KiB，缩减 96.3\%。全模型的 PBES 构造与
+求解时间均值为 82.16~s，缩减模型为 0.744~s，相应的描述性加速比为
+110.4$\times$；外部工具最大 RSS 从 777.5~MiB 降至 34.3~MiB。该案例
+每条性质只执行一次，并设置 180~s 的阶段资源边界，因此上述结果只作为
+复杂案例的资源量级证据，不与 20 次重复实验的置信区间混合。
+
+\subsubsection{与相关协作流程验证方法的比较}
+
+表~\ref{tab:collaboration-verification-method-comparison} 根据第
+~\ref{chap:相关工作}~章所述文献比较不同方法的问题设定。由于外部工具没有
+在本文数据集、性质集和硬件环境上统一复现，本表只比较形式化基础、性质入口、
+缩减位置和遗留 PAIS 场景适配方式，不给出跨论文运行时间排名。“所列工作
+未报告”只表示相应论文没有报告与本文相同的按单条业务约束、在状态空间生成前
+执行的行为缩减，不能据此推断其工具不具备其他扩展机制。
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.2}
+  \caption{相关协作流程验证方法与本文方法的能力比较}
+  \label{tab:collaboration-verification-method-comparison}
+  \begin{tabularx}{\textwidth}{
+      >{\raggedright\arraybackslash}p{0.17\textwidth}
+      >{\raggedright\arraybackslash}p{0.20\textwidth}
+      >{\raggedright\arraybackslash}p{0.20\textwidth}
+      >{\raggedright\arraybackslash}p{0.17\textwidth}
+      >{\raggedright\arraybackslash}X}
+    \toprule
+    方法 & 形式化基础 & 主要性质入口 & 状态生成前按单性质缩减 & 面向弱可见遗留 PAIS 的输入要求 \\
+    \midrule
+    BProVe/直接 BPMN 语义
+      \cite{corradini2017bprove,corradini2018formal,corradini2021formal,corradini2021well,corradini2022bpmn,corradini2024formal}
+      & BPMN 重写语义、Maude、LTL/统计模型检查
+      & 协作正确性、良构性及 LTL 性质
+      & 所列工作未报告
+      & 通常要求可形式化的完整 BPMN 协作模型 \\
+    fBPMN
+      \cite{houhou2019first,houhou2022first}
+      & 一阶逻辑、TLA+、TLC
+      & 参数化通信模型、完备性及时间相关性质
+      & 所列工作未报告
+      & 要求完整形式化的 BPMN 协作语义 \\
+    RECATNets
+      \cite{kheldoun2017formal}
+      & 扩展高层 Petri 网、Maude LTL
+      & 异常、取消、数据流和并行多实例等复杂结构性质
+      & 所列工作未报告
+      & 要求 BPMN 模型可转换为相应扩展网 \\
+    GI-Net
+      \cite{roa2011verification}
+      & 全局交互有色 Petri 网
+      & 角色、消息交互和全局交互完备性
+      & 所列工作未报告
+      & 建模参与方公开的全局交互视图 \\
+    BPMN-Q
+      \cite{awad2007bpmn}
+      & BPMN 图模式与时序约束
+      & 图形化结构查询和合规模式
+      & 查询阶段按模式匹配，不等同于行为模型切片
+      & 面向 BPMN 模型库和合规查询 \\
+    本文方法
+      & 扩展全局会话类型、mCRL2、模态 $\mu$ 演算
+      & 五类图形化 ConDec 业务约束\cite{pesic2006declarative}
+      & 在 mCRL2 状态生成前构造 $C_{\varphi}$
+      & 只要求抽象公共流程和消息接口满足第~\ref{sec:property-directed-reduction}~节的形式化前提 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Corradini 等人的方法直接赋予 BPMN 操作语义，避免跨形式语言映射可能引入
+的语义偏差；Houhou 等人的框架覆盖参数化通信与时间语义；扩展 Petri 网方法
+能够表达异常、数据和多实例等复杂构造；BPMN-Q 便于业务人员以图形模式表达
+结构查询。本文方法的区别不在于取代上述工作，而在于把弱可见遗留 PAIS 的
+抽象公共流程、五类图形业务约束和 mCRL2 验证连接起来，并在生成完整
+LPS/PBES 之前按单条约束执行保守缩减。该比较回答 RQ5，也明确了本文当前
+不处理显式时间、数据条件和任意非结构化 BPMN 的能力边界。
+
+\subsubsection{有效性威胁与研究问题回答}
+
+内部有效性方面，两条路径共用语义与求解器，并采用配对设计、平衡随机顺序、
+预热和固定随机种子；但 Windows 调度、文件缓存与 RSS 采样仍会引入波动。
+构念有效性方面，活动数、LPS 求和项和 PBES 文件大小分别反映源行为规模、
+线性化规则规模和性质求解输入规模，但均不等同于渐近复杂度；显式 LTS 只用于
+结构统计。外部有效性方面，六档模型和 9 个实际案例仍限于结构化、有限、无环
+且不含数据条件的流程，结论不能外推到任意 BPMN。结论有效性方面，六档模型
+和八个常规案例均使用 20 次重复，而复杂青岛港案例每条性质只执行一次，故
+110.4$\times$ 仅为描述性结果。
+
+综合而言，六档规模实验完成 1200 对符合预期且路径一致的判定，小型迹预言机
+保持式~\eqref{eq:maximal-trace-projection-preservation}，八个常规案例完成
+560 对路径一致判定，复杂青岛港案例完成 9 对路径一致判定。Scale-6 中活动、
+LPS 求和项和 PBES 分别缩减 73.0\%、71.7\% 和 74.6\%，10 条约束批处理
+加速 1.666$\times$；同时，Scale-1、Scale-2 和多个小型实际案例表明，
+逐性质缩减的固定开销会抵消其求解收益。因此，对 RQ1--RQ4 的结论是：在第
+~\ref{sec:property-directed-reduction}~节限定范围内，缩减保持五类业务约束的
+验证结果并显著减小性质求解问题，但端到端收益取决于模型规模、性质闭包规模
+和 LPS 是否能够在多条性质之间复用，而不是无条件优于全模型验证。
+
+\subsection{实验代码开源}
+\label{subsec:collaboration-verification-reproduction}
+
+为保证实验可复现，本文公开 BPMN 模型、业务约束、模型转换、性质缩减、
+统计脚本和逐性质结果。规模模型生成程序为
+\texttt{scripts/generate\_verification\_benchmark.py}；五类约束翻译位于
+\texttt{condec.py}；性质相关缩减和有限迹投影预言机分别位于
+\texttt{property\_reduction.py} 与 \texttt{trace\_semantics.py}；并行流程树
+到 mCRL2 的符号状态翻译位于 \texttt{rpst2proc.py}。实验入口如下：
+
+\begin{lstlisting}[caption={协作流程验证实验的复现命令},label={lst:verification-reproduction-commands}]
+python scripts\generate_verification_benchmark.py
+python -m unittest discover -s tests -v
+python scripts\benchmark_verification_reduction.py --warmups 2 --repetitions 20
+python scripts\benchmark_real_cases.py --warmups 2 --repetitions 20
+python scripts\benchmark_qingdao_resource_limited.py --timeout-seconds 180
+\end{lstlisting}
+
+六档 BPMN、约束元数据及 SHA-256 摘要位于
+\texttt{experiments/verification\_scale}。规模实验的逐次时间、逐性质判定、
+置信区间、LPS/PBES/LTS 统计，以及每个 $C_{\varphi}$ 的 RPST、mCRL2
+规范和保留原因位于 \texttt{results/verification\_reduction}；常规实际案例
+和复杂青岛港结果位于 \texttt{results/verification\_real\_cases}。公开仓库为
+\url{https://github.com/PoliteCircle/bpmn2mCRL2}。
+
+复现时应先运行测试，再运行性能脚本。测试检查五类公式的正负例、BPMN
+命名空间和消息事件规范化、R1--R4 的投影保持、排他多通道反例以及结果文件
+内部一致性；性能结论应以保存的逐次数据和配对统计为准，不以单次终端输出
+替代。

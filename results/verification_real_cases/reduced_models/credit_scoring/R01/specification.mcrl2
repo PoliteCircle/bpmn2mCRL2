@@ -1,0 +1,19 @@
+act local_CSF_RequestCS, local_CSF_View, local_CSB_Action_delay, local_CSB_CSr, local_CSB_Rscore, local_CSB_Rscore2, local_CSB_Sscore3, local_CSB_request, local_SS_Rrequest, local_SS_Sscore, local_SS_Sscore2, local_SS_report, i_CSF_RequestCS_CSB_CSr, o_CSF_RequestCS_CSB_CSr, RequestCS, CSr, i_CSB_Sscore3_CSF_View, o_CSB_Sscore3_CSF_View, Sscore3, View, i_CSB_request_SS_Rrequest, o_CSB_request_SS_Rrequest, request, Rrequest, i_SS_Sscore2_CSB_Rscore2, o_SS_Sscore2_CSB_Rscore2, Sscore2, Rscore2, i_SS_Sscore_CSB_Rscore, o_SS_Sscore_CSB_Rscore, Sscore, Rscore, i_SS_report_CSB_Action_delay, o_SS_report_CSB_Action_delay, report, Action_delay;
+proc
+	CSF(s0,s1,s2: Bool) = (s0 && !s2) -> local_CSF_RequestCS . CSF(false,s1,true) + (s2 && !s1) -> local_CSF_View . CSF(s0,true,false) + delta;
+	CSB(s0,s1,s2,s3,s4,s5: Bool) = (s0 && !s2) -> local_CSB_CSr . CSB(false,s1,true,s3,s4,s5) + (s2 && !s3) -> local_CSB_request . CSB(s0,s1,false,true,s4,s5) + (s3 && !s4) -> local_CSB_Rscore2 . CSB(s0,s1,s2,false,true,s5) + (s3 && !s5) -> local_CSB_Action_delay . CSB(s0,s1,s2,false,s4,true) + (s5 && !s4) -> local_CSB_Rscore . CSB(s0,s1,s2,s3,true,false) + (s4 && !s1) -> local_CSB_Sscore3 . CSB(s0,true,s2,s3,false,s5) + delta;
+	SS(s0,s1,s2,s3: Bool) = (s0 && !s2) -> local_SS_Rrequest . SS(false,s1,true,s3) + (s2 && !s1) -> local_SS_Sscore2 . SS(s0,true,false,s3) + (s2 && !s3) -> local_SS_report . SS(s0,s1,false,true) + (s3 && !s1) -> local_SS_Sscore . SS(s0,true,s2,false) + delta;
+	MF_CSF_RequestCS_CSB_CSr = i_CSF_RequestCS_CSB_CSr . o_CSF_RequestCS_CSB_CSr;
+	MF_CSB_Sscore3_CSF_View = i_CSB_Sscore3_CSF_View . o_CSB_Sscore3_CSF_View;
+	MF_CSB_request_SS_Rrequest = i_CSB_request_SS_Rrequest . o_CSB_request_SS_Rrequest;
+	MF_SS_Sscore2_CSB_Rscore2 = i_SS_Sscore2_CSB_Rscore2 . o_SS_Sscore2_CSB_Rscore2;
+	MF_SS_Sscore_CSB_Rscore = i_SS_Sscore_CSB_Rscore . o_SS_Sscore_CSB_Rscore;
+	MF_SS_report_CSB_Action_delay = i_SS_report_CSB_Action_delay . o_SS_report_CSB_Action_delay;
+init
+	allow(
+		{RequestCS, CSr, Sscore3, View, request, Rrequest, Sscore2, Rscore2, Sscore, Rscore, report, Action_delay},
+		comm(
+			{local_CSF_RequestCS | i_CSF_RequestCS_CSB_CSr -> RequestCS, o_CSF_RequestCS_CSB_CSr | local_CSB_CSr -> CSr, local_CSB_Sscore3 | i_CSB_Sscore3_CSF_View -> Sscore3, o_CSB_Sscore3_CSF_View | local_CSF_View -> View, local_CSB_request | i_CSB_request_SS_Rrequest -> request, o_CSB_request_SS_Rrequest | local_SS_Rrequest -> Rrequest, local_SS_Sscore2 | i_SS_Sscore2_CSB_Rscore2 -> Sscore2, o_SS_Sscore2_CSB_Rscore2 | local_CSB_Rscore2 -> Rscore2, local_SS_Sscore | i_SS_Sscore_CSB_Rscore -> Sscore, o_SS_Sscore_CSB_Rscore | local_CSB_Rscore -> Rscore, local_SS_report | i_SS_report_CSB_Action_delay -> report, o_SS_report_CSB_Action_delay | local_CSB_Action_delay -> Action_delay},
+			CSF(true,false,false) || CSB(true,false,false,false,false,false) || SS(true,false,false,false) || MF_CSF_RequestCS_CSB_CSr || MF_CSB_Sscore3_CSF_View || MF_CSB_request_SS_Rrequest || MF_SS_Sscore2_CSB_Rscore2 || MF_SS_Sscore_CSB_Rscore || MF_SS_report_CSB_Action_delay
+		)
+	);

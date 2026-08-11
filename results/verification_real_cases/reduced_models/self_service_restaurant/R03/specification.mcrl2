@@ -1,0 +1,18 @@
+act Eat, local_guest_Pay, local_guest_Take, local_guest_ready, local_employee_Collect, local_employee_Hand, local_employee_Inform, local_employee_Meal, local_employee_Setoff, local_chef_InformEm, local_chef_needed, i_guest_Pay_employee_Collect, o_guest_Pay_employee_Collect, Pay, Collect, i_employee_Hand_guest_Take, o_employee_Hand_guest_Take, Hand, Take, i_employee_Setoff_guest_ready, o_employee_Setoff_guest_ready, Setoff, ready, i_employee_Inform_chef_needed, o_employee_Inform_chef_needed, Inform, needed, i_chef_InformEm_employee_Meal, o_chef_InformEm_employee_Meal, InformEm, Meal;
+proc
+	guest(s0,s1,s2,s3,s4: Bool) = (s0 && !s2) -> local_guest_Pay . guest(false,s1,true,s3,s4) + (s2 && !s3) -> local_guest_Take . guest(s0,s1,false,true,s4) + (s3 && !s4) -> local_guest_ready . guest(s0,s1,s2,false,true) + (s4 && !s1) -> Eat . guest(s0,true,s2,s3,false) + delta;
+	employee(s0,s1,s2,s3,s4,s5: Bool) = (s0 && !s2) -> local_employee_Collect . employee(false,s1,true,s3,s4,s5) + (s2 && !s3) -> local_employee_Hand . employee(s0,s1,false,true,s4,s5) + (s3 && !s4) -> local_employee_Inform . employee(s0,s1,s2,false,true,s5) + (s4 && !s5) -> local_employee_Meal . employee(s0,s1,s2,s3,false,true) + (s5 && !s1) -> local_employee_Setoff . employee(s0,true,s2,s3,s4,false) + delta;
+	chef(s0,s1,s2: Bool) = (s0 && !s2) -> local_chef_needed . chef(false,s1,true) + (s2 && !s1) -> local_chef_InformEm . chef(s0,true,false) + delta;
+	MF_guest_Pay_employee_Collect = i_guest_Pay_employee_Collect . o_guest_Pay_employee_Collect;
+	MF_employee_Hand_guest_Take = i_employee_Hand_guest_Take . o_employee_Hand_guest_Take;
+	MF_employee_Setoff_guest_ready = i_employee_Setoff_guest_ready . o_employee_Setoff_guest_ready;
+	MF_employee_Inform_chef_needed = i_employee_Inform_chef_needed . o_employee_Inform_chef_needed;
+	MF_chef_InformEm_employee_Meal = i_chef_InformEm_employee_Meal . o_chef_InformEm_employee_Meal;
+init
+	allow(
+		{Eat, Pay, Collect, Hand, Take, Setoff, ready, Inform, needed, InformEm, Meal},
+		comm(
+			{local_guest_Pay | i_guest_Pay_employee_Collect -> Pay, o_guest_Pay_employee_Collect | local_employee_Collect -> Collect, local_employee_Hand | i_employee_Hand_guest_Take -> Hand, o_employee_Hand_guest_Take | local_guest_Take -> Take, local_employee_Setoff | i_employee_Setoff_guest_ready -> Setoff, o_employee_Setoff_guest_ready | local_guest_ready -> ready, local_employee_Inform | i_employee_Inform_chef_needed -> Inform, o_employee_Inform_chef_needed | local_chef_needed -> needed, local_chef_InformEm | i_chef_InformEm_employee_Meal -> InformEm, o_chef_InformEm_employee_Meal | local_employee_Meal -> Meal},
+			guest(true,false,false,false,false) || employee(true,false,false,false,false,false) || chef(true,false,false) || MF_guest_Pay_employee_Collect || MF_employee_Hand_guest_Take || MF_employee_Setoff_guest_ready || MF_employee_Inform_chef_needed || MF_chef_InformEm_employee_Meal
+		)
+	);

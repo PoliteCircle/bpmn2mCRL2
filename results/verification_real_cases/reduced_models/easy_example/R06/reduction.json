@@ -1,0 +1,127 @@
+{
+  "constraint_id": "R06",
+  "constraint_type": "response",
+  "source": "E1",
+  "target": "E3",
+  "property_alphabet": [
+    "E1",
+    "E3"
+  ],
+  "metrics": {
+    "participants": 5,
+    "activities": 10,
+    "message_flows": 4,
+    "sequence_structures": 3,
+    "choice_structures": 1,
+    "parallel_structures": 1,
+    "initial_processes": 9
+  },
+  "retained_actions": [
+    {
+      "participant": "A",
+      "activity": "A2",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "B",
+      "activity": "B1",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "B",
+      "activity": "B2",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "B",
+      "activity": "B3",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "B",
+      "activity": "B4",
+      "reasons": [
+        "nontransparent fragment"
+      ]
+    },
+    {
+      "participant": "C",
+      "activity": "C2",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "D",
+      "activity": "D1",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "D",
+      "activity": "D3",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "E",
+      "activity": "E1",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "E",
+      "activity": "E3",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet"
+      ]
+    }
+  ],
+  "localized_senders": [
+    {
+      "participant": "B",
+      "activity": "B3"
+    }
+  ],
+  "retained_message_flows": [
+    {
+      "source": "A2",
+      "source_participant": "A",
+      "target": "B2",
+      "target_participant": "B"
+    },
+    {
+      "source": "C2",
+      "source_participant": "C",
+      "target": "B4",
+      "target_participant": "B"
+    },
+    {
+      "source": "D3",
+      "source_participant": "D",
+      "target": "E3",
+      "target_participant": "E"
+    },
+    {
+      "source": "E1",
+      "source_participant": "E",
+      "target": "D1",
+      "target_participant": "D"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+Message Flow from Issue_003@Coordinator to Receive_003@Participant_03
+Message Flow from Complete_003@Participant_03 to Accept_003@Coordinator
+Message Flow from Issue_004@Coordinator to Receive_004@Participant_04
+Message Flow from Complete_004@Participant_04 to Accept_004@Coordinator
+Message Flow from Issue_005@Coordinator to Receive_005@Participant_05
+Message Flow from Complete_005@Participant_05 to Accept_005@Coordinator
+Message Flow from Issue_006@Coordinator to Receive_006@Participant_06
+Message Flow from Complete_006@Participant_06 to Accept_006@Coordinator
+Message Flow from Handoff_007@Participant_06 to Receive_007@Participant_07
+Message Flow from Complete_007@Participant_07 to Accept_007@Coordinator
+Message Flow from Issue_008@Coordinator to Receive_008@Participant_08
+Message Flow from Complete_008@Participant_08 to Accept_008@Coordinator
+Message Flow from Issue_009@Coordinator to Receive_009@Participant_09
+Message Flow from Complete_009@Participant_09 to Accept_009@Coordinator
+Message Flow from Issue_010@Coordinator to Receive_010@Participant_10
+Message Flow from Complete_010@Participant_10 to Accept_010@Coordinator
+Message Flow from Issue_011@Coordinator to Receive_011@Participant_11
+Message Flow from Complete_011@Participant_11 to Accept_011@Coordinator
+Message Flow from Handoff_012@Participant_11 to Receive_012@Participant_12
+Message Flow from Complete_012@Participant_12 to Accept_012@Coordinator
+Message Flow from Issue_013@Coordinator to Receive_013@Participant_13
+Message Flow from Complete_013@Participant_13 to Accept_013@Coordinator
+Message Flow from Issue_014@Coordinator to Receive_014@Participant_14
+Message Flow from Complete_014@Participant_14 to Accept_014@Coordinator
+Message Flow from Issue_015@Coordinator to Receive_015@Participant_15
+Message Flow from Complete_015@Participant_15 to Accept_015@Coordinator
+Message Flow from Issue_016@Coordinator to Receive_016@Participant_01
+Message Flow from Complete_016@Participant_01 to Accept_016@Coordinator
+Message Flow from Handoff_017@Participant_01 to Receive_017@Participant_02
+Message Flow from Complete_017@Participant_02 to Accept_017@Coordinator
+Message Flow from Issue_018@Coordinator to Receive_018@Participant_03
+Message Flow from Complete_018@Participant_03 to Accept_018@Coordinator
+Message Flow from Issue_019@Coordinator to Receive_019@Participant_04
+Message Flow from Complete_019@Participant_04 to Accept_019@Coordinator
+Message Flow from Issue_020@Coordinator to Receive_020@Participant_05
+Message Flow from Complete_020@Participant_05 to Accept_020@Coordinator
+Message Flow from Handoff_021@Participant_05 to Receive_021@Participant_06
+Message Flow from Complete_021@Participant_06 to Accept_021@Coordinator
+Message Flow from Issue_022@Coordinator to Receive_022@Participant_07
+Message Flow from Complete_022@Participant_07 to Accept_022@Coordinator
+Message Flow from Issue_023@Coordinator to Receive_023@Participant_08
+Message Flow from Complete_023@Participant_08 to Accept_023@Coordinator
+Message Flow from Issue_024@Coordinator to Receive_024@Participant_09
+Message Flow from Complete_024@Participant_09 to Accept_024@Coordinator
+Message Flow from Issue_025@Coordinator to Receive_025@Participant_10
+Message Flow from Complete_025@Participant_10 to Accept_025@Coordinator
+Message Flow from Handoff_026@Participant_10 to Receive_026@Participant_11
+Message Flow from Complete_026@Participant_11 to Accept_026@Coordinator
+Message Flow from Issue_027@Coordinator to Receive_027@Participant_12
+Message Flow from Complete_027@Participant_12 to Accept_027@Coordinator
+Message Flow from Issue_028@Coordinator to Receive_028@Participant_13
+Message Flow from Complete_028@Participant_13 to Accept_028@Coordinator
+Message Flow from Issue_029@Coordinator to Receive_029@Participant_14
+Message Flow from Complete_029@Participant_14 to Accept_029@Coordinator
+Message Flow from Issue_030@Coordinator to Receive_030@Participant_15
+Message Flow from Complete_030@Participant_15 to Accept_030@Coordinator
+Message Flow from Handoff_031@Participant_15 to Receive_031@Participant_01
+Message Flow from Complete_031@Participant_01 to Accept_031@Coordinator
+Message Flow from Issue_032@Coordinator to Receive_032@Participant_02
+Message Flow from Complete_032@Participant_02 to Accept_032@Coordinator
+Message Flow from Issue_033@Coordinator to Receive_033@Participant_03
+Message Flow from Complete_033@Participant_03 to Accept_033@Coordinator
+Message Flow from Issue_034@Coordinator to Receive_034@Participant_04
+Message Flow from Complete_034@Participant_04 to Accept_034@Coordinator
+RPST for Coordinator: .(+(tau,Audit_001),Issue_003,Accept_003,Issue_004,Accept_004,Issue_005,Accept_005,Issue_006,Accept_006,Accept_007,Issue_008,Accept_008,|(.(Issue_009,Accept_009),.(Issue_010,Accept_010)),tau,Issue_011,Accept_011,Accept_012,Issue_013,Accept_013,Issue_014,Accept_014,Issue_015,Accept_015,Issue_016,Accept_016,|(Accept_017,.(Issue_018,Accept_018)),Issue_019,Accept_019,tau,Issue_020,Accept_020,Accept_021,Issue_022,Accept_022,Issue_023,Accept_023,Issue_024,Accept_024,Issue_025,Accept_025,Accept_026,|(.(Issue_027,Accept_027),.(Issue_028,Accept_028)),tau,Issue_029,Accept_029,Issue_030,Accept_030,Accept_031,Issue_032,Accept_032,Issue_033,Accept_033,Issue_034,Accept_034,Issue_036,tau)
+RPST for Participant_01: .(Receive_016,Complete_016,Handoff_017,Receive_031,Complete_031)
+RPST for Participant_02: .(Receive_017,Complete_017,Receive_032,Complete_032)
+RPST for Participant_03: .(Receive_003,Complete_003,Receive_018,Complete_018,Receive_033,Complete_033)
+RPST for Participant_04: .(Receive_004,Complete_004,Receive_019,Complete_019,Receive_034,Complete_034)
+RPST for Participant_05: .(Receive_005,Complete_005,Receive_020,Complete_020,Handoff_021)
+RPST for Participant_06: .(Receive_006,Complete_006,Handoff_007,Receive_021,Complete_021)
+RPST for Participant_07: .(Receive_007,Complete_007,Receive_022,Complete_022)
+RPST for Participant_08: .(Receive_008,Complete_008,Receive_023,Complete_023)
+RPST for Participant_09: .(Receive_009,Complete_009,Receive_024,Complete_024)
+RPST for Participant_10: .(Receive_010,Complete_010,Receive_025,Complete_025,Handoff_026)
+RPST for Participant_11: .(Receive_011,Complete_011,Handoff_012,Receive_026,Complete_026)
+RPST for Participant_12: .(Receive_012,Complete_012,Receive_027,Complete_027)
+RPST for Participant_13: .(Receive_013,Complete_013,Receive_028,Complete_028)
+RPST for Participant_14: .(Receive_014,Complete_014,Receive_029,Complete_029)
+RPST for Participant_15: .(Receive_015,Complete_015,Receive_030,Complete_030,Handoff_031)

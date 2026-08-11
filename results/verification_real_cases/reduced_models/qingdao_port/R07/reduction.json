@@ -1,0 +1,98 @@
+{
+  "constraint_id": "R07",
+  "constraint_type": "response",
+  "source": "RCTN",
+  "target": "sOCTN3",
+  "property_alphabet": [
+    "RCTN",
+    "sOCTN3"
+  ],
+  "metrics": {
+    "participants": 3,
+    "activities": 7,
+    "message_flows": 3,
+    "sequence_structures": 3,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 6
+  },
+  "retained_actions": [
+    {
+      "participant": "Depot",
+      "activity": "rOCTN2",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Depot",
+      "activity": "sOCTN3",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Owner",
+      "activity": "RCTN",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Owner",
+      "activity": "sOCTN",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "pCTN",
+      "reasons": [
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "rOCTN",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Transport",
+      "activity": "sOCTN2",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [
+    {
+      "participant": "Depot",
+      "activity": "sOCTN3"
+    }
+  ],
+  "retained_message_flows": [
+    {
+      "source": "sOCTN2",
+      "source_participant": "Transport",
+      "target": "rOCTN2",
+      "target_participant": "Depot"
+    },
+    {
+      "source": "pCTN",
+      "source_participant": "Transport",
+      "target": "RCTN",
+      "target_participant": "Owner"
+    },
+    {
+      "source": "sOCTN",
+      "source_participant": "Owner",
+      "target": "rOCTN",
+      "target_participant": "Transport"
+    }
+  ]
+}

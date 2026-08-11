@@ -1,0 +1,71 @@
+{
+  "example": "cross-participant response after an exclusive gateway",
+  "bpmn": "D:\\学习\\bpmn2mCRL2\\experiments\\possible_response_example\\collaboration.bpmn",
+  "participants": [
+    "Coordinator",
+    "Executor"
+  ],
+  "participant_process_trees": {
+    "Coordinator": ".(Prepare_request,Send_request)",
+    "Executor": ".(Receive_request,+(Reject_request,Approve_request))"
+  },
+  "message_flows": 1,
+  "lts": {
+    "states": 5,
+    "transitions": 5
+  },
+  "constraint": {
+    "type": "response",
+    "source": "Send_request",
+    "target": "Approve_request"
+  },
+  "semantics": {
+    "must_response": "每次 A 后，所有最大后续执行都必须最终发生 B",
+    "may_response": "每次 A 后，至少存在一条后续执行能够最终发生 B"
+  },
+  "checks": {
+    "must_response": {
+      "formula": "[true*.Send_request](mu X.([!Approve_request]X && <true>true))",
+      "value": false,
+      "lps2pbes_seconds": 0.05162460000000024,
+      "pbes2bool_seconds": 0.15088659999999976,
+      "total_property_seconds": 0.2025112,
+      "pbes_bytes": 1480
+    },
+    "may_response": {
+      "formula": "[true*.Send_request]<true*.Approve_request>true",
+      "value": true,
+      "lps2pbes_seconds": 0.049482700000000435,
+      "pbes2bool_seconds": 0.15113529999999997,
+      "total_property_seconds": 0.2006180000000004,
+      "pbes_bytes": 1480
+    }
+  },
+  "maximal_model_traces": [
+    {
+      "branch": "approve",
+      "trace": [
+        "Prepare_request",
+        "Send_request",
+        "Receive_request",
+        "Approve_request"
+      ],
+      "ordinary_response_trace_satisfied": true
+    },
+    {
+      "branch": "reject",
+      "trace": [
+        "Prepare_request",
+        "Send_request",
+        "Receive_request",
+        "Reject_request"
+      ],
+      "ordinary_response_trace_satisfied": false
+    }
+  ],
+  "expected": {
+    "must_response": false,
+    "may_response": true
+  },
+  "matched_expected": true
+}

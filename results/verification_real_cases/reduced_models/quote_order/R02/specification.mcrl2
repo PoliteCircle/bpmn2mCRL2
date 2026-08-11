@@ -1,0 +1,16 @@
+act local_Client_Rquote, local_Client_Snotification, local_Client_Sorder, local_Client_Submit, Handle, local_Seller_RNotification, local_Seller_ROrder, local_Seller_Rrequest, local_Seller_Squote, i_Client_Submit_Seller_Rrequest, o_Client_Submit_Seller_Rrequest, Submit, Rrequest, i_Seller_Squote_Client_Rquote, o_Seller_Squote_Client_Rquote, Squote, Rquote, i_Client_Sorder_Seller_ROrder, o_Client_Sorder_Seller_ROrder, Sorder, ROrder, i_Client_Snotification_Seller_RNotification, o_Client_Snotification_Seller_RNotification, Snotification, RNotification;
+proc
+	Client(s0,s1,s2,s3: Bool) = (s0 && !s2) -> local_Client_Submit . Client(false,s1,true,s3) + (s2 && !s3) -> local_Client_Rquote . Client(s0,s1,false,true) + (s3 && !s1) -> local_Client_Sorder . Client(s0,true,s2,false) + (s3 && !s1) -> local_Client_Snotification . Client(s0,true,s2,false) + delta;
+	Seller(s0,s1,s2,s3,s4: Bool) = (s0 && !s2) -> local_Seller_Rrequest . Seller(false,s1,true,s3,s4) + (s2 && !s3) -> local_Seller_Squote . Seller(s0,s1,false,true,s4) + (s3 && !s1) -> local_Seller_RNotification . Seller(s0,true,s2,false,s4) + (s3 && !s4) -> local_Seller_ROrder . Seller(s0,s1,s2,false,true) + (s4 && !s1) -> Handle . Seller(s0,true,s2,s3,false) + delta;
+	MF_Client_Submit_Seller_Rrequest = i_Client_Submit_Seller_Rrequest . o_Client_Submit_Seller_Rrequest;
+	MF_Seller_Squote_Client_Rquote = i_Seller_Squote_Client_Rquote . o_Seller_Squote_Client_Rquote;
+	MF_Client_Sorder_Seller_ROrder = i_Client_Sorder_Seller_ROrder . o_Client_Sorder_Seller_ROrder;
+	MF_Client_Snotification_Seller_RNotification = i_Client_Snotification_Seller_RNotification . o_Client_Snotification_Seller_RNotification;
+init
+	allow(
+		{Handle, Submit, Rrequest, Squote, Rquote, Sorder, ROrder, Snotification, RNotification},
+		comm(
+			{local_Client_Submit | i_Client_Submit_Seller_Rrequest -> Submit, o_Client_Submit_Seller_Rrequest | local_Seller_Rrequest -> Rrequest, local_Seller_Squote | i_Seller_Squote_Client_Rquote -> Squote, o_Seller_Squote_Client_Rquote | local_Client_Rquote -> Rquote, local_Client_Sorder | i_Client_Sorder_Seller_ROrder -> Sorder, o_Client_Sorder_Seller_ROrder | local_Seller_ROrder -> ROrder, local_Client_Snotification | i_Client_Snotification_Seller_RNotification -> Snotification, o_Client_Snotification_Seller_RNotification | local_Seller_RNotification -> RNotification},
+			Client(true,false,false,false) || Seller(true,false,false,false,false) || MF_Client_Submit_Seller_Rrequest || MF_Seller_Squote_Client_Rquote || MF_Client_Sorder_Seller_ROrder || MF_Client_Snotification_Seller_RNotification
+		)
+	);

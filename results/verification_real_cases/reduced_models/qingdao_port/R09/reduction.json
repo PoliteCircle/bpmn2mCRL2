@@ -1,0 +1,100 @@
+{
+  "constraint_id": "R09",
+  "constraint_type": "response",
+  "source": "shiparr",
+  "target": "depart",
+  "property_alphabet": [
+    "shiparr",
+    "depart"
+  ],
+  "metrics": {
+    "participants": 3,
+    "activities": 7,
+    "message_flows": 3,
+    "sequence_structures": 2,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 6
+  },
+  "retained_actions": [
+    {
+      "participant": "Container_Terminal",
+      "activity": "depart",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Container_Terminal",
+      "activity": "load",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Container_Terminal",
+      "activity": "rArr",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Container_Terminal",
+      "activity": "rClearance",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Customs",
+      "activity": "Clearance2",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Customs",
+      "activity": "rArrive",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Shipping_Agency",
+      "activity": "shiparr",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [
+    {
+      "participant": "Container_Terminal",
+      "activity": "depart"
+    }
+  ],
+  "retained_message_flows": [
+    {
+      "source": "Clearance2",
+      "source_participant": "Customs",
+      "target": "rClearance",
+      "target_participant": "Container_Terminal"
+    },
+    {
+      "source": "shiparr",
+      "source_participant": "Shipping_Agency",
+      "target": "rArr",
+      "target_participant": "Container_Terminal"
+    },
+    {
+      "source": "load",
+      "source_participant": "Container_Terminal",
+      "target": "rArrive",
+      "target_participant": "Customs"
+    }
+  ]
+}

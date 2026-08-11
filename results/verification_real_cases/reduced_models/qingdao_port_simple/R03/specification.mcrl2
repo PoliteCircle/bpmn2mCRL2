@@ -1,0 +1,13 @@
+act Rdeparture, local_agency_pre, local_port_Sdeparture, i_port_Sdeparture_agency_pre, o_port_Sdeparture_agency_pre, Sdeparture, pre;
+proc
+	agency(s0,s1,s2: Bool) = (s0 && !s2) -> local_agency_pre . agency(false,s1,true) + (s2 && !s1) -> Rdeparture . agency(s0,true,false) + delta;
+	port(s0,s1: Bool) = (s0 && !s1) -> local_port_Sdeparture . port(false,true) + delta;
+	MF_port_Sdeparture_agency_pre = i_port_Sdeparture_agency_pre . o_port_Sdeparture_agency_pre;
+init
+	allow(
+		{Rdeparture, Sdeparture, pre},
+		comm(
+			{local_port_Sdeparture | i_port_Sdeparture_agency_pre -> Sdeparture, o_port_Sdeparture_agency_pre | local_agency_pre -> pre},
+			agency(true,false,false) || port(true,false) || MF_port_Sdeparture_agency_pre
+		)
+	);

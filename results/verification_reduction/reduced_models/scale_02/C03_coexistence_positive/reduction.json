@@ -1,0 +1,68 @@
+{
+  "constraint_id": "C03_coexistence_positive",
+  "constraint_type": "coexistence",
+  "source": "Issue_001",
+  "target": "Accept_001",
+  "property_alphabet": [
+    "Issue_001",
+    "Accept_001"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 4,
+    "message_flows": 2,
+    "sequence_structures": 3,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 4
+  },
+  "retained_actions": [
+    {
+      "participant": "Coordinator",
+      "activity": "Accept_001",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Coordinator",
+      "activity": "Issue_001",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_01",
+      "activity": "Complete_001",
+      "reasons": [
+        "causal alternative closure",
+        "required send endpoint"
+      ]
+    },
+    {
+      "participant": "Participant_01",
+      "activity": "Receive_001",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    }
+  ],
+  "localized_senders": [],
+  "retained_message_flows": [
+    {
+      "source": "Issue_001",
+      "source_participant": "Coordinator",
+      "target": "Receive_001",
+      "target_participant": "Participant_01"
+    },
+    {
+      "source": "Complete_001",
+      "source_participant": "Participant_01",
+      "target": "Accept_001",
+      "target_participant": "Coordinator"
+    }
+  ]
+}

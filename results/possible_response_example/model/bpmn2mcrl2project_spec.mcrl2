@@ -1,0 +1,13 @@
+act Prepare_request, local_Coordinator_Send_request, Approve_request, Reject_request, local_Executor_Receive_request, i_Coordinator_Send_request_Executor_Receive_request, o_Coordinator_Send_request_Executor_Receive_request, Send_request, Receive_request;
+proc
+	Coordinator(s0,s1,s2: Bool) = (s0 && !s2) -> Prepare_request . Coordinator(false,s1,true) + (s2 && !s1) -> local_Coordinator_Send_request . Coordinator(s0,true,false) + delta;
+	Executor(s0,s1,s2: Bool) = (s0 && !s2) -> local_Executor_Receive_request . Executor(false,s1,true) + (s2 && !s1) -> Reject_request . Executor(s0,true,false) + (s2 && !s1) -> Approve_request . Executor(s0,true,false) + delta;
+	MF_Coordinator_Send_request_Executor_Receive_request = i_Coordinator_Send_request_Executor_Receive_request . o_Coordinator_Send_request_Executor_Receive_request;
+init
+	allow(
+		{Prepare_request, Approve_request, Reject_request, Send_request, Receive_request},
+		comm(
+			{local_Coordinator_Send_request | i_Coordinator_Send_request_Executor_Receive_request -> Send_request, o_Coordinator_Send_request_Executor_Receive_request | local_Executor_Receive_request -> Receive_request},
+			Coordinator(true,false,false) || Executor(true,false,false) || MF_Coordinator_Send_request_Executor_Receive_request
+		)
+	);

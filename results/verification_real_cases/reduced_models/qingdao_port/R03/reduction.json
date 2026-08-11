@@ -1,0 +1,58 @@
+{
+  "constraint_id": "R03",
+  "constraint_type": "response",
+  "source": "declare",
+  "target": "Ssuccess",
+  "property_alphabet": [
+    "declare",
+    "Ssuccess"
+  ],
+  "metrics": {
+    "participants": 2,
+    "activities": 3,
+    "message_flows": 1,
+    "sequence_structures": 1,
+    "choice_structures": 0,
+    "parallel_structures": 0,
+    "initial_processes": 3
+  },
+  "retained_actions": [
+    {
+      "participant": "Customs",
+      "activity": "Ssuccess",
+      "reasons": [
+        "property alphabet"
+      ]
+    },
+    {
+      "participant": "Customs",
+      "activity": "rDeclaration",
+      "reasons": [
+        "causal alternative closure"
+      ]
+    },
+    {
+      "participant": "Customs_Broker",
+      "activity": "declare",
+      "reasons": [
+        "causal alternative closure",
+        "property alphabet",
+        "required send endpoint"
+      ]
+    }
+  ],
+  "localized_senders": [
+    {
+      "participant": "Customs",
+      "activity": "Ssuccess"
+    }
+  ],
+  "retained_message_flows": [
+    {
+      "source": "declare",
+      "source_participant": "Customs_Broker",
+      "target": "rDeclaration",
+      "target_participant": "Customs"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Message Flow from available@Company to receive3@Client
+Message Flow from inavailable@Company to OK@Client
+Message Flow from refused@Client to Rnotification@Company
+Message Flow from make@Client to Rpayment@Company
+Message Flow from ship@Company to Rproduct@Client
+Message Flow from Request@Company to Repayment@Client
+RPST for Client: +(OK,.(receive3,Repayment,+(.(make,Rproduct),refused)))
+RPST for Company: +(inavailable,.(available,Request,+(Rnotification,.(Rpayment,ship))))

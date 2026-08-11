@@ -1,0 +1,11 @@
+Message Flow from refuse@Works_manager to Rrefuse@Batching_plant
+Message Flow from Provide@Laboratory to test@Works_manager
+Message Flow from Place@Building_contractor to Rorder@Batching_plant
+Message Flow from ship@Batching_plant to Rarrival@Building_contractor
+Message Flow from Fill@Building_contractor to Verify@Laboratory
+Message Flow from laboratory@Building_contractor to Rspeciment@Laboratory
+Message Flow from Arrange@Works_manager to accepted@Batching_plant
+RPST for Works_manager: +(refuse,.(Arrange,delivery,test))
+RPST for Batching_plant: .(Rorder,Scertificate1,Scertificate2,+(.(accepted,Prepare_concrete_mixing,ship),Rrefuse))
+RPST for Laboratory: .(Rspeciment,Verify,+(tau,Provide))
+RPST for Building_contractor: .(Place,Rarrival,+(tau,.(Fill,laboratory)))
