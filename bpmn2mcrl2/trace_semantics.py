@@ -3,7 +3,7 @@ from __future__ import annotations
 from itertools import product
 from typing import Iterable, Sequence
 
-from property_reduction import (
+from .property_reduction import (
     ActionRef,
     BehaviorNode,
     CollaborationBehavior,

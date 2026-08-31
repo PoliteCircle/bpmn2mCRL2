@@ -16,9 +16,9 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from condec import formula_for_constraint
-from main import create_folder_and_file, generate_mcrl2
-from property_reduction import reduce_for_property
+from bpmn2mcrl2.condec import formula_for_constraint
+from bpmn2mcrl2.main import create_folder_and_file, generate_mcrl2
+from bpmn2mcrl2.property_reduction import reduce_for_property
 from scripts.benchmark_real_cases import build_metadata
 from scripts.benchmark_verification_reduction import (
     BENCHMARK_TEMP_ROOT,

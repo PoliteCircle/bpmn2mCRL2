@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pm4py
 
-from condec import formula_for_constraint
-from rpst2proc import convert_to_mcrl2
+from .condec import formula_for_constraint
+from .rpst2proc import convert_to_mcrl2
 
 
 ET.register_namespace('bpmn', 'http://www.omg.org/spec/BPMN/20100524/MODEL')
@@ -643,7 +643,7 @@ def choose_case_and_bpmn() -> tuple[Path, Path]:
     在当前目录下的 experiments 文件夹中选择案例
     返回 (case_dir, collaboration.bpmn 路径)
     """
-    base_dir = Path(__file__).resolve().parent
+    base_dir = Path(__file__).resolve().parents[1]
     exp_root = base_dir / "experiments"
 
     if not exp_root.exists():

@@ -1,6 +1,6 @@
 import unittest
 
-from main import generate_mcrl2, parse_input
+from bpmn2mcrl2.main import generate_mcrl2, parse_input
 
 
 class Mcrl2GenerationTests(unittest.TestCase):

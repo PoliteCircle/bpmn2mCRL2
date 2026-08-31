@@ -4,7 +4,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from condec import SUPPORTED_CONSTRAINTS, formula_for_constraint, trace_satisfies
+from bpmn2mcrl2.condec import (
+    SUPPORTED_CONSTRAINTS,
+    formula_for_constraint,
+    trace_satisfies,
+)
 
 
 class ConDecTraceTests(unittest.TestCase):

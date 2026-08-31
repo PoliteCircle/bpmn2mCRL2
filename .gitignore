@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+
+tmp/*
+!tmp/pdfs/
+!tmp/pdfs/**

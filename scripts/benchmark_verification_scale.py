@@ -24,7 +24,7 @@ if str(REPOSITORY_ROOT) not in sys.path:
 
 import pm4py
 
-from main import (
+from bpmn2mcrl2.main import (
     _sanitize_name,
     create_folder_and_file,
     extract_process_by_id,
@@ -34,8 +34,8 @@ from main import (
     parse_bpmn,
     parse_input,
 )
-from condec import formula_for_constraint
-from property_reduction import (
+from bpmn2mcrl2.condec import formula_for_constraint
+from bpmn2mcrl2.property_reduction import (
     ActionRef,
     CollaborationBehavior,
     MessageFlow,

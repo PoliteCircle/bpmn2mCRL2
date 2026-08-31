@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from main import create_folder_and_file, generate_mcrl2
-from condec import formula_for_constraint
-from property_reduction import (
+from bpmn2mcrl2.main import create_folder_and_file, generate_mcrl2
+from bpmn2mcrl2.condec import formula_for_constraint
+from bpmn2mcrl2.property_reduction import (
     ActionRef,
     CollaborationBehavior,
     MessageFlow,
@@ -18,7 +18,10 @@ from scripts.benchmark_verification_scale import (
     extract_collaboration_behavior,
     run_command,
 )
-from trace_semantics import assert_projection_preserved, projected_maximal_traces
+from bpmn2mcrl2.trace_semantics import (
+    assert_projection_preserved,
+    projected_maximal_traces,
+)
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]

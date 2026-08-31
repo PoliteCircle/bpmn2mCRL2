@@ -30,9 +30,9 @@ BENCHMARK_TEMP_ROOT = REPOSITORY_ROOT / "tmp" / "benchmark_work"
 
 import pm4py
 
-from condec import formula_for_constraint, normalise_constraint_type
-from main import create_folder_and_file, generate_mcrl2
-from property_reduction import ReductionResult, reduce_for_property
+from bpmn2mcrl2.condec import formula_for_constraint, normalise_constraint_type
+from bpmn2mcrl2.main import create_folder_and_file, generate_mcrl2
+from bpmn2mcrl2.property_reduction import ReductionResult, reduce_for_property
 from scripts.benchmark_verification_scale import (
     extract_collaboration_behavior,
     require_tools,

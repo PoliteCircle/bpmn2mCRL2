@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from main import _sanitize_name, generate_mcrl2, parse_bpmn
+from bpmn2mcrl2.main import _sanitize_name, generate_mcrl2, parse_bpmn
 from scripts.benchmark_verification_scale import extract_collaboration_behavior
 
 
