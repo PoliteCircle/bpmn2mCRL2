@@ -33,7 +33,7 @@ def normalise_constraint_type(constraint_type: str) -> str:
 
 
 def _eventually(action: str) -> str:
-    # On finite maximal traces, <true>true prevents a deadlock before action.
+
     return f"(mu X.([!{action}]X && <true>true))"
 
 

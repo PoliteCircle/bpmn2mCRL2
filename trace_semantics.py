@@ -1,11 +1,3 @@
-"""Exact finite maximal-trace semantics for small collaboration behaviours.
-
-This module is a correctness oracle, not the scalable verification engine.  It
-enumerates local process-tree choices/interleavings and then explores the
-asynchronous one-place message semantics.  The resulting projected maximal
-trace sets allow tests to check Equation (5.7) directly.
-"""
-
 from __future__ import annotations
 
 from itertools import product
@@ -100,7 +92,7 @@ def projected_maximal_traces(
             for participant, trace in zip(participants, selected)
         )
         initial_positions = (0,) * len(participants)
-        initial_messages = (0,) * len(behavior.message_flows)  # 0 unsent, 1 pending, 2 received
+        initial_messages = (0,) * len(behavior.message_flows)
         pending: list[tuple[tuple[int, ...], tuple[int, ...], tuple[str, ...]]] = [
             (initial_positions, initial_messages, ())
         ]

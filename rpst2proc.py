@@ -145,8 +145,8 @@ def convert_to_mcrl2(name: str, structure: str) -> str:
         f"{_continuation(name, builder.place_count, transition)}"
         for transition in builder.transitions
     ]
-    # The delta branch gives the final marking (and any genuine local deadlock)
-    # no outgoing transition without introducing an observable termination act.
+
+
     body = " + ".join(summands + ["delta"])
     actions = extract_actions(structure)
     return (

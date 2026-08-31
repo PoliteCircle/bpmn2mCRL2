@@ -17,9 +17,9 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from condec import formula_for_constraint, trace_satisfies  # noqa: E402
-from main import create_folder_and_file, generate_mcrl2  # noqa: E402
-from scripts.benchmark_verification_scale import (  # noqa: E402
+from condec import formula_for_constraint, trace_satisfies
+from main import create_folder_and_file, generate_mcrl2
+from scripts.benchmark_verification_scale import (
     extract_collaboration_behavior,
     require_tools,
 )

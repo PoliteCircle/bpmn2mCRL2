@@ -16,13 +16,13 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from scripts.benchmark_verification_reduction import (  # noqa: E402
+from scripts.benchmark_verification_reduction import (
     BENCHMARK_TEMP_ROOT,
     _balanced_orders,
     _run_pair,
     descriptive_statistics,
 )
-from scripts.benchmark_verification_scale import (  # noqa: E402
+from scripts.benchmark_verification_scale import (
     extract_collaboration_behavior,
     require_tools,
 )

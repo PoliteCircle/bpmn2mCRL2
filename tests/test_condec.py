@@ -75,9 +75,9 @@ class ConDecMcrl2Tests(unittest.TestCase):
                     self.assertEqual(self._verify(kind, trace), expected)
 
     def test_responded_existence_is_not_vacuous_on_an_unrelated_branch(self):
-        # One maximal trace contains A without B, while another contains no A.
-        # A global implication between two inevitability formulae would return
-        # true here; the path-local translation correctly returns false.
+
+
+
         self.assertFalse(self._verify_expression("responded_existence", "A.C + C"))
 
 

@@ -22,9 +22,9 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-import pm4py  # noqa: E402
+import pm4py
 
-from main import (  # noqa: E402
+from main import (
     _sanitize_name,
     create_folder_and_file,
     extract_process_by_id,
@@ -34,8 +34,8 @@ from main import (  # noqa: E402
     parse_bpmn,
     parse_input,
 )
-from condec import formula_for_constraint  # noqa: E402
-from property_reduction import (  # noqa: E402
+from condec import formula_for_constraint
+from property_reduction import (
     ActionRef,
     CollaborationBehavior,
     MessageFlow,
@@ -153,7 +153,7 @@ def parse_aut_counterexample(aut_path: Path) -> list[str]:
     labels: list[str] = []
     cursor = terminal
     while previous[cursor] is not None:
-        parent, label = previous[cursor]  # type: ignore[misc]
+        parent, label = previous[cursor]
         if label not in {"tau", "Terminate"}:
             labels.append(label)
         cursor = parent
@@ -243,8 +243,8 @@ def run_scale(case_dir: Path, repetitions: int, capture_counterexample: bool) ->
                     counterexample_candidate = (definition, evidence_path, aut_path)
 
             total_seconds = time.perf_counter() - total_start
-            # Evidence rendering is retained for interpretability, but excluded
-            # from the comparable end-to-end verification timing.
+
+
             if counterexample_candidate is not None:
                 definition, evidence_path, aut_path = counterexample_candidate
                 run_command(["lps2lts", "-oaut", str(evidence_path), str(aut_path)])

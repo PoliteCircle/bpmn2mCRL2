@@ -461,7 +461,7 @@ def _reduce_tree(
         for child in node.children:
             reduced = _reduce_tree(participant, child, retained)
             reduced_children.append(reduced or BehaviorNode.action("tau"))
-        # Branches with the same relevant projection may be merged (R2).
+
         unique: dict[str, BehaviorNode] = {}
         for child in reduced_children:
             unique.setdefault(render_rpst_expression(child), child)
@@ -533,14 +533,14 @@ def reduce_for_property(
     while True:
         changed = False
         retained = set(reasons)
-        # R4: a retained receive requires its corresponding sender.
+
         for receive in sorted(retained & receive_actions):
             flow = receive_to_flow[receive]
             changed |= _add_reason(reasons, flow.source, "required send endpoint")
 
         retained = set(reasons)
-        # Transparency is a proof obligation.  If it cannot be established,
-        # keep the whole fragment rather than risk an unsound reduction.
+
+
         for participant, tree in behavior.participant_trees.items():
             promoted = _nontransparent_removed_actions(
                 participant,
@@ -572,7 +572,7 @@ def reduce_for_property(
     reduced_behavior = CollaborationBehavior(reduced_trees, reduced_flows)
     reduced_behavior._validate()
 
-    # All property actions must still occur exactly once in the rebuilt model.
+
     reduced_actions = reduced_behavior.action_occurrences()
     missing = [action for action in property_refs if action not in reduced_actions]
     if missing:

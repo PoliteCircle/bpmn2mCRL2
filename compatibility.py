@@ -65,15 +65,15 @@ def main():
     print("主视角子流程:", main)
     print()
 
-    # 得到流程树
+
     process_trees = build_process_trees(message_log, collab_model)
-    # 得到mCRL2进程模型代码
+
     mcrl2_code = translate_to_mcrl2(process_trees)
-    # 得到μ演算公式
+
     formula_code = translate_formulas(collab_model)
-    # 锁定潜在异常子流程
+
     abnormal_process_trees = detect_abnormal_processes(process_trees)
-    # 检测最小异常结构并给出推荐的修复方案
+
     minimal_structure, recommended_fixed = detect_minimal_structure(
         message_log,
         abnormal_process_trees,

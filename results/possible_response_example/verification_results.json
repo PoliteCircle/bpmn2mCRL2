@@ -27,17 +27,17 @@
     "must_response": {
       "formula": "[true*.Send_request](mu X.([!Approve_request]X && <true>true))",
       "value": false,
-      "lps2pbes_seconds": 0.05162460000000024,
-      "pbes2bool_seconds": 0.15088659999999976,
-      "total_property_seconds": 0.2025112,
+      "lps2pbes_seconds": 0.02315170000000011,
+      "pbes2bool_seconds": 0.12905109999999986,
+      "total_property_seconds": 0.15220279999999997,
       "pbes_bytes": 1480
     },
     "may_response": {
       "formula": "[true*.Send_request]<true*.Approve_request>true",
       "value": true,
-      "lps2pbes_seconds": 0.049482700000000435,
-      "pbes2bool_seconds": 0.15113529999999997,
-      "total_property_seconds": 0.2006180000000004,
+      "lps2pbes_seconds": 0.01861999999999986,
+      "pbes2bool_seconds": 0.12180219999999986,
+      "total_property_seconds": 0.14042219999999972,
       "pbes_bytes": 1480
     }
   },

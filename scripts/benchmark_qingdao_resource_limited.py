@@ -16,11 +16,11 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from condec import formula_for_constraint  # noqa: E402
-from main import create_folder_and_file, generate_mcrl2  # noqa: E402
-from property_reduction import reduce_for_property  # noqa: E402
-from scripts.benchmark_real_cases import build_metadata  # noqa: E402
-from scripts.benchmark_verification_reduction import (  # noqa: E402
+from condec import formula_for_constraint
+from main import create_folder_and_file, generate_mcrl2
+from property_reduction import reduce_for_property
+from scripts.benchmark_real_cases import build_metadata
+from scripts.benchmark_verification_reduction import (
     BENCHMARK_TEMP_ROOT,
     ToolTimeout,
     export_reduced_model,
@@ -28,7 +28,7 @@ from scripts.benchmark_verification_reduction import (  # noqa: E402
     pbes_metrics,
     run_profiled,
 )
-from scripts.benchmark_verification_scale import (  # noqa: E402
+from scripts.benchmark_verification_scale import (
     extract_collaboration_behavior,
     require_tools,
 )

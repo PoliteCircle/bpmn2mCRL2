@@ -28,12 +28,12 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 BENCHMARK_TEMP_ROOT = REPOSITORY_ROOT / "tmp" / "benchmark_work"
 
-import pm4py  # noqa: E402
+import pm4py
 
-from condec import formula_for_constraint, normalise_constraint_type  # noqa: E402
-from main import create_folder_and_file, generate_mcrl2  # noqa: E402
-from property_reduction import ReductionResult, reduce_for_property  # noqa: E402
-from scripts.benchmark_verification_scale import (  # noqa: E402
+from condec import formula_for_constraint, normalise_constraint_type
+from main import create_folder_and_file, generate_mcrl2
+from property_reduction import ReductionResult, reduce_for_property
+from scripts.benchmark_verification_scale import (
     extract_collaboration_behavior,
     require_tools,
     run_command,
